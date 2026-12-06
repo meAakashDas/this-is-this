@@ -13,42 +13,45 @@ const getDisplayName = (platform: string) => {
   if (platform.includes('X') || platform.includes('Twitter')) return 'X';
   return platform;
 };
+
+const STICKER_DOTS = ['#ff64c8', '#dd5b00', '#2a9d99', '#62aef0', '#d6b6f6', '#1aae39'];
 ---
 
 <section class="social-section" aria-labelledby="contact-heading">
-  <div class="rounded-xl border border-border bg-card p-5 sm:p-6 shadow-xs space-y-4">
+  <div class="notion-feature-card-elevated flex flex-col gap-5">
     <div class="flex items-center justify-between gap-4 flex-wrap">
-      <div>
-        <h2 id="contact-heading" class="section-title text-xl sm:text-[22px] font-semibold tracking-tight text-foreground m-0">
+      <div class="flex flex-col gap-1">
+        <h2 id="contact-heading" class="section-title type-h2 text-foreground m-0">
           {contactHeading}
         </h2>
-        <p class="text-xs sm:text-sm text-muted-foreground mt-1">
+        <p class="type-body-sm text-[var(--notion-ink-muted)] m-0">
           {contactDesc}
         </p>
       </div>
       {showEmail && (
         <a
           href={`mailto:${siteConfig.email}`}
-          class="email-cta-btn btn btn-primary inline-flex items-center gap-2 h-9 px-3.5 text-xs font-mono font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs no-underline"
+          class="email-cta-btn btn btn-primary notion-btn-primary text-[15px] no-underline"
         >
-          <Icon name="mail" size={14} />
+          <Icon name="mail" size={15} />
           <span>{siteConfig.email}</span>
         </a>
       )}
     </div>
 
     {showSocial && siteConfig.socialLinks.length > 0 && (
-      <div class="social-links-pills flex items-center gap-2 flex-wrap pt-3 border-t border-border" aria-label="Social Channels">
-        {siteConfig.socialLinks.map((social) => (
+      <div class="social-links-pills flex items-center gap-2 flex-wrap pt-4 border-t border-border" aria-label="Social Channels">
+        {siteConfig.socialLinks.map((social, idx) => (
           <a
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="social-channel-pill inline-flex items-center gap-1.5 h-8.5 px-3 text-xs font-medium rounded-md border border-input bg-background hover:bg-secondary hover:text-foreground text-foreground transition-colors shadow-xs no-underline"
+            class="social-channel-pill notion-btn-utility text-[14px] no-underline"
             aria-label={`${social.platform} (@${social.handle})`}
           >
+            <span class="notion-sticker-dot" style={`background-color: ${STICKER_DOTS[idx % STICKER_DOTS.length]};`} aria-hidden="true"></span>
             <span>{getDisplayName(social.platform)}</span>
-            <Icon name="arrow-up-right" size={11} class="external-arrow text-muted-foreground/70" />
+            <Icon name="arrow-up-right" size={12} class="external-arrow text-[var(--notion-ink-muted)]" />
           </a>
         ))}
       </div>

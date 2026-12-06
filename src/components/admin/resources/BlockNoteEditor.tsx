@@ -59,7 +59,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
 
     return (
       <div
-        className="admin-youtube-video-card rounded-xl border border-border bg-card overflow-hidden shadow-xs"
+        className="admin-youtube-video-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] overflow-hidden shadow-[var(--shadow-notion-soft)]"
         style={previewWidthStyle}
         contentEditable={false}
         draggable={false}
@@ -67,7 +67,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
         data-video-id={parsedVideo.videoId}
       >
         {parsedVideo.title && (
-          <div className="px-3 py-2 border-b border-border/60 bg-muted/30 text-xs font-semibold text-foreground truncate">
+          <div className="px-3 py-2 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[13px] font-semibold text-[var(--notion-ink)] truncate">
             {parsedVideo.title}
           </div>
         )}
@@ -85,7 +85,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
           />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-muted/20 border-t border-border/50 text-[11px] text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[var(--notion-canvas-soft)] border-t border-[var(--notion-hairline)] text-[12px] text-[var(--notion-ink-muted)]">
           <span className="truncate font-mono max-w-[65%]" title={parsedVideo.originalUrl}>
             YouTube &bull; {parsedVideo.videoId}
           </span>
@@ -103,7 +103,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
               <button
                 type="button"
                 onClick={handleReplaceUrl}
-                className="px-2 py-0.5 rounded border border-border bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
+                className="px-2.5 py-0.5 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] transition-colors cursor-pointer"
               >
                 Replace URL
               </button>
@@ -121,7 +121,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
   const isInvalid = !parsedVideo;
   return (
     <div
-      className="admin-video-fallback-card w-full max-w-[720px] rounded-xl border border-border bg-muted/30 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs"
+      className="admin-video-fallback-card w-full max-w-[720px] rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] p-3.5 flex flex-wrap items-center justify-between gap-3 text-[13px]"
       contentEditable={false}
       draggable={false}
       data-video-kind={isInvalid ? 'invalid' : 'external'}
@@ -145,7 +145,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="px-2.5 py-1 rounded border border-border bg-background hover:bg-muted text-foreground underline transition-colors"
+            className="px-2.5 py-1 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-link)] underline transition-colors"
           >
             Open URL
           </a>
@@ -154,7 +154,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
           <button
             type="button"
             onClick={handleReplaceUrl}
-            className="px-2.5 py-1 rounded border border-border bg-background hover:bg-muted text-foreground font-medium transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] font-medium transition-colors cursor-pointer"
           >
             Replace URL
           </button>
@@ -354,8 +354,8 @@ export const BlockNoteEditor: React.FC<BlockNoteEditorProps> = ({
   }, [editor]);
 
   return (
-    <div className="blocknote-canvas-container w-full min-h-[380px] sm:min-h-[520px] rounded-xl border border-border bg-card text-card-foreground shadow-xs focus-within:border-border-strong transition-all overflow-hidden flex flex-col">
-      <div className="blocknote-canvas-header notion-toolbar px-3 sm:px-4 py-2 border-b border-border/50 bg-muted/20 flex items-center justify-between gap-2 flex-wrap text-xs text-muted-foreground">
+    <div className="blocknote-canvas-container w-full min-h-[380px] sm:min-h-[520px] rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] focus-within:border-[#0075de] transition-all overflow-hidden flex flex-col">
+      <div className="blocknote-canvas-header notion-toolbar px-3 sm:px-4 py-2.5 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] flex items-center justify-between gap-2 flex-wrap text-xs text-[var(--notion-ink-muted)]">
         <span className="text-[11px] font-medium text-muted-foreground">Document Canvas</span>
         <span className="text-[11px] font-mono opacity-70">Type / for commands</span>
       </div>

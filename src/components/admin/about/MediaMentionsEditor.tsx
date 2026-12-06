@@ -59,7 +59,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
         {mediaEntries.map((item, index) => (
           <div
             key={item.id || index}
-            className="rounded-lg border border-border bg-background p-3.5 space-y-2.5"
+            className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-4 space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-foreground truncate">
@@ -86,7 +86,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
                   value={item.show}
                   onChange={(e) => handleUpdate(index, 'show', e.target.value)}
                   placeholder="The Amit Show"
-                  className="w-full text-xs rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
                 />
               </div>
 
@@ -99,7 +99,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
                   value={item.role}
                   onChange={(e) => handleUpdate(index, 'role', e.target.value)}
                   placeholder="Podcast Guest"
-                  className="w-full text-xs rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
                 />
               </div>
 
@@ -112,7 +112,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
                   value={item.format}
                   onChange={(e) => handleUpdate(index, 'format', e.target.value)}
                   placeholder="Featured Interview"
-                  className="w-full text-xs rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
                 />
               </div>
 
@@ -125,7 +125,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
                   value={item.desc}
                   onChange={(e) => handleUpdate(index, 'desc', e.target.value)}
                   placeholder="Conversation summary..."
-                  className="w-full text-xs leading-relaxed rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 resize-y"
+                  className="w-full text-[13px] leading-relaxed rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y"
                 />
               </div>
 
@@ -138,7 +138,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
                   value={item.url || ''}
                   onChange={(e) => handleUpdate(index, 'url', e.target.value)}
                   placeholder="https://..."
-                  className="w-full text-xs font-mono rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
                 />
               </div>
             </div>
@@ -156,7 +156,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
             onChange={(e) => setNewShow(e.target.value)}
             placeholder="Show or event name"
             aria-label="New media show"
-            className="w-full text-xs rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
           />
           <input
             type="text"
@@ -164,7 +164,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
             onChange={(e) => setNewRole(e.target.value)}
             placeholder="Role"
             aria-label="New media role"
-            className="w-full text-xs rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
           />
           <input
             type="text"
@@ -172,7 +172,7 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
             onChange={(e) => setNewFormat(e.target.value)}
             placeholder="Format"
             aria-label="New media format"
-            className="w-full text-xs rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
           />
           <textarea
             rows={2}
@@ -180,20 +180,20 @@ export const MediaMentionsEditor: React.FC<MediaMentionsEditorProps> = ({
             onChange={(e) => setNewDesc(e.target.value)}
             placeholder="Summary"
             aria-label="New media description"
-            className="w-full text-xs rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 resize-y sm:col-span-3"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y sm:col-span-3"
           />
           <input
             type="text"
             value={newUrl}
             onChange={(e) => setNewUrl(e.target.value)}
             placeholder="URL (optional)"
-            className="w-full text-xs font-mono rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 sm:col-span-3"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] sm:col-span-3"
           />
         </div>
         <button
           type="submit"
           disabled={!newShow.trim() || !newDesc.trim()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-border bg-background hover:bg-secondary text-foreground disabled:opacity-40 cursor-pointer"
+          className="notion-btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium disabled:opacity-40 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Appearance</span>

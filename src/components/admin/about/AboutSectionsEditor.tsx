@@ -144,7 +144,7 @@ export const AboutSectionsEditor: React.FC<AboutSectionsEditorProps> = ({
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-border bg-secondary hover:bg-secondary/80 text-foreground transition-colors"
+          className="notion-btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium"
           title="Reset to default sequence"
         >
           <RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />
@@ -167,18 +167,18 @@ export const AboutSectionsEditor: React.FC<AboutSectionsEditorProps> = ({
           return (
             <div
               key={sectionId}
-              className={`p-4 rounded-xl border transition-all ${
+              className={`p-4 rounded-[12px] border transition-all ${
                 isVisible
-                  ? 'border-border bg-card shadow-xs'
-                  : 'border-border/60 bg-muted/30 opacity-60'
+                  ? 'border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)]'
+                  : 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] opacity-60'
               }`}
             >
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-7 h-7 rounded-md bg-secondary border border-border flex items-center justify-center text-xs font-mono font-semibold text-muted-foreground shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-[var(--notion-canvas-soft)] border border-[var(--notion-hairline)] flex items-center justify-center text-[12px] font-semibold text-[var(--notion-ink-muted)] shrink-0">
                     {String(index + 1).padStart(2, '0')}
                   </div>
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-[8px] bg-[#0075de]/10 text-[#0075de] flex items-center justify-center shrink-0">
                     <IconComponent className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">

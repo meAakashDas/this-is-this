@@ -25,17 +25,19 @@ test.describe('Official shadcn/ui Theme & Dark Mode Verification', () => {
     // Check dark mode styles
     const darkStyles = await page.evaluate(() => {
       const body = window.getComputedStyle(document.body);
-      const h1 = window.getComputedStyle(document.querySelector('h1')!);
+      const h2 = window.getComputedStyle(document.querySelector('#featured-resources-heading, h2')!);
       return {
         bodyBg: body.backgroundColor,
-        textPrimary: h1.color,
+        textPrimary: body.color,
+        headingColor: h2.color,
       };
     });
 
-    // Dark background #09090b (rgb(9, 9, 11))
-    expect(darkStyles.bodyBg).toBe('rgb(9, 9, 11)');
-    // Foreground #fafafa (rgb(250, 250, 250))
-    expect(darkStyles.textPrimary).toBe('rgb(250, 250, 250)');
+    // Notion dark canvas #191919 (rgb(25, 25, 25))
+    expect(darkStyles.bodyBg).toBe('rgb(25, 25, 25)');
+    // Warm off-white foreground #f6f5f4 (rgb(246, 245, 244))
+    expect(darkStyles.textPrimary).toBe('rgb(246, 245, 244)');
+    expect(darkStyles.headingColor).toBe('rgb(246, 245, 244)');
 
     // Click toggle again to switch back to Light Mode
     await themeToggle.click();
@@ -48,15 +50,17 @@ test.describe('Official shadcn/ui Theme & Dark Mode Verification', () => {
 
     const lightStyles = await page.evaluate(() => {
       const body = window.getComputedStyle(document.body);
-      const h1 = window.getComputedStyle(document.querySelector('h1')!);
+      const h2 = window.getComputedStyle(document.querySelector('#featured-resources-heading, h2')!);
       return {
         bodyBg: body.backgroundColor,
-        textPrimary: h1.color,
+        textPrimary: body.color,
+        headingColor: h2.color,
       };
     });
 
-    expect(lightStyles.bodyBg).toBe('rgb(255, 255, 255)');
-    expect(lightStyles.textPrimary).toBe('rgb(23, 23, 23)');
+    expect(lightStyles.bodyBg).toBe('rgb(246, 245, 244)');
+    expect(lightStyles.textPrimary).toBe('rgb(0, 0, 0)');
+    expect(lightStyles.headingColor).toBe('rgb(0, 0, 0)');
   });
 
   test('Dark mode persists across all routes', async ({ page }) => {
@@ -72,7 +76,7 @@ test.describe('Official shadcn/ui Theme & Dark Mode Verification', () => {
       expect(isDark).toBe(true);
 
       const bg = await page.evaluate(() => window.getComputedStyle(document.body).backgroundColor);
-      expect(bg).toBe('rgb(9, 9, 11)');
+      expect(bg).toBe('rgb(25, 25, 25)');
     }
   });
 
@@ -83,7 +87,7 @@ test.describe('Official shadcn/ui Theme & Dark Mode Verification', () => {
         const h1 = document.querySelector('h1');
         return h1 ? window.getComputedStyle(h1).fontFamily : '';
       });
-      expect(fontFamily.toLowerCase()).toContain('geist');
+      expect(fontFamily.toLowerCase()).toContain('inter');
     }
   });
 });

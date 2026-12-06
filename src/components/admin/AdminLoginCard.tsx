@@ -26,12 +26,12 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({
     : null;
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-3.5 sm:p-4 bg-background selection:bg-primary/10 selection:text-primary">
-      <div className="w-full max-w-[360px] sm:max-w-[380px]">
-        {/* Minimal White Card with Subtle Border */}
-        <div className="bg-white dark:bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-xs flex flex-col items-center text-center space-y-6">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] selection:bg-[#0075de]/15 selection:text-[#0075de]">
+      <div className="w-full max-w-[380px]">
+        {/* Auth Form Card (Notion ex-auth-form-card) */}
+        <div className="bg-[var(--notion-surface)] border border-[var(--notion-hairline)] rounded-[16px] p-7 sm:p-10 shadow-[var(--shadow-notion-elevated)] flex flex-col items-center text-center gap-6">
           {/* 1. Heading */}
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground m-0">
+          <h1 className="type-h2 text-[var(--notion-ink)] m-0">
             Admin Access
           </h1>
 
@@ -57,7 +57,7 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({
             type="button"
             onClick={onLogin}
             disabled={isAuthenticating}
-            className="w-full inline-flex items-center justify-center gap-3 h-12 px-5 text-sm font-medium rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition-all shadow-xs cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-3 h-12 px-6 text-[16px] font-medium rounded-full bg-[#0075de] text-white hover:bg-[#0068c7] active:bg-[#005bab] active:scale-[0.96] disabled:opacity-50 disabled:pointer-events-none transition-all shadow-[var(--shadow-notion-soft)] cursor-pointer"
           >
             {isAuthenticating ? (
               <>

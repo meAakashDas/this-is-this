@@ -79,7 +79,7 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
         {workEntries.map((item, index) => (
           <div
             key={item.id || index}
-            className="rounded-lg border border-border bg-background p-3.5 space-y-2.5"
+            className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-4 space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-foreground truncate">
@@ -106,7 +106,7 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
                   value={item.name}
                   onChange={(e) => handleUpdate(index, 'name', e.target.value)}
                   placeholder="Initiative name"
-                  className="w-full text-xs rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
                 />
               </div>
 
@@ -119,7 +119,7 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
                   value={item.desc}
                   onChange={(e) => handleUpdate(index, 'desc', e.target.value)}
                   placeholder="Description..."
-                  className="w-full text-xs leading-relaxed rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 resize-y"
+                  className="w-full text-[13px] leading-relaxed rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y"
                 />
               </div>
 
@@ -132,7 +132,7 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
                   value={item.link?.text || ''}
                   onChange={(e) => handleUpdateLink(index, 'text', e.target.value)}
                   placeholder="e.g. Visit RisePaisa"
-                  className="w-full text-xs rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
                 />
               </div>
 
@@ -145,7 +145,7 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
                   value={item.link?.url || ''}
                   onChange={(e) => handleUpdateLink(index, 'url', e.target.value)}
                   placeholder="https://... or /resources"
-                  className="w-full text-xs font-mono rounded-lg border border-input bg-card px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
                 />
               </div>
             </div>
@@ -163,7 +163,7 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Initiative title"
             aria-label="New work title"
-            className="w-full text-xs rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 sm:col-span-2"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] sm:col-span-2"
           />
           <textarea
             rows={2}
@@ -171,27 +171,27 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
             onChange={(e) => setNewDesc(e.target.value)}
             placeholder="Brief description"
             aria-label="New work description"
-            className="w-full text-xs rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 resize-y sm:col-span-2"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y sm:col-span-2"
           />
           <input
             type="text"
             value={newLinkText}
             onChange={(e) => setNewLinkText(e.target.value)}
             placeholder="Link label (optional)"
-            className="w-full text-xs rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
           />
           <input
             type="text"
             value={newUrl}
             onChange={(e) => setNewUrl(e.target.value)}
             placeholder="URL (optional)"
-            className="w-full text-xs font-mono rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
           />
         </div>
         <button
           type="submit"
           disabled={!newTitle.trim() || !newDesc.trim()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-border bg-background hover:bg-secondary text-foreground disabled:opacity-40 cursor-pointer"
+          className="notion-btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium disabled:opacity-40 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Initiative</span>

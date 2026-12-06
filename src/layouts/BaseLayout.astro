@@ -42,7 +42,7 @@ const ogImageURL = resolvePublicOgImageUrl(
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#f6f5f4" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Canonical URL -->
@@ -80,7 +80,8 @@ const ogImageURL = resolvePublicOgImageUrl(
 
     <!-- Performance Preloads & DNS Prefetch -->
     <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
-    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-v12-latin-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-v12-latin-700.woff2" as="font" type="font/woff2" crossorigin />
     {cleanPath === '/' && (
       <link rel="preload" as="image" href="/images/aakash-das.webp" type="image/webp" fetchpriority="high" />
     )}
@@ -94,15 +95,12 @@ const ogImageURL = resolvePublicOgImageUrl(
             document.documentElement.classList.add('dark');
           } else if (stored === 'light') {
             document.documentElement.classList.remove('dark');
-          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            // Respect system dark mode only if user hasn't explicitly set preference
-            // document.documentElement.classList.add('dark');
           }
         } catch (_) {}
       })();
     </script>
   </head>
-  <body class="min-h-screen bg-background text-foreground antialiased selection:bg-muted selection:text-foreground">
+  <body class="min-h-screen bg-background text-foreground antialiased selection:bg-[#0075de]/15 selection:text-foreground">
     <a href="#main-content" class="skip-link">
       Skip to main content
     </a>

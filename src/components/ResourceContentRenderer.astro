@@ -46,20 +46,20 @@ function isSafeUrl(url?: string): boolean {
 ---
 
 {renderedHtml ? (
-  <div class="resource-document-content resource-content editorial-reading-container max-w-none space-y-4" set:html={renderedHtml} />
+  <div class="resource-document-content notion-prose resource-content editorial-reading-container max-w-none space-y-4" set:html={renderedHtml} />
 ) : blocks && blocks.length > 0 ? (
-  <div class="resource-content editorial-reading-container max-w-none space-y-4">
+  <div class="notion-prose resource-content editorial-reading-container max-w-none space-y-4">
     {blocks.map((block) => {
       if (block.type === 'heading') {
         if (block.level === 1 || block.level === 2) {
           return (
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-8 mb-3 pt-2">
+            <h2 class="type-h2 text-[var(--notion-ink)] mt-8 mb-3 pt-2">
               {block.text}
             </h2>
           );
         }
         return (
-          <h3 class="text-lg font-semibold tracking-tight text-foreground mt-6 mb-2">
+          <h3 class="type-h3 text-[var(--notion-ink)] mt-6 mb-2">
             {block.text}
           </h3>
         );
@@ -67,7 +67,7 @@ function isSafeUrl(url?: string): boolean {
 
       if (block.type === 'paragraph') {
         return (
-          <p class="text-base text-muted-foreground leading-relaxed m-0">
+          <p class="type-body-md text-[var(--notion-ink-secondary)] leading-relaxed m-0">
             {block.text}
           </p>
         );
@@ -75,12 +75,12 @@ function isSafeUrl(url?: string): boolean {
 
       if (block.type === 'blockquote') {
         return (
-          <blockquote class="editorial-blockquote border-l-2 border-primary/30 bg-muted/20 pl-5 py-3 my-6 rounded-r-md italic text-muted-foreground">
-            <p class="text-base text-foreground/90 m-0 leading-relaxed">
+          <blockquote class="editorial-blockquote border-l-[3px] border-[#0075de] bg-[var(--notion-canvas-soft)] pl-5 pr-4 py-3.5 my-6 rounded-r-[8px] italic text-[var(--notion-ink-secondary)]">
+            <p class="type-body-md text-[var(--notion-ink)] m-0 leading-relaxed">
               "{block.text}"
             </p>
             {block.caption && (
-              <cite class="editorial-blockquote-caption block text-xs not-italic text-muted-foreground mt-2 font-mono">
+              <cite class="editorial-blockquote-caption block text-[13px] not-italic text-[var(--notion-ink-muted)] mt-2 font-medium">
                 — {block.caption}
               </cite>
             )}
@@ -90,10 +90,10 @@ function isSafeUrl(url?: string): boolean {
 
       if (block.type === 'bulletList') {
         return (
-          <ul class="editorial-bullet-list my-4 ml-6 list-disc space-y-2 text-muted-foreground">
+          <ul class="editorial-bullet-list my-4 ml-6 list-disc space-y-2 text-[var(--notion-ink-muted)]">
             {block.items.map((item) => (
-              <li class="editorial-list-item text-base leading-relaxed text-muted-foreground">
-                <span class="text-foreground/90">{item}</span>
+              <li class="editorial-list-item type-body-md leading-relaxed text-[var(--notion-ink-muted)]">
+                <span class="text-[var(--notion-ink-secondary)]">{item}</span>
               </li>
             ))}
           </ul>
@@ -102,10 +102,10 @@ function isSafeUrl(url?: string): boolean {
 
       if (block.type === 'orderedList') {
         return (
-          <ol class="editorial-ordered-list my-4 ml-6 list-decimal space-y-2 text-muted-foreground">
+          <ol class="editorial-ordered-list my-4 ml-6 list-decimal space-y-2 text-[var(--notion-ink-muted)]">
             {block.items.map((item) => (
-              <li class="editorial-list-item text-base leading-relaxed text-muted-foreground">
-                <span class="text-foreground/90">{item}</span>
+              <li class="editorial-list-item type-body-md leading-relaxed text-[var(--notion-ink-muted)]">
+                <span class="text-[var(--notion-ink-secondary)]">{item}</span>
               </li>
             ))}
           </ol>
@@ -114,27 +114,27 @@ function isSafeUrl(url?: string): boolean {
 
       if (block.type === 'table') {
         return (
-          <div class="table-scroll-container w-full overflow-x-auto my-6 rounded-lg border border-border bg-card shadow-xs">
-            <table class="editorial-table w-full text-left text-sm border-collapse">
+          <div class="table-scroll-container w-full overflow-x-auto my-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)]">
+            <table class="editorial-table w-full text-left text-[15px] border-collapse">
               <thead>
-                <tr class="border-b border-border bg-muted/40">
+                <tr class="border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)]">
                   {block.headers.map((h) => (
-                    <th scope="col" class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <th scope="col" class="px-4 py-3 type-eyebrow uppercase text-[var(--notion-ink-muted)]">
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody class="divide-y divide-border/60">
+              <tbody class="divide-y divide-[var(--notion-hairline)]">
                 {block.rows.map((row) => (
-                  <tr class="hover:bg-muted/20 transition-colors">
+                  <tr class="hover:bg-[var(--notion-canvas-soft)]/50 transition-colors">
                     {row.map((cell, idx) =>
                       idx === 0 ? (
-                        <th scope="row" class="px-4 py-3 font-medium text-foreground whitespace-nowrap">
+                        <th scope="row" class="px-4 py-3 font-medium text-[var(--notion-ink)] whitespace-nowrap">
                           {cell}
                         </th>
                       ) : (
-                        <td class="px-4 py-3 text-muted-foreground">
+                        <td class="px-4 py-3 text-[var(--notion-ink-secondary)]">
                           {cell}
                         </td>
                       )
@@ -144,7 +144,7 @@ function isSafeUrl(url?: string): boolean {
               </tbody>
             </table>
             {block.caption && (
-              <p class="table-caption px-4 py-2.5 text-xs text-muted-foreground bg-muted/10 border-t border-border/40 italic m-0">
+              <p class="table-caption px-4 py-2.5 text-[13px] text-[var(--notion-ink-muted)] bg-[var(--notion-canvas-soft)] border-t border-[var(--notion-hairline)] italic m-0">
                 {block.caption}
               </p>
             )}
@@ -159,21 +159,27 @@ function isSafeUrl(url?: string): boolean {
 
         return (
           <aside
-            class={`callout-box ${variant} relative w-full rounded-lg border p-4 sm:p-5 my-6 shadow-xs flex flex-col gap-1.5 ${
+            class={`callout-box ${variant} relative w-full rounded-[12px] border p-4 sm:p-5 my-6 shadow-[var(--shadow-notion-flat)] flex flex-col gap-1.5 ${
               isWarning
-                ? 'border-amber-500/30 bg-amber-500/10 text-amber-950 dark:text-amber-200'
+                ? 'border-[#dd5b00]/30 bg-[#dd5b00]/[0.06] text-[var(--notion-ink)]'
                 : isTip
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-950 dark:text-emerald-200'
-                : 'border-border bg-muted/40 text-foreground'
+                ? 'border-[#1aae39]/30 bg-[#1aae39]/[0.06] text-[var(--notion-ink)]'
+                : 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)]'
             }`}
           >
             {block.title && (
-              <div class="callout-title flex items-center gap-2 text-sm font-semibold text-foreground">
+              <div class={`callout-title flex items-center gap-2 text-[14px] font-semibold ${
+                isWarning
+                  ? 'text-[#793400] dark:text-[#fb923c]'
+                  : isTip
+                  ? 'text-[#13852c] dark:text-[#4ade80]'
+                  : 'text-[var(--notion-link)]'
+              }`}>
                 <Icon name={isWarning ? 'alert-triangle' : isTip ? 'check-circle' : 'info'} size={16} />
                 <span>{block.title}</span>
               </div>
             )}
-            <p class="callout-text text-sm text-muted-foreground leading-relaxed m-0">
+            <p class="callout-text type-body-sm text-[var(--notion-ink-secondary)] leading-relaxed m-0">
               {block.text}
             </p>
           </aside>
@@ -181,7 +187,7 @@ function isSafeUrl(url?: string): boolean {
       }
 
       if (block.type === 'separator') {
-        return <hr class="section-divider my-8 border-0 h-px bg-border/60 w-full" />;
+        return <hr class="section-divider my-8 border-0 h-px bg-[var(--notion-hairline)] w-full" />;
       }
 
       if (block.type === 'image' && isSafeUrl(block.src)) {
@@ -192,10 +198,10 @@ function isSafeUrl(url?: string): boolean {
               alt={block.alt}
               loading="lazy"
               decoding="async"
-              class="max-w-full h-auto rounded-lg border border-border mx-auto shadow-xs block"
+              class="max-w-full h-auto rounded-[12px] border border-[var(--notion-hairline)] mx-auto shadow-[var(--shadow-notion-soft)] block"
             />
             {block.caption && (
-              <figcaption class="text-xs text-muted-foreground mt-2 font-mono">
+              <figcaption class="type-caption text-[var(--notion-ink-muted)] mt-2.5">
                 {block.caption}
               </figcaption>
             )}
@@ -218,18 +224,18 @@ function isSafeUrl(url?: string): boolean {
         }
         if (isSafeUrl(block.url)) {
           return (
-            <div class="inline-video-card video-external-fallback my-5 p-4 rounded-xl border border-border bg-card flex flex-col gap-1.5">
+            <div class="inline-video-card video-external-fallback my-5 p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] flex flex-col gap-1.5">
               {block.title && (
-                <div class="text-sm font-semibold text-foreground">{block.title}</div>
+                <div class="text-[15px] font-semibold text-[var(--notion-ink)]">{block.title}</div>
               )}
               {block.caption && (
-                <div class="text-xs text-muted-foreground">{block.caption}</div>
+                <div class="text-[13px] text-[var(--notion-ink-muted)]">{block.caption}</div>
               )}
               <a
                 href={block.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-xs font-medium text-primary underline break-all"
+                class="text-[13px] font-medium text-[var(--notion-link)] hover:underline break-all"
               >
                 Watch Video → ({block.url})
               </a>

@@ -100,17 +100,17 @@ export function renderInlineContentToHtml(content: any): string {
             : '#';
         const href = escapeHtml(safeHref);
         const isExternal = href.startsWith('http://') || href.startsWith('https://');
-        return `<a href="${href}" class="text-primary underline font-medium hover:text-primary/80 transition-colors"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${linkText}</a>`;
+        return `<a href="${href}" class="text-[var(--notion-link)] underline decoration-[var(--notion-link)]/35 hover:decoration-[var(--notion-link)] underline-offset-4 font-medium transition-colors"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${linkText}</a>`;
       }
 
       let text = escapeHtml(item.text || '');
       const styles = item.styles || {};
 
       if (styles.code) {
-        text = `<code class="px-1.5 py-0.5 rounded bg-muted font-mono text-[0.875em] text-foreground">${text}</code>`;
+        text = `<code class="px-1.5 py-0.5 rounded-[4px] bg-[var(--notion-canvas-soft)] border border-[var(--notion-hairline)] font-mono text-[0.875em] text-[var(--notion-ink)]">${text}</code>`;
       }
       if (styles.bold) {
-        text = `<strong class="font-semibold text-foreground">${text}</strong>`;
+        text = `<strong class="font-semibold text-[var(--notion-ink)]">${text}</strong>`;
       }
       if (styles.italic) {
         text = `<em>${text}</em>`;
@@ -119,7 +119,7 @@ export function renderInlineContentToHtml(content: any): string {
         text = `<u>${text}</u>`;
       }
       if (styles.strike) {
-        text = `<s class="line-through text-muted-foreground">${text}</s>`;
+        text = `<s class="line-through text-[var(--notion-ink-muted)]">${text}</s>`;
       }
 
       return text;
@@ -385,11 +385,11 @@ export function blockNoteToHtml(
     if (!currentListType || listItems.length === 0) return;
     if (currentListType === 'bulletListItem') {
       htmlChunks.push(
-        `<ul class="editorial-bullet-list my-4 ml-6 list-disc space-y-2 text-muted-foreground">\n${listItems.join('\n')}\n</ul>`
+        `<ul class="editorial-bullet-list my-4 ml-6 list-disc space-y-2 text-[var(--notion-ink-muted)]">\n${listItems.join('\n')}\n</ul>`
       );
     } else if (currentListType === 'numberedListItem') {
       htmlChunks.push(
-        `<ol class="editorial-ordered-list my-4 ml-6 list-decimal space-y-2 text-muted-foreground">\n${listItems.join('\n')}\n</ol>`
+        `<ol class="editorial-ordered-list my-4 ml-6 list-decimal space-y-2 text-[var(--notion-ink-muted)]">\n${listItems.join('\n')}\n</ol>`
       );
     } else if (currentListType === 'checkListItem') {
       htmlChunks.push(
@@ -423,11 +423,11 @@ export function blockNoteToHtml(
       if (block.type === 'checkListItem') {
         const isChecked = Boolean(block.props?.checked);
         listItems.push(
-          `  <li class="editorial-checklist-item flex items-start gap-2.5 text-base leading-relaxed text-muted-foreground"><span class="checklist-box font-mono font-bold text-xs ${isChecked ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground/60'}">${isChecked ? '✓' : '○'}</span><span class="text-foreground/90">${innerHtml}${nestedHtml}</span></li>`
+          `  <li class="editorial-checklist-item flex items-start gap-2.5 text-[16px] leading-relaxed text-[var(--notion-ink-muted)]"><span class="checklist-box font-mono font-bold text-xs ${isChecked ? 'text-[#13852c] dark:text-[#4ade80]' : 'text-[var(--notion-ink-faint)]'}">${isChecked ? '✓' : '○'}</span><span class="text-[var(--notion-ink-secondary)]">${innerHtml}${nestedHtml}</span></li>`
         );
       } else {
         listItems.push(
-          `  <li class="editorial-list-item text-base leading-relaxed text-muted-foreground"><span class="text-foreground/90">${innerHtml}${nestedHtml}</span></li>`
+          `  <li class="editorial-list-item text-[16px] leading-relaxed text-[var(--notion-ink-muted)]"><span class="text-[var(--notion-ink-secondary)]">${innerHtml}${nestedHtml}</span></li>`
         );
       }
       continue;
@@ -441,15 +441,15 @@ export function blockNoteToHtml(
         const text = renderInlineContentToHtml(block.content);
         if (level === 1) {
           htmlChunks.push(
-            `<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-10 mb-4 pt-2">${text}</h2>`
+            `<h2 class="type-h1 text-[var(--notion-ink)] mt-10 mb-4 pt-2">${text}</h2>`
           );
         } else if (level === 2) {
           htmlChunks.push(
-            `<h2 class="text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-8 mb-3 pt-2">${text}</h2>`
+            `<h2 class="type-h2 text-[var(--notion-ink)] mt-8 mb-3 pt-2">${text}</h2>`
           );
         } else {
           htmlChunks.push(
-            `<h3 class="text-lg sm:text-xl font-semibold tracking-tight text-foreground mt-6 mb-2">${text}</h3>`
+            `<h3 class="type-h3 text-[var(--notion-ink)] mt-6 mb-2">${text}</h3>`
           );
         }
         break;
@@ -461,7 +461,7 @@ export function blockNoteToHtml(
           // Empty line / spacer
           htmlChunks.push(`<div class="h-4" aria-hidden="true"></div>`);
         } else {
-          htmlChunks.push(`<p class="text-base text-muted-foreground leading-relaxed my-3.5 m-0">${text}</p>`);
+          htmlChunks.push(`<p class="type-body-md text-[var(--notion-ink-secondary)] leading-relaxed my-3.5 m-0">${text}</p>`);
         }
         break;
       }
@@ -469,7 +469,7 @@ export function blockNoteToHtml(
       case 'quote': {
         const text = renderInlineContentToHtml(block.content);
         htmlChunks.push(
-          `<blockquote class="editorial-blockquote border-l-2 border-primary/30 bg-muted/20 pl-5 py-3.5 my-6 rounded-r-md italic text-muted-foreground"><p class="text-base text-foreground/90 m-0 leading-relaxed">${text}</p></blockquote>`
+          `<blockquote class="editorial-blockquote border-l-[3px] border-[#0075de] bg-[var(--notion-canvas-soft)] pl-5 pr-4 py-3.5 my-6 rounded-r-[8px] italic text-[var(--notion-ink-secondary)]"><p class="type-body-md text-[var(--notion-ink)] m-0 leading-relaxed">${text}</p></blockquote>`
         );
         break;
       }
@@ -479,13 +479,13 @@ export function blockNoteToHtml(
         const variant = block.props?.variant || 'info';
         const text = renderInlineContentToHtml(block.content);
         htmlChunks.push(
-          `<aside class="callout-box ${variant} relative w-full rounded-lg border p-4 sm:p-5 my-6 shadow-xs flex flex-col gap-1.5 ${
+          `<aside class="callout-box ${variant} relative w-full rounded-[12px] border p-4 sm:p-5 my-6 shadow-[var(--shadow-notion-flat)] flex flex-col gap-1.5 ${
             variant === 'warning'
-              ? 'border-amber-500/30 bg-amber-500/10 text-amber-950 dark:text-amber-200'
+              ? 'border-[#dd5b00]/30 bg-[#dd5b00]/[0.06] text-[var(--notion-ink)]'
               : variant === 'tip'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-950 dark:text-emerald-200'
-              : 'border-border bg-muted/40 text-foreground'
-          }">${title ? `<div class="callout-title flex items-center gap-2 text-sm font-semibold text-foreground"><span>${escapeHtml(title)}</span></div>` : ''}<p class="callout-text text-sm text-muted-foreground leading-relaxed m-0">${text}</p></aside>`
+              ? 'border-[#1aae39]/30 bg-[#1aae39]/[0.06] text-[var(--notion-ink)]'
+              : 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)]'
+          }">${title ? `<div class="callout-title flex items-center gap-2 text-[14px] font-semibold ${variant === 'warning' ? 'text-[#793400] dark:text-[#fb923c]' : variant === 'tip' ? 'text-[#13852c] dark:text-[#4ade80]' : 'text-[var(--notion-link)]'}"><span>${escapeHtml(title)}</span></div>` : ''}<p class="callout-text type-body-sm text-[var(--notion-ink-secondary)] leading-relaxed m-0">${text}</p></aside>`
         );
         break;
       }
@@ -494,13 +494,13 @@ export function blockNoteToHtml(
         const codeText = blockNoteInlineToPlainText(block.content);
         const language = block.props?.language || '';
         htmlChunks.push(
-          `<div class="code-block-wrapper my-6 rounded-lg overflow-hidden border border-border bg-muted/40"><pre class="p-4 overflow-x-auto text-xs sm:text-sm font-mono text-foreground m-0"><code data-language="${escapeHtml(language)}">${escapeHtml(codeText)}</code></pre></div>`
+          `<div class="code-block-wrapper my-6 rounded-[12px] overflow-hidden border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)]"><pre class="p-4 overflow-x-auto text-[13px] font-mono text-[var(--notion-ink)] m-0"><code data-language="${escapeHtml(language)}">${escapeHtml(codeText)}</code></pre></div>`
         );
         break;
       }
 
       case 'divider': {
-        htmlChunks.push(`<hr class="section-divider my-8 border-0 h-px bg-border/60 w-full" />`);
+        htmlChunks.push(`<hr class="section-divider my-8 border-0 h-px bg-[var(--notion-hairline)] w-full" />`);
         break;
       }
 
@@ -509,7 +509,7 @@ export function blockNoteToHtml(
         const caption = block.props?.caption || '';
         if (url && !/^(javascript|vbscript|data:text\/html|blob:):?/i.test(url)) {
           htmlChunks.push(
-            `<figure class="editorial-figure my-8 text-center"><img src="${escapeHtml(url)}" alt="${escapeHtml(caption || 'Resource illustration')}" loading="lazy" decoding="async" class="max-w-full h-auto rounded-lg border border-border mx-auto shadow-xs block" />${caption ? `<figcaption class="text-xs text-muted-foreground mt-2 font-mono">${escapeHtml(caption)}</figcaption>` : ''}</figure>`
+            `<figure class="editorial-figure my-8 text-center"><img src="${escapeHtml(url)}" alt="${escapeHtml(caption || 'Resource illustration')}" loading="lazy" decoding="async" class="max-w-full h-auto rounded-[12px] border border-[var(--notion-hairline)] mx-auto shadow-[var(--shadow-notion-soft)] block" />${caption ? `<figcaption class="type-caption text-[var(--notion-ink-muted)] mt-2.5">${escapeHtml(caption)}</figcaption>` : ''}</figure>`
           );
         }
         break;
@@ -532,29 +532,29 @@ export function blockNoteToHtml(
           const headerRow = tableContent[0];
           const bodyRows = tableContent.slice(1);
 
-          let tableHtml = `<div class="table-scroll-container w-full overflow-x-auto my-6 rounded-lg border border-border bg-card shadow-xs">\n`;
-          tableHtml += `<table class="editorial-table w-full text-left text-sm border-collapse">\n`;
+          let tableHtml = `<div class="table-scroll-container w-full overflow-x-auto my-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)]">\n`;
+          tableHtml += `<table class="editorial-table w-full text-left text-[15px] border-collapse">\n`;
 
           if (headerRow && Array.isArray(headerRow.cells)) {
-            tableHtml += `<thead>\n<tr class="border-b border-border bg-muted/40">\n`;
+            tableHtml += `<thead>\n<tr class="border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)]">\n`;
             for (const cell of headerRow.cells) {
               const cellHtml = renderInlineContentToHtml(cell);
-              tableHtml += `<th scope="col" class="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">${cellHtml}</th>\n`;
+              tableHtml += `<th scope="col" class="px-4 py-3 type-eyebrow uppercase text-[var(--notion-ink-muted)]">${cellHtml}</th>\n`;
             }
             tableHtml += `</tr>\n</thead>\n`;
           }
 
           if (bodyRows.length > 0) {
-            tableHtml += `<tbody class="divide-y divide-border/60">\n`;
+            tableHtml += `<tbody class="divide-y divide-[var(--notion-hairline)]">\n`;
             for (const row of bodyRows) {
-              tableHtml += `<tr class="hover:bg-muted/20 transition-colors">\n`;
+              tableHtml += `<tr class="hover:bg-[var(--notion-canvas-soft)]/50 transition-colors">\n`;
               if (Array.isArray(row.cells)) {
                 row.cells.forEach((cell: any, idx: number) => {
                   const cellHtml = renderInlineContentToHtml(cell);
                   if (idx === 0) {
-                    tableHtml += `<th scope="row" class="px-4 py-3 font-medium text-foreground whitespace-nowrap">${cellHtml}</th>\n`;
+                    tableHtml += `<th scope="row" class="px-4 py-3 font-medium text-[var(--notion-ink)] whitespace-nowrap">${cellHtml}</th>\n`;
                   } else {
-                    tableHtml += `<td class="px-4 py-3 text-muted-foreground">${cellHtml}</td>\n`;
+                    tableHtml += `<td class="px-4 py-3 text-[var(--notion-ink-secondary)]">${cellHtml}</td>\n`;
                   }
                 });
               }

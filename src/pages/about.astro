@@ -117,7 +117,7 @@ const getDisplayName = (platform: string) => {
   description={pageDesc}
   currentPath="/about"
 >
-  <div class="page-container about-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-8 sm:pb-16 md:pt-9 md:pb-18 space-y-7 sm:space-y-8">
+  <div class="page-container about-page max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 space-y-10 sm:space-y-12">
     {sectionOrder.map((sectionId, idx) => {
       const isVisible = sectionVisibility[sectionId] !== false;
       if (!isVisible) return null;
@@ -125,23 +125,28 @@ const getDisplayName = (platform: string) => {
       if (sectionId === 'about-intro' || sectionId === 'intro') {
         return (
           <>
-            <section class="about-section about-intro-section space-y-3.5 sm:space-y-4" aria-labelledby="about-intro-title">
-              <header class="intro-header">
-                <h1 id="about-intro-title" class="about-title type-h1 text-foreground m-0 text-balance">
+            <section class="about-section about-intro-section flex flex-col gap-4 sm:gap-5" aria-labelledby="about-intro-title">
+              <header class="intro-header flex flex-col gap-2">
+                <div class="inline-flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2 h-2 rounded-full bg-[var(--notion-accent-sky)]"></span>
+                  <span class="w-2 h-2 rounded-full bg-[var(--notion-accent-purple)]"></span>
+                  <span class="w-2 h-2 rounded-full bg-[var(--notion-accent-orange)]"></span>
+                </div>
+                <h1 id="about-intro-title" class="about-title type-display-2 text-[var(--notion-ink)] m-0 text-balance">
                   {aboutPage.title || 'About Aakash Das'}
                 </h1>
               </header>
-              <div class="about-lead-copy space-y-3 max-w-[760px]">
+              <div class="about-lead-copy flex flex-col gap-4 max-w-[780px]">
                 {introParagraphs.map((para, pIdx) => {
                   if (pIdx === 0) {
                     return (
-                      <p class="about-lead type-body-lg text-foreground/90 leading-relaxed font-normal m-0">
+                      <p class="about-lead type-body-lg text-[var(--notion-ink)] leading-relaxed font-normal m-0">
                         {para.includes('RisePaisa') ? (
                           <>{para.split('RisePaisa')[0]}<a
                               href="https://risepaisa.com"
                               target="_blank"
                               rel="noopener noreferrer"
-                              class="brand-link font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors"
+                              class="brand-link font-semibold text-[var(--notion-link)] underline decoration-[var(--notion-link)]/35 underline-offset-4 hover:decoration-[var(--notion-link)] transition-colors"
                               aria-label="RisePaisa (opens in a new tab)"
                             >RisePaisa</a>{para.split('RisePaisa').slice(1).join('RisePaisa')}</>
                         ) : (
@@ -152,61 +157,67 @@ const getDisplayName = (platform: string) => {
                   }
                   if (pIdx === 1) {
                     return (
-                      <p class="about-body-text type-body text-muted-foreground leading-relaxed font-normal m-0">
+                      <p class="about-body-text type-body-md text-[var(--notion-ink-secondary)] leading-relaxed font-normal m-0">
                         {para}
                       </p>
                     );
                   }
                   return (
-                    <p class="about-sublead type-body text-muted-foreground leading-relaxed font-normal m-0">
+                    <p class="about-sublead type-body-md text-[var(--notion-ink-muted)] leading-relaxed font-normal m-0">
                       {para}
                     </p>
                   );
                 })}
               </div>
             </section>
-            <div class="h-px bg-border w-full" role="separator"></div>
+            <div class="h-px bg-[var(--notion-hairline)] w-full" role="separator"></div>
           </>
         );
       }
 
       if (sectionId === 'work') {
+        const workStickers = ['var(--notion-accent-sky)', 'var(--notion-accent-purple)', 'var(--notion-accent-teal)'];
         return (
           <>
-            <section class="about-section about-work-section space-y-4 sm:space-y-5" aria-labelledby="work-heading">
+            <section class="about-section about-work-section flex flex-col gap-5 sm:gap-6" aria-labelledby="work-heading">
               <div class="section-header">
-                <h2 id="work-heading" class="section-title text-2xl sm:text-[28px] font-semibold tracking-tight text-foreground m-0">
+                <h2 id="work-heading" class="section-title type-h1 text-[var(--notion-ink)] m-0">
                   My Work
                 </h2>
               </div>
 
-              <div class="cards-grid work-grid grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-                {workEntries.map((item) => (
-                  <article class="entry-card work-card rounded-xl border border-border bg-card text-card-foreground shadow-xs hover:border-border-strong transition-all flex flex-col h-full p-5 sm:p-6">
-                    <div class="card-top-bar flex items-center justify-between gap-2 mb-3 sm:mb-3.5">
-                      <span class="entry-index font-mono text-xs font-semibold px-2 py-0.5 rounded-md border border-border bg-secondary text-muted-foreground">
+              <div class="cards-grid work-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {workEntries.map((item, wIdx) => (
+                  <article class="entry-card work-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:-translate-y-0.5 transition-all flex flex-col h-full p-6">
+                    <div class="card-top-bar flex items-center justify-between gap-2 mb-4">
+                      <span class="entry-index inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
                         {item.index}
                       </span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={`background-color: ${workStickers[wIdx % workStickers.length]};`}
+                        aria-hidden="true"
+                      ></span>
                     </div>
-                    <h3 class="card-title text-lg sm:text-[19px] font-semibold tracking-tight text-foreground m-0 mb-2">
+                    <h3 class="card-title type-title text-[var(--notion-ink)] m-0 mb-2">
                       {item.name}
                     </h3>
-                    <p class="card-detail text-sm sm:text-[14.5px] text-muted-foreground leading-relaxed flex-1 m-0 mb-4">
+                    <p class="card-detail type-body-sm text-[var(--notion-ink-muted)] leading-relaxed flex-1 m-0 mb-4">
                       {item.desc}
                     </p>
                     {item.link && (
-                      <div class="card-action-wrap mt-auto pt-3.5 border-t border-border">
+                      <div class="card-action-wrap mt-auto pt-3.5 border-t border-[var(--notion-hairline)]">
                         <a
                           href={item.link.url}
                           target={item.link.isExternal ? '_blank' : undefined}
                           rel={item.link.isExternal ? 'noopener noreferrer' : undefined}
-                          class="entry-link inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:text-foreground/80 transition-colors no-underline group"
+                          class="entry-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--notion-link)] hover:opacity-80 transition-opacity no-underline group"
                         >
                           <span>{item.link.text}</span>
                           <Icon
                             name={item.link.isExternal ? 'arrow-up-right' : 'arrow-right'}
-                            size={12}
-                            class="link-arrow text-muted-foreground transition-transform group-hover:translate-x-0.5"
+                            size={14}
+                            class="link-arrow transition-transform group-hover:translate-x-0.5"
                           />
                         </a>
                       </div>
@@ -215,7 +226,7 @@ const getDisplayName = (platform: string) => {
                 ))}
               </div>
             </section>
-            <div class="h-px bg-border w-full" role="separator"></div>
+            <div class="h-px bg-[var(--notion-hairline)] w-full" role="separator"></div>
           </>
         );
       }
@@ -223,31 +234,32 @@ const getDisplayName = (platform: string) => {
       if (sectionId === 'media') {
         return (
           <>
-            <section class="about-section about-media-section space-y-4 sm:space-y-5" aria-labelledby="media-heading">
+            <section class="about-section about-media-section flex flex-col gap-5 sm:gap-6" aria-labelledby="media-heading">
               <div class="section-header">
-                <h2 id="media-heading" class="section-title text-2xl sm:text-[28px] font-semibold tracking-tight text-foreground m-0">
+                <h2 id="media-heading" class="section-title type-h1 text-[var(--notion-ink)] m-0">
                   Conversations & Media
                 </h2>
               </div>
 
-              <div class="media-cards-list space-y-4">
+              <div class="media-cards-list flex flex-col gap-4">
                 {mediaEntries.map((mediaEntry) => (
-                  <article class="media-feature-card rounded-xl border border-border bg-card text-card-foreground shadow-xs hover:border-border-strong transition-all p-5 sm:p-6 md:p-7 space-y-3">
-                    <div class="media-card-header">
-                      <div class="media-badge-group flex items-center gap-2 flex-wrap">
-                        <span class="card-role-badge media-role-badge inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-medium border border-border bg-secondary text-muted-foreground">
+                  <article class="media-feature-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all p-6 sm:p-7 flex flex-col gap-3">
+                    <div class="media-card-header flex items-center justify-between gap-2">
+                      <div class="media-badge-group flex items-center gap-2.5 flex-wrap">
+                        <span class="card-role-badge media-role-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
                           {mediaEntry.role}
                         </span>
-                        <span class="media-format-tag inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-medium text-muted-foreground">
+                        <span class="media-format-tag type-eyebrow uppercase text-[var(--notion-ink-muted)]">
                           {mediaEntry.format || 'Featured Interview'}
                         </span>
                       </div>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[var(--notion-accent-pink)] shrink-0" aria-hidden="true"></span>
                     </div>
-                    <div class="media-card-body space-y-2">
-                      <h3 class="media-show-title text-lg sm:text-[19px] font-semibold tracking-tight text-foreground m-0">
+                    <div class="media-card-body flex flex-col gap-2">
+                      <h3 class="media-show-title type-title text-[var(--notion-ink)] m-0">
                         {mediaEntry.show}
                       </h3>
-                      <p class="media-show-desc text-sm sm:text-base text-muted-foreground leading-relaxed m-0 max-w-2xl">
+                      <p class="media-show-desc type-body-md text-[var(--notion-ink-muted)] leading-relaxed m-0 max-w-2xl">
                         {mediaEntry.desc}
                       </p>
                     </div>
@@ -255,55 +267,57 @@ const getDisplayName = (platform: string) => {
                 ))}
               </div>
             </section>
-            <div class="h-px bg-border w-full" role="separator"></div>
+            <div class="h-px bg-[var(--notion-hairline)] w-full" role="separator"></div>
           </>
         );
       }
 
       if (sectionId === 'education') {
+        const eduStickers = ['var(--notion-accent-teal)', 'var(--notion-accent-sky)'];
         return (
           <>
-            <section class="about-section about-education-section space-y-4 sm:space-y-5" aria-labelledby="education-heading">
+            <section class="about-section about-education-section flex flex-col gap-5 sm:gap-6" aria-labelledby="education-heading">
               <div class="section-header">
-                <h2 id="education-heading" class="section-title text-2xl sm:text-[28px] font-semibold tracking-tight text-foreground m-0">
+                <h2 id="education-heading" class="section-title type-h1 text-[var(--notion-ink)] m-0">
                   Education
                 </h2>
               </div>
 
-              <div class="cards-grid education-grid grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
-                {educationEntries.map((edu) => (
-                  <article class="entry-card education-card rounded-xl border border-border bg-card text-card-foreground shadow-xs hover:border-border-strong transition-all p-5 sm:p-6 flex flex-col space-y-2.5 h-full">
-                    <div class="card-top-bar flex items-center justify-between gap-2">
-                      <span class="entry-index font-mono text-xs font-semibold px-2 py-0.5 rounded-md border border-border bg-secondary text-muted-foreground">
-                        {edu.index}
+              <div class="cards-grid education-grid grid grid-cols-1 md:grid-cols-2 gap-6">
+                {educationEntries.map((edu, edIdx) => (
+                  <article class="entry-card education-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all p-6 flex flex-col gap-2.5 h-full">
+                    <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
+                      <span class="entry-index inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+                        <span class="w-1.5 h-1.5 rounded-full" style={`background-color: ${eduStickers[edIdx % eduStickers.length]};`} aria-hidden="true"></span>
+                        <span>{edu.index}</span>
                       </span>
                       {edu.period && (
-                        <span class="edu-period-tag text-xs font-mono text-muted-foreground">
+                        <span class="edu-period-tag type-eyebrow text-[var(--notion-ink-muted)]">
                           {edu.period}
                         </span>
                       )}
                     </div>
-                    <h3 class="card-title text-lg font-semibold tracking-tight text-foreground m-0">
+                    <h3 class="card-title type-title text-[var(--notion-ink)] m-0">
                       {edu.title}
                     </h3>
                     {edu.degree && (
-                      <p class="edu-degree-line text-sm font-medium text-foreground m-0">
+                      <p class="edu-degree-line type-body-sm font-medium text-[var(--notion-ink-secondary)] m-0">
                         {edu.degree}
                       </p>
                     )}
                     {edu.institution && (
-                      <p class="edu-institution-line text-xs text-muted-foreground m-0">
+                      <p class="edu-institution-line type-caption text-[var(--notion-ink-muted)] m-0">
                         {edu.institution}
                       </p>
                     )}
                     {edu.desc && (
-                      <p class="card-detail text-sm text-muted-foreground leading-relaxed m-0 flex-1">
+                      <p class="card-detail type-body-sm text-[var(--notion-ink-muted)] leading-relaxed m-0 flex-1">
                         {edu.desc}
                       </p>
                     )}
                     {edu.status && (
-                      <div class="edu-status-wrap inline-flex items-center gap-1.5 pt-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-auto">
-                        <span class="status-pulse-dot w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+                      <div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto border-t border-[var(--notion-hairline)] text-[13px] font-semibold text-[#13852c] dark:text-[#4ade80]">
+                        <span class="status-pulse-dot w-2 h-2 rounded-full bg-[#1aae39] animate-pulse" aria-hidden="true"></span>
                         <span class="status-text">{edu.status}</span>
                       </div>
                     )}
@@ -311,48 +325,50 @@ const getDisplayName = (platform: string) => {
                 ))}
               </div>
             </section>
-            <div class="h-px bg-border w-full" role="separator"></div>
+            <div class="h-px bg-[var(--notion-hairline)] w-full" role="separator"></div>
           </>
         );
       }
 
       if (sectionId === 'experience' && experienceEntries.length > 0) {
+        const expStickers = ['var(--notion-accent-orange)', 'var(--notion-accent-purple)'];
         return (
           <>
-            <section class="about-section about-experience-section space-y-4 sm:space-y-5" aria-labelledby="experience-heading">
+            <section class="about-section about-experience-section flex flex-col gap-5 sm:gap-6" aria-labelledby="experience-heading">
               <div class="section-header">
-                <h2 id="experience-heading" class="section-title text-2xl sm:text-[28px] font-semibold tracking-tight text-foreground m-0">
+                <h2 id="experience-heading" class="section-title type-h1 text-[var(--notion-ink)] m-0">
                   Experience
                 </h2>
               </div>
 
-              <div class="cards-grid experience-grid grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+              <div class="cards-grid experience-grid grid grid-cols-1 md:grid-cols-2 gap-6">
                 {experienceEntries.map((exp, eIdx) => (
-                  <article class="entry-card experience-card rounded-xl border border-border bg-card text-card-foreground shadow-xs hover:border-border-strong transition-all p-5 sm:p-6 flex flex-col space-y-2.5 h-full">
-                    <div class="card-top-bar flex items-center justify-between gap-2">
-                      <span class="entry-index font-mono text-xs font-semibold px-2 py-0.5 rounded-md border border-border bg-secondary text-muted-foreground">
-                        {String(eIdx + 1).padStart(2, '0')}
+                  <article class="entry-card experience-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all p-6 flex flex-col gap-2.5 h-full">
+                    <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
+                      <span class="entry-index inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+                        <span class="w-1.5 h-1.5 rounded-full" style={`background-color: ${expStickers[eIdx % expStickers.length]};`} aria-hidden="true"></span>
+                        <span>{String(eIdx + 1).padStart(2, '0')}</span>
                       </span>
                       {exp.period && (
-                        <span class="exp-period-tag text-xs font-mono text-muted-foreground">
+                        <span class="exp-period-tag type-eyebrow text-[var(--notion-ink-muted)]">
                           {exp.period}
                         </span>
                       )}
                     </div>
-                    <h3 class="card-title text-lg font-semibold tracking-tight text-foreground m-0">
+                    <h3 class="card-title type-title text-[var(--notion-ink)] m-0">
                       {exp.position}
                     </h3>
-                    <p class="exp-org-line text-sm font-medium text-foreground m-0">
+                    <p class="exp-org-line type-body-sm font-medium text-[var(--notion-ink-secondary)] m-0">
                       {exp.organization}
                     </p>
                     {exp.desc && (
-                      <p class="card-detail text-sm text-muted-foreground leading-relaxed m-0 flex-1">
+                      <p class="card-detail type-body-sm text-[var(--notion-ink-muted)] leading-relaxed m-0 flex-1">
                         {exp.desc}
                       </p>
                     )}
                     {exp.status && (
-                      <div class="exp-status-wrap inline-flex items-center gap-1.5 pt-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-auto">
-                        <span class="status-pulse-dot w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+                      <div class="exp-status-wrap inline-flex items-center gap-2 pt-3 mt-auto border-t border-[var(--notion-hairline)] text-[13px] font-semibold text-[#13852c] dark:text-[#4ade80]">
+                        <span class="status-pulse-dot w-2 h-2 rounded-full bg-[#1aae39] animate-pulse" aria-hidden="true"></span>
                         <span class="status-text">{exp.status}</span>
                       </div>
                     )}
@@ -360,16 +376,17 @@ const getDisplayName = (platform: string) => {
                 ))}
               </div>
             </section>
-            <div class="h-px bg-border w-full" role="separator"></div>
+            <div class="h-px bg-[var(--notion-hairline)] w-full" role="separator"></div>
           </>
         );
       }
 
       if (sectionId === 'contact') {
+        const contactDots = ['var(--notion-accent-sky)', 'var(--notion-accent-purple)', 'var(--notion-accent-pink)', 'var(--notion-accent-teal)'];
         return (
-          <section class="about-section about-contact-section space-y-4 sm:space-y-5" aria-labelledby="contact-heading">
+          <section class="about-section about-contact-section rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-6 sm:p-8 flex flex-col gap-5" aria-labelledby="contact-heading">
             <div class="section-header">
-              <h2 id="contact-heading" class="section-title text-2xl sm:text-[28px] font-semibold tracking-tight text-foreground m-0">
+              <h2 id="contact-heading" class="section-title type-h2 text-[var(--notion-ink)] m-0">
                 Get in Touch
               </h2>
             </div>
@@ -377,23 +394,24 @@ const getDisplayName = (platform: string) => {
             <div class="contact-actions-row flex items-center gap-3 flex-wrap">
               <a
                 href={`mailto:${siteConfig.email}`}
-                class="email-cta-btn btn btn-primary inline-flex items-center gap-2 h-10 px-4 text-xs font-mono font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm no-underline"
+                class="email-cta-btn notion-btn-primary inline-flex items-center gap-2 no-underline"
               >
                 <Icon name="mail" size={16} />
                 <span>{siteConfig.email}</span>
               </a>
 
-              <div class="social-links-pills flex items-center gap-2 flex-wrap" aria-label="Social Channels">
-                {siteConfig.socialLinks.map((social) => (
+              <div class="social-links-pills flex items-center gap-2.5 flex-wrap" aria-label="Social Channels">
+                {siteConfig.socialLinks.map((social, sIdx) => (
                   <a
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="social-channel-pill inline-flex items-center gap-1.5 h-10 px-3.5 text-xs font-medium rounded-md border border-input bg-background hover:bg-secondary hover:text-foreground text-foreground transition-colors shadow-xs no-underline"
+                    class="social-channel-pill notion-btn-utility inline-flex items-center gap-2 no-underline"
                     aria-label={`${social.platform} (@${social.handle})`}
                   >
+                    <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${contactDots[sIdx % contactDots.length]};`} aria-hidden="true"></span>
                     <span>{getDisplayName(social.platform)}</span>
-                    <Icon name="arrow-up-right" size={11} class="external-arrow text-muted-foreground/70" />
+                    <Icon name="arrow-up-right" size={12} class="external-arrow text-[var(--notion-ink-muted)]" />
                   </a>
                 ))}
               </div>
@@ -406,10 +424,10 @@ const getDisplayName = (platform: string) => {
     })}
 
     <!-- Discreet Administrator Sign-In Entry Point -->
-    <div class="admin-entry-wrap pt-10 pb-2 flex justify-center text-center">
+    <div class="admin-entry-wrap pt-8 pb-2 flex justify-center text-center">
       <a
         href="/admin"
-        class="admin-sign-in-link text-[11px] font-normal text-muted-foreground/35 hover:text-muted-foreground/75 transition-colors duration-200 no-underline"
+        class="admin-sign-in-link text-[12px] font-normal text-[var(--notion-ink-faint)] opacity-60 hover:opacity-100 hover:text-[var(--notion-link)] transition-all duration-200 no-underline"
         aria-label="Admin Sign In"
       >
         Sign in

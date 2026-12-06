@@ -33,20 +33,25 @@ test.describe('Premium Light Mode & WCAG AA Verification', () => {
     { name: '404 Error Page', path: '/404' },
   ];
 
-  test('1. Light Mode Baseline is pure white canvas with refined primary text', async ({ page }) => {
+  test('1. Light Mode Baseline is warm Notion canvas with near-black primary text', async ({ page }) => {
     await page.goto('/');
 
     const styles = await page.evaluate(() => {
       const body = window.getComputedStyle(document.body);
-      const h1 = window.getComputedStyle(document.querySelector('h1')!);
+      const h2 = window.getComputedStyle(document.querySelector('#featured-resources-heading, h2')!);
+      const heroH1 = window.getComputedStyle(document.querySelector('h1')!);
       return {
         bodyBg: body.backgroundColor,
-        textPrimary: h1.color,
+        textPrimary: body.color,
+        headingInk: h2.color,
+        heroInk: heroH1.color,
       };
     });
 
-    expect(styles.bodyBg).toBe('rgb(255, 255, 255)'); // #FFFFFF
-    expect(styles.textPrimary).toBe('rgb(23, 23, 23)'); // #171717
+    expect(styles.bodyBg).toBe('rgb(246, 245, 244)'); // #f6f5f4 Notion warm canvas
+    expect(styles.textPrimary).toBe('rgb(0, 0, 0)'); // #000000 Notion ink
+    expect(styles.headingInk).toBe('rgb(0, 0, 0)'); // #000000 Notion ink on light canvas
+    expect(styles.heroInk).toBe('rgb(255, 255, 255)'); // #ffffff on #213183 hero band
   });
 
   test('2. Meta color-scheme and theme-color reflect light mode', async ({ page }) => {
@@ -56,7 +61,7 @@ test.describe('Premium Light Mode & WCAG AA Verification', () => {
     await expect(colorSchemeMeta).toHaveAttribute('content', 'light');
 
     const themeMeta = page.locator('meta[name="theme-color"]');
-    await expect(themeMeta).toHaveAttribute('content', '#FFFFFF');
+    await expect(themeMeta).toHaveAttribute('content', '#f6f5f4');
   });
 
   test('3. Website uses light mode throughout across all routes without dark backgrounds', async ({ page }) => {
@@ -78,8 +83,8 @@ test.describe('Premium Light Mode & WCAG AA Verification', () => {
       expect(consoleErrors).toEqual([]);
 
       const bg = await page.evaluate(() => window.getComputedStyle(document.body).backgroundColor);
-      // Main background is pure white #FFFFFF
-      expect(bg).toBe('rgb(255, 255, 255)');
+      // Main background is warm Notion canvas #f6f5f4
+      expect(bg).toBe('rgb(246, 245, 244)');
     }
   });
 
@@ -118,7 +123,7 @@ test.describe('Premium Light Mode & WCAG AA Verification', () => {
     expect(mutedRatio).toBeGreaterThanOrEqual(4.5);
   });
 
-  test('5. Primary Button provides crisp contrast on sage background', async ({ page }) => {
+  test('5. Primary Button provides WCAG AA contrast on Notion blue background', async ({ page }) => {
     await page.goto('/');
 
     const primaryBtn = page.locator('.btn-primary').first();
@@ -132,8 +137,8 @@ test.describe('Premium Light Mode & WCAG AA Verification', () => {
     const btnBgRgb = parseRgb(initialStyles.bg);
     const btnTextRgb = parseRgb(initialStyles.color);
     const contrast = getContrastRatio(btnBgRgb, btnTextRgb);
-    // Dark #171717 text on #A5CFA8 sage green has contrast ratio > 7:1 (AAA)
-    expect(contrast).toBeGreaterThanOrEqual(7.0);
+    // White #ffffff text on #0075de Notion blue meets WCAG 2.2 AA (>= 4.5:1)
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
   });
 
   test('6. Icons & SVGs adapt with stroke=currentColor and do not vanish', async ({ page }) => {

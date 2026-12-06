@@ -83,10 +83,10 @@ export const AdminPortal: React.FC = () => {
 
   if (status === 'initializing') {
     return (
-      <div className="min-h-[85vh] flex flex-col items-center justify-center px-4">
-        <div className="flex flex-col items-center gap-3 text-muted-foreground">
-          <Loader2 className="w-6 h-6 animate-spin text-foreground" />
-          <p className="text-xs font-mono">Verifying administrator session...</p>
+      <div className="min-h-[85vh] bg-[var(--notion-canvas-soft)] flex flex-col items-center justify-center px-4">
+        <div className="flex flex-col items-center gap-3 text-[var(--notion-ink-muted)]">
+          <Loader2 className="w-6 h-6 animate-spin text-[#0075de]" />
+          <p className="text-[13px] font-medium">Verifying administrator session...</p>
         </div>
       </div>
     );
@@ -106,7 +106,7 @@ export const AdminPortal: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col overflow-x-clip">
+    <div className="min-h-screen bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] flex flex-col overflow-x-clip">
       <AdminHeader
         user={user}
         onLogout={logout}
@@ -115,16 +115,16 @@ export const AdminPortal: React.FC = () => {
       />
 
       {isDevPreview && (
-        <div className="bg-amber-500/10 border-b border-amber-500/20 px-3 sm:px-4 py-2 text-center text-[11px] sm:text-xs font-mono text-amber-800 dark:text-amber-300 flex items-center justify-center gap-2">
-          <Info className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+        <div className="bg-[#dd5b00]/8 border-b border-[#dd5b00]/20 px-3 sm:px-4 py-2 text-center text-[12px] font-medium text-[#793400] dark:text-[#fb923c] flex items-center justify-center gap-2">
+          <Info className="w-3.5 h-3.5 text-[#dd5b00] dark:text-[#fb923c] shrink-0" />
           <span className="leading-snug">
             Development Preview Mode Active. Live Firestore writes require Google Sign-In.
           </span>
         </div>
       )}
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
-        <div className="flex flex-col lg:flex-row gap-4 lg:gap-8 items-start">
+      <main className="flex-1 max-w-[1200px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+        <div className="flex flex-col lg:flex-row gap-5 lg:gap-8 items-start">
           <AdminSidebar
             activeTab={activeTab}
             onSelectTab={handleSelectTab}

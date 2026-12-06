@@ -51,7 +51,7 @@ export const JournalList: React.FC<JournalListProps> = ({
   return (
     <div className="space-y-6">
       {isDevPreview && (
-        <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs">
+        <div className="p-3.5 rounded-[12px] border border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] text-[13px]">
           <strong>Development Preview Mode:</strong> Changes are preserved locally until Google Sign-In.
         </div>
       )}
@@ -66,7 +66,7 @@ export const JournalList: React.FC<JournalListProps> = ({
         <button
           type="button"
           onClick={onCreate}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs shrink-0 cursor-pointer"
+          className="w-full sm:w-auto notion-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 text-[13px] font-medium shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Create Article</span>
@@ -82,7 +82,7 @@ export const JournalList: React.FC<JournalListProps> = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search articles by title or excerpt..."
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-input bg-background text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+            className="w-full pl-9 pr-3 py-2 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
           />
         </div>
 
@@ -107,7 +107,7 @@ export const JournalList: React.FC<JournalListProps> = ({
       {/* Simple Article List */}
       <div className="space-y-3">
         {filteredArticles.length === 0 ? (
-          <div className="p-10 text-center border border-dashed border-border rounded-xl text-muted-foreground">
+          <div className="p-10 text-center border border-dashed border-[var(--notion-hairline)] rounded-[16px] bg-[var(--notion-surface)] text-[var(--notion-ink-muted)]">
             <FileText className="w-9 h-9 mx-auto mb-2 opacity-30" />
             <p className="text-sm font-medium text-foreground m-0">No articles found</p>
             <p className="text-xs text-muted-foreground mt-1 m-0">
@@ -123,7 +123,7 @@ export const JournalList: React.FC<JournalListProps> = ({
             return (
               <div
                 key={art.slug}
-                className="article-card p-4 sm:p-5 rounded-xl border border-border bg-card shadow-xs hover:border-border-strong transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="article-card p-4 sm:p-5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
                 data-article-slug={art.slug}
               >
                 <div className="space-y-1.5 min-w-0 flex-1">
@@ -154,7 +154,7 @@ export const JournalList: React.FC<JournalListProps> = ({
                   <button
                     type="button"
                     onClick={() => onEdit(art.slug)}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-xs font-medium rounded-lg border border-border bg-background hover:bg-secondary text-foreground transition-colors shadow-xs cursor-pointer"
+                    className="notion-btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer"
                     aria-label={`Edit Article ${art.slug}`}
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -177,7 +177,7 @@ export const JournalList: React.FC<JournalListProps> = ({
                   <button
                     type="button"
                     onClick={() => setDeleteConfirmSlug(art.slug)}
-                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg border border-destructive/20 bg-destructive/5 hover:bg-destructive/15 text-xs font-medium text-destructive transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-[8px] border border-destructive/20 bg-destructive/5 hover:bg-destructive/15 text-[12px] font-medium text-destructive transition-colors cursor-pointer"
                     aria-label={`Delete Article ${art.slug}`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -193,7 +193,7 @@ export const JournalList: React.FC<JournalListProps> = ({
       {/* Delete Confirmation Modal */}
       {deleteConfirmSlug && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-xs">
-          <div className="w-full max-w-md p-6 rounded-2xl border border-border bg-card shadow-xl space-y-4">
+          <div className="w-full max-w-md p-6 rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-elevated)] space-y-4">
             <div className="flex items-center gap-3 text-destructive">
               <div className="p-2.5 rounded-full bg-destructive/10">
                 <AlertCircle className="w-5 h-5" />
@@ -209,7 +209,7 @@ export const JournalList: React.FC<JournalListProps> = ({
               <button
                 type="button"
                 onClick={() => setDeleteConfirmSlug(null)}
-                className="px-4 py-2 text-xs font-medium rounded-lg border border-border bg-background hover:bg-secondary text-foreground transition-colors cursor-pointer"
+                className="notion-btn-utility px-4 py-2 text-[13px] font-medium cursor-pointer"
               >
                 Cancel
               </button>
@@ -219,7 +219,7 @@ export const JournalList: React.FC<JournalListProps> = ({
                   onDelete(deleteConfirmSlug);
                   setDeleteConfirmSlug(null);
                 }}
-                className="px-4 py-2 text-xs font-medium rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors shadow-xs cursor-pointer"
+                className="px-4 py-2 text-[13px] font-medium rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors shadow-[var(--shadow-notion-soft)] cursor-pointer"
               >
                 Delete Article
               </button>

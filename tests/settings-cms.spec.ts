@@ -101,7 +101,8 @@ test.describe('Simplified Website Settings CMS QA', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('nav[aria-label="Admin Navigation"] button:has-text("Website Settings")').click();
+    await page.locator('button[aria-label="Open navigation menu"]').click();
+    await page.locator('nav[aria-label="Mobile Admin Navigation"] button:has-text("Website Settings")').click();
 
     await expect(page.locator('h1:has-text("Website Settings")')).toBeVisible();
 

@@ -12,13 +12,17 @@ import '../styles/global.css';
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#f6f5f4" />
     <meta name="robots" content="noindex, nofollow" />
 
     <!-- Browser Tab Title -->
     <title>Admin Portal — Aakash Das</title>
     <meta name="title" content="Admin Portal — Aakash Das" />
     <meta name="description" content="Private administration portal for Aakash Das website." />
+
+    <!-- Inter Self-Hosted Font Preloads -->
+    <link rel="preload" href="/fonts/inter-v12-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/inter-v12-latin-700.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -46,7 +50,7 @@ import '../styles/global.css';
       }
     </script>
   </head>
-  <body class="min-h-screen bg-background text-foreground antialiased selection:bg-primary/10 selection:text-primary">
+  <body class="min-h-screen bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] antialiased selection:bg-[#0075de]/15 selection:text-[#0075de]">
     <AdminPortal client:only="react" />
   </body>
 </html>

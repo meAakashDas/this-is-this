@@ -243,7 +243,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
             Profile
           </h1>
           {isDirty && (
-            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] border border-[#dd5b00]/25">
               Unsaved changes
             </span>
           )}
@@ -254,7 +254,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
             <button
               type="button"
               onClick={handleReset}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg border border-border bg-card hover:bg-secondary text-foreground cursor-pointer whitespace-nowrap"
+              className="flex-1 sm:flex-initial notion-btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -265,7 +265,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            className="flex-1 sm:flex-initial notion-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
           >
             {isSaving ? (
               <>
@@ -285,9 +285,9 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
       {saveStatus && (
         <div
           role="alert"
-          className={`rounded-lg border px-4 py-3 text-xs flex items-center justify-between gap-3 ${
+          className={`rounded-[12px] border px-4 py-3 text-[13px] flex items-center justify-between gap-3 ${
             saveStatus.type === 'success'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
               : 'border-destructive/30 bg-destructive/10 text-destructive'
           }`}
         >
@@ -310,8 +310,8 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
       )}
 
       {/* Section 1: Identity & Photo */}
-      <section className="p-5 rounded-xl border border-border bg-card space-y-5">
-        <h2 className="text-sm font-semibold text-foreground m-0">Identity & Photograph</h2>
+      <section className="p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-5">
+        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Identity & Photograph</h2>
 
         <div className="space-y-3">
           {formData.profileImage ? (
@@ -370,7 +370,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
                 setFormData((prev) => ({ ...prev, profileImageAlt: e.target.value }))
               }
               placeholder="Aakash Das portrait"
-              className="w-full text-xs rounded-lg border border-input bg-background px-3 py-2 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
             />
           </div>
         </div>
@@ -387,7 +387,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
               onChange={(e) =>
                 setFormData((prev) => ({ ...prev, fullName: e.target.value }))
               }
-              className="w-full text-xs rounded-lg border border-input bg-background px-3 py-2 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
             />
           </div>
 
@@ -402,7 +402,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
               onChange={(e) =>
                 setFormData((prev) => ({ ...prev, displayName: e.target.value }))
               }
-              className="w-full text-xs rounded-lg border border-input bg-background px-3 py-2 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
             />
           </div>
 
@@ -418,15 +418,15 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
                 setFormData((prev) => ({ ...prev, tagline: e.target.value }))
               }
               placeholder="Founder, Finance Specialist & Technology Builder"
-              className="w-full text-xs rounded-lg border border-input bg-background px-3 py-2 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
             />
           </div>
         </div>
       </section>
 
       {/* Section 2: Biography */}
-      <section className="p-5 rounded-xl border border-border bg-card space-y-4">
-        <h2 className="text-sm font-semibold text-foreground m-0">Biography</h2>
+      <section className="p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-4">
+        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Biography</h2>
         <BiographyEditor
           paragraphs={formData.biographyParagraphs}
           onChange={(paragraphs) =>
@@ -436,8 +436,8 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
       </section>
 
       {/* Section 3: Contact */}
-      <section className="p-5 rounded-xl border border-border bg-card space-y-4">
-        <h2 className="text-sm font-semibold text-foreground m-0">Contact</h2>
+      <section className="p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-4">
+        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Contact</h2>
         <ContactEditor
           contact={formData.contact}
           onChange={(contact) =>

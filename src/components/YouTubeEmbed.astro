@@ -18,7 +18,7 @@ const embedUrl = isValidId
 
 {isValidId && (
   <div class="video-responsive-wrapper w-full my-6" style="content-visibility: auto; contain-intrinsic-size: 720px 405px;">
-    <div class="video-player-box relative w-full aspect-video rounded-xl border border-border bg-black overflow-hidden shadow-xs">
+    <div class="video-player-box relative w-full aspect-video rounded-[12px] border border-[var(--notion-hairline)] bg-black overflow-hidden shadow-[var(--shadow-notion-soft)]">
       <iframe
         src={embedUrl}
         title={data!.title || 'Educational Video Resource'}
@@ -29,8 +29,8 @@ const embedUrl = isValidId
         class="absolute inset-0 w-full h-full border-0"
       />
     </div>
-    {data!.caption && <p class="video-caption text-xs text-muted-foreground text-center mt-2">{data!.caption}</p>}
-    <div class="video-print-fallback hidden print:block text-xs text-muted-foreground mt-2 border border-border p-2 rounded">
+    {data!.caption && <p class="video-caption type-caption text-[var(--notion-ink-muted)] text-center mt-2.5">{data!.caption}</p>}
+    <div class="video-print-fallback hidden print:block text-xs text-[var(--notion-ink-muted)] mt-2 border border-[var(--notion-hairline)] p-2.5 rounded-[8px]">
       <strong>Video Reference:</strong> {data!.title} — Online streaming available at {permanentUrl}
     </div>
   </div>

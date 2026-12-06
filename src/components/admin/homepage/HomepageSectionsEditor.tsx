@@ -62,24 +62,24 @@ export const HomepageSectionsEditor: React.FC<HomepageSectionsEditorProps> = ({
   };
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 space-y-3">
-      <h3 className="text-sm font-semibold text-foreground m-0">Section Visibility</h3>
+    <div className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 space-y-3">
+      <h3 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Section Visibility</h3>
 
       <div className="space-y-2">
         {activeSections.map((sec, index) => (
           <div
             key={sec.id}
-            className={`flex items-center justify-between gap-4 p-3 rounded-lg border ${
+            className={`flex items-center justify-between gap-4 p-3 rounded-[8px] border ${
               sec.visible
-                ? 'border-border bg-background'
-                : 'border-border/50 bg-secondary/20 opacity-70'
+                ? 'border-[var(--notion-hairline)] bg-[var(--notion-surface)]'
+                : 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] opacity-70'
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="text-xs font-mono text-muted-foreground shrink-0">
+              <span className="text-[12px] font-semibold text-[var(--notion-ink-muted)] shrink-0">
                 0{index + 1}
               </span>
-              <span className="text-xs font-medium text-foreground truncate">
+              <span className="text-[13px] font-medium text-[var(--notion-ink)] truncate">
                 {sec.name}
               </span>
             </div>
@@ -87,17 +87,17 @@ export const HomepageSectionsEditor: React.FC<HomepageSectionsEditorProps> = ({
             <button
               type="button"
               onClick={() => handleToggle(sec.id)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border border-border bg-card hover:bg-secondary text-foreground cursor-pointer shrink-0"
+              className="notion-btn-utility inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium cursor-pointer shrink-0"
               aria-label={`Toggle visibility of ${sec.name}`}
             >
               {sec.visible ? (
                 <>
-                  <Eye className="w-3.5 h-3.5 text-emerald-500" />
+                  <Eye className="w-3.5 h-3.5 text-[#1aae39]" />
                   <span>Visible</span>
                 </>
               ) : (
                 <>
-                  <EyeOff className="w-3.5 h-3.5 text-muted-foreground" />
+                  <EyeOff className="w-3.5 h-3.5 text-[var(--notion-ink-muted)]" />
                   <span>Hidden</span>
                 </>
               )}

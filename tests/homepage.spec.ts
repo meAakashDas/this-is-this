@@ -370,7 +370,7 @@ test.describe('AakashDas.live — Simplified Homepage QA', () => {
       return window.getComputedStyle(document.body).backgroundColor;
     });
 
-    expect(bgColor).toBe('rgb(255, 255, 255)');
+    expect(bgColor).toBe('rgb(246, 245, 244)');
   });
 });
 

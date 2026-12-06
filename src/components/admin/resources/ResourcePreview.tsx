@@ -171,7 +171,7 @@ export const ResourcePreview: React.FC<ResourcePreviewProps> = ({ resource }) =>
                 {/* Header Section */}
                 <header className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-medium border border-border bg-secondary text-muted-foreground">
+                    <span className="px-2.5 py-0.5 rounded-full text-[12px] font-semibold border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
                       NO. {num}
                     </span>
                     <span className="text-xs font-mono text-muted-foreground">
@@ -179,7 +179,7 @@ export const ResourcePreview: React.FC<ResourcePreviewProps> = ({ resource }) =>
                     </span>
                   </div>
 
-                  <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                  <h1 className="type-h1 text-[var(--notion-ink)]">
                     {title}
                   </h1>
 
@@ -191,28 +191,28 @@ export const ResourcePreview: React.FC<ResourcePreviewProps> = ({ resource }) =>
                   <div className="flex items-center gap-2.5 pt-2 flex-wrap">
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-medium rounded-md border border-input bg-background shadow-xs text-foreground"
+                      className="notion-btn-utility inline-flex items-center gap-1.5 h-9 px-3.5 text-[13px] font-medium text-[var(--notion-ink)]"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Save as PDF</span>
                     </button>
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-medium rounded-md border border-input bg-background shadow-xs text-foreground"
+                      className="notion-btn-utility inline-flex items-center gap-1.5 h-9 px-3.5 text-[13px] font-medium text-[var(--notion-ink)]"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>Save as DOCX</span>
                     </button>
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-medium rounded-md border border-input bg-background shadow-xs text-foreground"
+                      className="notion-btn-utility inline-flex items-center gap-1.5 h-9 px-3.5 text-[13px] font-medium text-[var(--notion-ink)]"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>View as PDF</span>
                     </button>
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-medium rounded-md border border-input bg-background shadow-xs text-foreground"
+                      className="notion-btn-utility inline-flex items-center gap-1.5 h-9 px-3.5 text-[13px] font-medium text-[var(--notion-ink)]"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                       <span>Share</span>
@@ -248,7 +248,7 @@ export const ResourcePreview: React.FC<ResourcePreviewProps> = ({ resource }) =>
                       {attachments.map((att) => (
                         <div
                           key={att.id}
-                          className="rounded-xl border border-border bg-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+                          className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[var(--shadow-notion-soft)]"
                         >
                           <div className="space-y-1">
                             <h3 className="text-sm font-semibold tracking-tight text-foreground m-0">
@@ -260,7 +260,7 @@ export const ResourcePreview: React.FC<ResourcePreviewProps> = ({ resource }) =>
                               </p>
                             )}
                             <div className="flex items-center gap-2 pt-0.5">
-                              <span className="px-2 py-0.5 rounded-md text-[11px] font-mono border border-border bg-secondary text-muted-foreground">
+                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
                                 {att.fileExtension.toUpperCase()}
                               </span>
                               <span className="text-xs font-mono text-muted-foreground">
@@ -268,7 +268,7 @@ export const ResourcePreview: React.FC<ResourcePreviewProps> = ({ resource }) =>
                               </span>
                             </div>
                           </div>
-                          <div className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-medium rounded-md bg-primary text-primary-foreground shadow-xs shrink-0 cursor-default">
+                          <div className="inline-flex items-center justify-center gap-1.5 h-9 px-5 text-[13px] font-medium rounded-full bg-[#0075de] text-white shadow-[var(--shadow-notion-soft)] shrink-0 cursor-default">
                             <span>Download</span>
                             <Download className="w-3.5 h-3.5" />
                           </div>
@@ -287,7 +287,7 @@ export const ResourcePreview: React.FC<ResourcePreviewProps> = ({ resource }) =>
                       {externalLinks.map((lnk) => (
                         <div
                           key={lnk.id}
-                          className="rounded-xl border border-border bg-card p-4 flex items-center justify-between gap-3"
+                          className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-4 flex items-center justify-between gap-3"
                         >
                           <div>
                             <div className="text-sm font-semibold text-foreground">{lnk.label}</div>

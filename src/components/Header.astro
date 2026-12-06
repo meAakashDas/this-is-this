@@ -11,19 +11,23 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 ---
 
-<header class="site-header sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 transition-colors">
-  <div class="page-container header-inner max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex h-16 items-center justify-between">
-    <!-- Brand -->
-    <div class="brand flex items-center gap-6 sm:gap-8">
-      <a href="/" class="brand-link inline-flex items-center group text-foreground no-underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-md" aria-label="Aakash Das — Home">
-        <span class="brand-name font-semibold text-[15px] tracking-tight text-foreground transition-colors group-hover:text-foreground/80">
+<header class="site-header notion-nav-bar sticky top-0 z-50 w-full bg-[var(--notion-canvas)]/95 backdrop-blur-sm supports-[backdrop-filter]:bg-[var(--notion-canvas)]/90 transition-colors">
+  <div class="page-container header-inner max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex h-16 items-center justify-between gap-4">
+    <!-- Brand + Desktop Navigation -->
+    <div class="brand flex items-center gap-6 sm:gap-8 min-w-0">
+      <a
+        href="/"
+        class="brand-link inline-flex items-center group text-foreground no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0075de] rounded-[5px] py-1"
+        aria-label="Aakash Das — Home"
+      >
+        <span class="brand-name font-bold text-[16px] tracking-[-0.25px] text-foreground transition-opacity group-hover:opacity-75">
           {siteConfig.name}
         </span>
       </a>
 
-      <!-- Desktop Navigation — Clean Apple Editorial style -->
-      <nav class="desktop-nav hidden sm:flex items-center gap-6" aria-label="Primary Navigation">
-        <ul class="nav-list flex items-center gap-5 md:gap-6 list-none m-0 p-0">
+      <!-- Desktop Navigation — Notion clean inline tabs -->
+      <nav class="desktop-nav hidden sm:flex items-center gap-1" aria-label="Primary Navigation">
+        <ul class="nav-list flex items-center gap-1 list-none m-0 p-0">
           {siteConfig.navItems.map((item) => {
             const isActive =
               currentPath === item.href ||
@@ -32,10 +36,10 @@ const { currentPath = '/' } = Astro.props;
               <li>
                 <a
                   href={item.href}
-                  class={`nav-link text-[15px] tracking-tight transition-colors no-underline ${
+                  class={`nav-link relative inline-flex items-center px-3 py-1.5 rounded-[5px] text-[15px] leading-[1.33] transition-colors no-underline ${
                     isActive
-                      ? 'nav-link-active text-foreground font-semibold'
-                      : 'text-muted-foreground hover:text-foreground font-medium'
+                      ? 'nav-link-active text-[#0075de] dark:text-[#5ca8f5] font-semibold bg-[#0075de]/[0.07]'
+                      : 'text-[var(--notion-ink-secondary)] hover:text-foreground hover:bg-[var(--notion-canvas-soft)] font-medium'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -49,29 +53,29 @@ const { currentPath = '/' } = Astro.props;
     </div>
 
     <!-- Right Controls -->
-    <div class="header-actions flex items-center gap-2">
-      <!-- Direct Contact CTA -->
+    <div class="header-actions flex items-center gap-2 shrink-0">
+      <!-- Direct Contact CTA (Notion Utility Button) -->
       <a
-        class="header-contact-link hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-md border border-input bg-background hover:bg-secondary hover:text-foreground text-foreground transition-colors shadow-xs no-underline"
+        class="header-contact-link notion-btn-utility hidden sm:inline-flex items-center gap-1.5 text-[14px] font-medium no-underline"
         href={`mailto:${siteConfig.email}`}
       >
         <span>Say hello</span>
-        <Icon name="arrow-up-right" size={12} class="text-muted-foreground" />
+        <Icon name="arrow-up-right" size={13} class="text-[var(--notion-ink-muted)]" />
       </a>
 
-      <!-- Theme Switcher (Instant & Persistent) -->
+      <!-- Theme Switcher (Utility Button) -->
       <button
         type="button"
         id="theme-toggle-btn"
         data-theme-toggle
-        class="theme-toggle-btn inline-flex items-center justify-center h-8.5 w-8.5 rounded-md border border-input bg-background text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        class="theme-toggle-btn inline-flex items-center justify-center h-9 w-9 rounded-[8px] border border-border bg-[var(--notion-surface)] text-[var(--notion-ink-muted)] hover:text-foreground hover:bg-[var(--notion-canvas-soft)] transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0075de]"
         aria-label="Toggle theme"
       >
         <span class="dark:hidden flex items-center justify-center">
-          <Icon name="moon" size={14} />
+          <Icon name="moon" size={15} />
         </span>
         <span class="hidden dark:flex items-center justify-center">
-          <Icon name="sun" size={14} />
+          <Icon name="sun" size={15} />
         </span>
       </button>
 
@@ -79,24 +83,24 @@ const { currentPath = '/' } = Astro.props;
       <button
         type="button"
         id="mobile-nav-toggle"
-        class="mobile-menu-btn sm:hidden inline-flex items-center justify-center h-8.5 w-8.5 rounded-md border border-input bg-background text-foreground hover:bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring cursor-pointer"
+        class="mobile-menu-btn sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-[8px] border border-border bg-[var(--notion-surface)] text-foreground hover:bg-[var(--notion-canvas-soft)] transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0075de] cursor-pointer"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
       >
         <span class="menu-icon-open flex items-center justify-center">
-          <Icon name="menu" size={16} />
+          <Icon name="menu" size={17} />
         </span>
         <span class="menu-icon-close flex items-center justify-center" style="display: none;">
-          <Icon name="x" size={16} />
+          <Icon name="x" size={17} />
         </span>
       </button>
     </div>
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-nav-drawer" class="mobile-drawer border-b border-border bg-background shadow-sm sm:hidden" hidden>
-    <div class="page-container mobile-drawer-inner max-w-5xl mx-auto px-4 py-4">
+  <div id="mobile-nav-drawer" class="mobile-drawer border-b border-border bg-[var(--notion-canvas)] shadow-[var(--shadow-notion-soft)] sm:hidden" hidden>
+    <div class="page-container mobile-drawer-inner max-w-[1200px] mx-auto px-4 py-3">
       <nav aria-label="Mobile Navigation">
         <ul class="mobile-nav-list flex flex-col gap-1 list-none m-0 p-0">
           {siteConfig.navItems.map((item) => {
@@ -107,10 +111,10 @@ const { currentPath = '/' } = Astro.props;
               <li>
                 <a
                   href={item.href}
-                  class={`mobile-nav-link flex items-center px-3 py-2.5 text-sm font-medium rounded-md transition-colors no-underline ${
+                  class={`mobile-nav-link flex items-center justify-between px-3 py-2.5 min-h-[44px] text-[15px] rounded-[5px] transition-colors no-underline ${
                     isActive
-                      ? 'mobile-nav-link-active bg-secondary text-foreground font-semibold'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60'
+                      ? 'mobile-nav-link-active bg-[#0075de]/[0.08] text-[#0075de] dark:text-[#5ca8f5] font-semibold border-l-[3px] border-[#0075de]'
+                      : 'text-[var(--notion-ink-secondary)] hover:text-foreground hover:bg-[var(--notion-canvas-soft)] font-medium'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -119,13 +123,13 @@ const { currentPath = '/' } = Astro.props;
               </li>
             );
           })}
-          <li class="pt-2 mt-2 border-t border-border">
+          <li class="pt-2.5 mt-2 border-t border-border">
             <a
               href={`mailto:${siteConfig.email}`}
-              class="mobile-nav-link mobile-nav-contact flex items-center justify-between px-3 py-2.5 text-sm font-medium text-foreground rounded-md hover:bg-secondary transition-colors no-underline"
+              class="mobile-nav-link mobile-nav-contact flex items-center justify-between px-3 py-2.5 min-h-[44px] text-[15px] font-medium text-foreground rounded-[8px] border border-border bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] transition-colors no-underline"
             >
               <span>Say hello</span>
-              <span class="text-xs font-mono text-muted-foreground">{siteConfig.email}</span>
+              <span class="text-[13px] text-[#0075de] dark:text-[#5ca8f5] font-medium truncate ml-3">{siteConfig.email}</span>
             </a>
           </li>
         </ul>
@@ -136,7 +140,6 @@ const { currentPath = '/' } = Astro.props;
 
 <script>
   function setupHeader() {
-    // Theme toggle setup
     const toggleBtns = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
     toggleBtns.forEach((btn) => {
       if (btn.dataset.bound === 'true') return;
@@ -148,7 +151,6 @@ const { currentPath = '/' } = Astro.props;
       });
     });
 
-    // Mobile nav drawer setup
     const toggleBtn = document.getElementById('mobile-nav-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
     if (!toggleBtn || !drawer) return;

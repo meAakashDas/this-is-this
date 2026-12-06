@@ -311,7 +311,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
             type="button"
             onClick={() => handleSave(false)}
             disabled={isSaving || isPublishing}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg border border-border bg-card hover:bg-secondary text-foreground disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            className="flex-1 sm:flex-initial notion-btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
           >
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -325,7 +325,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
             type="button"
             onClick={() => handleSave(true)}
             disabled={isSaving || isPublishing}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            className="flex-1 sm:flex-initial notion-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
           >
             {isPublishing ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -340,9 +340,9 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
       {statusMessage && (
         <div
           role="alert"
-          className={`rounded-lg border px-4 py-3 text-xs flex items-center justify-between gap-3 ${
+          className={`rounded-[12px] border px-4 py-3 text-[13px] flex items-center justify-between gap-3 ${
             statusMessage.type === 'success'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
               : 'border-destructive/30 bg-destructive/10 text-destructive'
           }`}
         >
@@ -365,8 +365,8 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
       )}
 
       {/* Section 1: Introduction & Biography */}
-      <section className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-foreground m-0">Introduction & Biography</h2>
+      <section className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 sm:p-6 space-y-4">
+        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Introduction & Biography</h2>
 
         <div className="space-y-1.5">
           <label htmlFor="about-heading-input" className="text-xs font-medium text-foreground block">
@@ -377,7 +377,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full px-3 py-2 text-xs font-medium rounded-lg border border-input bg-background text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+            className="w-full px-3 py-2 text-[13px] font-medium rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
             placeholder="About Aakash Das"
           />
         </div>
@@ -388,7 +388,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
             <button
               type="button"
               onClick={handleAddParagraph}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-xs font-medium rounded-lg border border-border bg-background hover:bg-secondary text-foreground cursor-pointer"
+              className="notion-btn-utility inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Paragraph</span>
@@ -399,7 +399,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
             {introParagraphs.map((para, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-lg border border-border bg-background space-y-2"
+                className="p-3.5 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono text-muted-foreground">
@@ -423,7 +423,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
                   value={para}
                   onChange={(e) => handleUpdateParagraph(idx, e.target.value)}
                   placeholder="Enter biography paragraph..."
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-input bg-card text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 leading-relaxed resize-y"
+                  className="w-full px-3 py-2 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] leading-relaxed resize-y"
                 />
               </div>
             ))}
@@ -432,26 +432,26 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
       </section>
 
       {/* Section 2: My Work */}
-      <section className="rounded-xl border border-border bg-card p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-foreground m-0">My Work</h2>
+      <section className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 sm:p-6 space-y-4">
+        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">My Work</h2>
         <WorkEditor workEntries={workEntries} onChange={setWorkEntries} />
       </section>
 
       {/* Section 3: Conversations & Media */}
-      <section className="rounded-xl border border-border bg-card p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-foreground m-0">Conversations & Media</h2>
+      <section className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 sm:p-6 space-y-4">
+        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Conversations & Media</h2>
         <MediaMentionsEditor mediaEntries={mediaEntries} onChange={setMediaEntries} />
       </section>
 
       {/* Section 4: Education */}
-      <section className="rounded-xl border border-border bg-card p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-foreground m-0">Education</h2>
+      <section className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 sm:p-6 space-y-4">
+        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Education</h2>
         <EducationEditor educationEntries={educationEntries} onChange={setEducationEntries} />
       </section>
 
       {/* Section 5: Professional Experience */}
-      <section className="rounded-xl border border-border bg-card p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-foreground m-0">Professional Experience</h2>
+      <section className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 sm:p-6 space-y-4">
+        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Professional Experience</h2>
         <ExperienceEditor
           experienceEntries={experienceEntries}
           onChange={setExperienceEntries}

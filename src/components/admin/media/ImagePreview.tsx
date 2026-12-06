@@ -25,9 +25,9 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
 
   return (
     <div className={`space-y-3 ${className}`}>
-      <div className="relative group rounded-2xl border border-border bg-card overflow-hidden p-3 flex flex-col sm:flex-row items-center gap-4">
+      <div className="relative group rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] overflow-hidden p-3 flex flex-col sm:flex-row items-center gap-4">
         {/* Thumbnail View */}
-        <div className="relative w-28 h-28 shrink-0 rounded-xl overflow-hidden bg-secondary border border-border">
+        <div className="relative w-28 h-28 shrink-0 rounded-[8px] overflow-hidden bg-[var(--notion-canvas-soft)] border border-[var(--notion-hairline)]">
           <img
             src={src}
             alt={alt || 'Profile Preview'}
@@ -38,7 +38,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
             }}
           />
           {isTemporary && (
-            <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-medium bg-amber-500/90 text-white">
+            <span className="absolute top-1 left-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#dd5b00]/90 text-white">
               Preview
             </span>
           )}
@@ -62,7 +62,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
             <button
               type="button"
               onClick={() => setIsZoomed(true)}
-              className="inline-flex items-center gap-1.5 h-7 px-2.5 text-xs font-medium rounded-lg border border-border bg-background hover:bg-secondary text-foreground transition-colors cursor-pointer"
+              className="notion-btn-utility inline-flex items-center gap-1.5 h-7 px-2.5 text-[12px] font-medium cursor-pointer"
             >
               <Eye className="w-3 h-3 text-muted-foreground" />
               <span>Zoom</span>
@@ -72,7 +72,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
               <button
                 type="button"
                 onClick={onReplace}
-                className="inline-flex items-center gap-1.5 h-7 px-2.5 text-xs font-medium rounded-lg border border-border bg-background hover:bg-secondary text-foreground transition-colors cursor-pointer"
+                className="notion-btn-utility inline-flex items-center gap-1.5 h-7 px-2.5 text-[12px] font-medium cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3 text-muted-foreground" />
                 <span>Replace</span>
@@ -83,7 +83,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
               <button
                 type="button"
                 onClick={onRemove}
-                className="inline-flex items-center gap-1.5 h-7 px-2.5 text-xs font-medium rounded-lg border border-destructive/20 bg-destructive/5 text-destructive hover:bg-destructive/15 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-7 px-2.5 text-[12px] font-medium rounded-[8px] border border-destructive/20 bg-destructive/5 text-destructive hover:bg-destructive/15 transition-colors cursor-pointer"
               >
                 <Trash2 className="w-3 h-3" />
                 <span>Remove</span>
@@ -101,7 +101,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
           onClick={() => setIsZoomed(false)}
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer"
         >
-          <div className="max-w-md w-full bg-card border border-border rounded-2xl overflow-hidden shadow-2xl p-4 space-y-3 cursor-default">
+          <div className="max-w-md w-full bg-[var(--notion-surface)] border border-[var(--notion-hairline)] rounded-[16px] overflow-hidden shadow-[var(--shadow-notion-elevated)] p-4 space-y-3 cursor-default">
             <img
               src={src}
               alt={alt}

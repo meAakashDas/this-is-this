@@ -27,9 +27,9 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <Button
-        variant="ghost"
+        variant="utility"
         size="icon"
-        className="h-9 w-9 rounded-md text-muted-foreground hover:text-foreground"
+        className="h-9 w-9 text-muted-foreground hover:text-foreground"
         aria-label="Toggle theme"
       >
         <Sun className="h-4 w-4" />
@@ -39,16 +39,16 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="ghost"
+      variant="utility"
       size="icon"
       onClick={toggleTheme}
-      className="h-9 w-9 rounded-md text-muted-foreground hover:text-foreground transition-colors"
+      className="h-9 w-9 text-muted-foreground hover:text-foreground"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
     >
       {theme === 'dark' ? (
-        <Sun className="h-4 w-4 transition-transform duration-200 rotate-0 scale-100" />
+        <Sun className="h-4 w-4 transition-transform duration-200" />
       ) : (
-        <Moon className="h-4 w-4 transition-transform duration-200 rotate-0 scale-100" />
+        <Moon className="h-4 w-4 transition-transform duration-200" />
       )}
     </Button>
   );

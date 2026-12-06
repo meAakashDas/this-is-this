@@ -359,9 +359,9 @@ export const HomepageEditor: React.FC<HomepageEditorProps> = ({ isDevPreview = f
       {saveStatus && (
         <div
           role="alert"
-          className={`rounded-lg border px-4 py-3 text-xs flex items-center justify-between gap-3 ${
+          className={`rounded-[12px] border px-4 py-3 text-[13px] flex items-center justify-between gap-3 ${
             saveStatus.type === 'success'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
               : 'border-destructive/30 bg-destructive/10 text-destructive'
           }`}
         >
@@ -390,10 +390,10 @@ export const HomepageEditor: React.FC<HomepageEditorProps> = ({ isDevPreview = f
             key={tab.id}
             type="button"
             onClick={() => setSubTab(tab.id)}
-            className={`px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer ${
+            className={`px-3.5 py-1.5 text-[13px] font-medium rounded-full cursor-pointer transition-colors ${
               subTab === tab.id
-                ? 'bg-primary text-primary-foreground'
-                : 'border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground'
+                ? 'bg-[#0075de] text-white'
+                : 'border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink-muted)] hover:bg-[var(--notion-canvas-soft)] hover:text-[var(--notion-ink)]'
             }`}
           >
             {tab.label}

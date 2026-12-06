@@ -39,19 +39,19 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
   return (
     <div className="space-y-4">
       {/* Preview Bar & Switchers */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-xl border border-border bg-card shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)]">
         <div className="flex items-center gap-2">
           <Eye className="w-4 h-4 text-primary" />
           <span className="text-xs font-semibold text-foreground">
             Public Website Mirror Preview
           </span>
           <span
-            className={`text-[10px] font-mono px-2 py-0.5 rounded-md border ${
+            className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
               status === 'published'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
                 : status === 'archived'
-                ? 'border-border bg-secondary text-muted-foreground'
-                : 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400'
+                ? 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)]'
+                : 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
             }`}
           >
             {status.toUpperCase()}
@@ -124,12 +124,12 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
       <div
         className={`mx-auto transition-all ${
           deviceMode === 'mobile'
-            ? 'w-full max-w-[390px] border-4 border-muted-foreground/30 rounded-[32px] overflow-hidden shadow-xl my-4 bg-background'
-            : 'w-full rounded-xl border border-border bg-background shadow-xs'
+            ? 'w-full max-w-[390px] border-4 border-[var(--notion-ink-faint)]/35 rounded-[32px] overflow-hidden shadow-[var(--shadow-notion-elevated)] my-4 bg-[var(--notion-canvas-soft)]'
+            : 'w-full rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] shadow-[var(--shadow-notion-soft)]'
         }`}
       >
         {/* Mock browser top bar */}
-        <div className="px-4 py-2 border-b border-border bg-secondary/50 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+        <div className="px-4 py-2 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas)] flex items-center justify-between text-[11px] font-medium text-[var(--notion-ink-muted)]">
           <span className="truncate">
             https://aakashdas.live/journal/{viewMode === 'detail' ? slug : ''}
           </span>
@@ -277,7 +277,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <blockquote
                           key={block.id || bIdx}
-                          className="border-l-2 border-border pl-4 sm:pl-5 my-5 italic text-foreground/80 font-normal text-sm sm:text-[15.5px]"
+                          className="border-l-[3px] border-[#0075de] bg-[var(--notion-canvas-soft)] pl-4 pr-4 py-3 rounded-r-[8px] my-5 italic text-[var(--notion-ink-secondary)] font-normal text-[15px]"
                         >
                           "{block.text}"
                         </blockquote>
@@ -416,7 +416,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                         </p>
                       ))}
                       {sec.quote && (
-                        <blockquote className="border-l-2 border-border pl-4 sm:pl-5 my-5 italic text-foreground/80 font-normal text-sm sm:text-[15.5px]">
+                        <blockquote className="border-l-[3px] border-[#0075de] bg-[var(--notion-canvas-soft)] pl-4 pr-4 py-3 rounded-r-[8px] my-5 italic text-[var(--notion-ink-secondary)] font-normal text-[15px]">
                           "{sec.quote}"
                         </blockquote>
                       )}

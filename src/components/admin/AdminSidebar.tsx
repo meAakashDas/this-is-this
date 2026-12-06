@@ -78,8 +78,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar Navigation (1024px+ unchanged) */}
-      <aside className="hidden lg:block w-52 shrink-0">
-        <nav aria-label="Admin Navigation" className="flex flex-col gap-1">
+      <aside className="hidden lg:block w-56 shrink-0">
+        <nav aria-label="Admin Navigation" className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-2 flex flex-col gap-1">
           {NAV_ITEMS.map((item) => {
             const IconComponent = item.icon;
             const isActive = activeTab === item.id;
@@ -90,15 +90,15 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 type="button"
                 onClick={() => onSelectTab(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer text-left w-full ${
+                className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-[5px] text-[13px] font-medium whitespace-nowrap cursor-pointer text-left w-full transition-colors border-l-[3px] ${
                   isActive
-                    ? 'bg-primary text-primary-foreground font-semibold'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/70'
+                    ? 'bg-[#0075de]/10 text-[#0075de] dark:text-[#5ca8f5] border-[#0075de] font-semibold'
+                    : 'text-[var(--notion-ink-secondary)] hover:text-[var(--notion-ink)] hover:bg-[var(--notion-canvas-soft)] border-transparent'
                 }`}
               >
                 <IconComponent
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-primary-foreground' : 'text-muted-foreground'
+                    isActive ? 'text-[#0075de] dark:text-[#5ca8f5]' : 'text-[var(--notion-ink-muted)]'
                   }`}
                 />
                 <span>{item.label}</span>
@@ -112,7 +112,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-foreground/25 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
             aria-hidden="true"
             onClick={() => onCloseMobile?.()}
           />
@@ -122,17 +122,17 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Admin Navigation Drawer"
-            className="relative z-10 w-[280px] max-w-[85vw] h-full bg-background border-r border-border shadow-xl flex flex-col"
+            className="relative z-10 w-[280px] max-w-[85vw] h-full bg-[var(--notion-surface)] border-r border-[var(--notion-hairline)] shadow-[var(--shadow-notion-elevated)] flex flex-col"
           >
-            <div className="h-14 px-4 border-b border-border flex items-center justify-between gap-2 shrink-0">
+            <div className="h-14 px-4 border-b border-[var(--notion-hairline)] flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
-                    user?.isDevPreview ? 'bg-amber-500' : 'bg-emerald-500'
+                    user?.isDevPreview ? 'bg-[#dd5b00]' : 'bg-[#1aae39]'
                   }`}
                   aria-hidden="true"
                 />
-                <span className="text-sm font-semibold text-foreground truncate">
+                <span className="text-[14px] font-semibold text-[var(--notion-ink)] truncate">
                   Admin Menu
                 </span>
               </div>
@@ -141,30 +141,30 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 type="button"
                 onClick={() => onCloseMobile?.()}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center justify-center w-10 h-10 -mr-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary cursor-pointer"
+                className="inline-flex items-center justify-center w-10 h-10 -mr-1.5 rounded-[8px] text-[var(--notion-ink-muted)] hover:text-[var(--notion-ink)] hover:bg-[var(--notion-canvas-soft)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {user && (
-              <div className="px-4 py-3 border-b border-border/60 bg-secondary/25 flex items-center justify-between gap-2">
+              <div className="px-4 py-3 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-xs font-medium text-foreground truncate">
+                  <div className="text-[13px] font-semibold text-[var(--notion-ink)] truncate">
                     {user.displayName || 'Aakash Das'}
                   </div>
                   {user.email && (
-                    <div className="text-[11px] font-mono text-muted-foreground truncate mt-0.5">
+                    <div className="text-[11px] text-[var(--notion-ink-muted)] truncate mt-0.5">
                       {user.email}
                     </div>
                   )}
                 </div>
                 {user.isDevPreview ? (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 shrink-0">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] border border-[#dd5b00]/25 shrink-0">
                     Dev Preview
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80] border border-[#1aae39]/25 shrink-0">
                     <ShieldCheck className="w-3 h-3" />
                     <span>Authorized</span>
                   </span>
@@ -186,15 +186,15 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                     type="button"
                     onClick={() => handleMobileSelect(item.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`inline-flex items-center gap-3 px-3.5 min-h-[44px] py-2.5 rounded-lg text-sm font-medium cursor-pointer text-left w-full transition-colors ${
+                    className={`inline-flex items-center gap-3 px-3.5 min-h-[44px] py-2.5 rounded-[5px] text-[14px] font-medium cursor-pointer text-left w-full transition-colors border-l-[3px] ${
                       isActive
-                        ? 'bg-primary text-primary-foreground font-semibold'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/70'
+                        ? 'bg-[#0075de]/10 text-[#0075de] dark:text-[#5ca8f5] border-[#0075de] font-semibold'
+                        : 'text-[var(--notion-ink-secondary)] hover:text-[var(--notion-ink)] hover:bg-[var(--notion-canvas-soft)] border-transparent'
                     }`}
                   >
                     <IconComponent
                       className={`w-4 h-4 shrink-0 ${
-                        isActive ? 'text-primary-foreground' : 'text-muted-foreground'
+                        isActive ? 'text-[#0075de] dark:text-[#5ca8f5]' : 'text-[var(--notion-ink-muted)]'
                       }`}
                     />
                     <span className="truncate">{item.label}</span>
@@ -203,12 +203,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               })}
             </nav>
 
-            <div className="p-3 border-t border-border/60 shrink-0">
+            <div className="p-3 border-t border-[var(--notion-hairline)] shrink-0">
               <a
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 px-3.5 min-h-[44px] py-2 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary no-underline"
+                className="flex items-center justify-between gap-2 px-3.5 min-h-[44px] py-2 rounded-[5px] text-[13px] font-medium text-[var(--notion-ink-muted)] hover:text-[var(--notion-link)] hover:bg-[var(--notion-canvas-soft)] no-underline"
               >
                 <span>View Live Site</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />

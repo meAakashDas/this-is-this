@@ -182,7 +182,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       />
 
       {/* Mode Switch Tabs */}
-      <div className="flex items-center gap-1 p-1 bg-secondary/50 rounded-xl border border-border/60 max-w-xs">
+      <div className="flex items-center gap-1 p-1 bg-[var(--notion-canvas-soft)] rounded-[8px] border border-[var(--notion-hairline)] max-w-xs">
         <button
           type="button"
           onClick={() => setActiveTab('upload')}
@@ -216,10 +216,10 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onClick={() => fileInputRef.current?.click()}
-          className={`relative border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all ${
+          className={`relative border-2 border-dashed rounded-[16px] p-6 sm:p-8 text-center cursor-pointer transition-all ${
             isDragging
-              ? 'border-primary bg-primary/5 scale-[0.99]'
-              : 'border-border/80 hover:border-foreground/40 bg-secondary/30 hover:bg-secondary/50'
+              ? 'border-[#0075de] bg-[#0075de]/5 scale-[0.99]'
+              : 'border-[var(--notion-hairline)] hover:border-[var(--border-strong)] bg-[var(--notion-surface)]'
           }`}
         >
           <div className="flex flex-col items-center justify-center gap-2.5 max-w-sm mx-auto">
@@ -238,7 +238,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
         </div>
       ) : (
         /* Manual Path or Local Asset Selector */
-        <div className="p-4 rounded-2xl border border-border bg-card space-y-3">
+        <div className="p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-3">
           <div>
             <label className="text-xs font-medium text-foreground block">
               Asset Path or External URL
@@ -254,12 +254,12 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               value={manualPath}
               onChange={(e) => setManualPath(e.target.value)}
               placeholder="/images/aakash-das.webp"
-              className="flex-1 text-xs px-3 py-2 rounded-lg border border-input bg-background text-foreground font-mono placeholder:font-sans focus:outline-none focus:ring-1 focus:ring-primary"
+              className="flex-1 text-[13px] px-3 py-2 rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] placeholder:text-[var(--notion-ink-faint)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
             />
             <button
               type="button"
               onClick={() => handleApplyManualPath(manualPath)}
-              className="px-3 py-2 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shrink-0 cursor-pointer"
+              className="notion-btn-primary px-4 py-2 text-[13px] font-medium shrink-0 cursor-pointer"
             >
               Apply Image
             </button>
@@ -298,7 +298,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       {notice && (
         <div
           role="status"
-          className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2"
+          className="rounded-[12px] border border-[#dd5b00]/25 bg-[#dd5b00]/10 p-3 text-[13px] text-[#793400] dark:text-[#fb923c] flex items-start gap-2"
         >
           <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
           <span className="leading-relaxed">{notice}</span>
@@ -309,7 +309,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-destructive/20 bg-destructive/10 p-3 text-xs text-destructive flex items-start gap-2"
+          className="rounded-[12px] border border-destructive/20 bg-destructive/10 p-3 text-[13px] text-destructive flex items-start gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span className="leading-relaxed">{error}</span>

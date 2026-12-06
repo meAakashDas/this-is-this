@@ -86,9 +86,9 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
       </div>
 
       {/* Preview Container Frame */}
-      <div className="flex justify-center bg-muted/20 rounded-xl p-4 md:p-6 border border-border/60 overflow-hidden">
+      <div className="flex justify-center bg-[var(--notion-canvas-soft)] rounded-[16px] p-4 md:p-6 border border-[var(--notion-hairline)] overflow-hidden">
         <div
-          className={`transition-all duration-300 bg-background text-foreground rounded-2xl shadow-lg border border-border overflow-hidden ${
+          className={`transition-all duration-300 bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] rounded-[12px] shadow-[var(--shadow-notion-elevated)] border border-[var(--notion-hairline)] overflow-hidden ${
             device === 'desktop' ? 'w-full max-w-4xl' : 'w-[390px] min-w-[390px]'
           }`}
         >
@@ -113,7 +113,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
               if (sectionId === 'intro') {
                 return (
                   <div key="intro" className="space-y-4">
-                    <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+                    <h1 className="type-h1 text-[var(--notion-ink)]">
                       {title || 'About Aakash Das'}
                     </h1>
                     <div className="space-y-3 max-w-3xl text-sm md:text-base leading-relaxed text-muted-foreground">
@@ -138,17 +138,17 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
                 return (
                   <div key="work" className="space-y-4">
-                    <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground">
+                    <h2 className="type-h2 text-[var(--notion-ink)]">
                       My Work
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {visibleWorks.map((work) => (
                         <div
                           key={work.id || work.index}
-                          className="rounded-xl border border-border bg-card p-4 flex flex-col justify-between shadow-xs"
+                          className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-5 flex flex-col justify-between shadow-[var(--shadow-notion-soft)]"
                         >
                           <div>
-                            <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-md border border-border bg-secondary text-muted-foreground mb-2 inline-block">
+                            <span className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)] mb-2 inline-block">
                               {work.index}
                             </span>
                             <h3 className="text-base font-semibold text-foreground mb-1">
@@ -159,7 +159,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                             </p>
                           </div>
                           {work.link && work.link.text && (
-                            <div className="pt-3 mt-3 border-t border-border flex items-center gap-1 text-xs font-medium text-foreground">
+                            <div className="pt-3 mt-3 border-t border-[var(--notion-hairline)] flex items-center gap-1 text-[13px] font-medium text-[var(--notion-link)]">
                               <span>{work.link.text}</span>
                               {work.link.isExternal ? (
                                 <ArrowUpRight className="w-3 h-3 text-muted-foreground" />
@@ -182,17 +182,17 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
                 return (
                   <div key="media" className="space-y-4">
-                    <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground">
+                    <h2 className="type-h2 text-[var(--notion-ink)]">
                       Conversations & Media
                     </h2>
                     <div className="space-y-3">
                       {visibleMedia.map((media) => (
                         <div
                           key={media.id}
-                          className="rounded-xl border border-border bg-card p-5 space-y-2 shadow-xs"
+                          className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-5 space-y-2 shadow-[var(--shadow-notion-soft)]"
                         >
                           <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-medium border border-border bg-secondary text-muted-foreground">
+                            <span className="px-2.5 py-0.5 rounded-full text-[12px] font-semibold border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
                               {media.role}
                             </span>
                             <span className="text-xs font-mono text-muted-foreground">
@@ -219,18 +219,18 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
                 return (
                   <div key="education" className="space-y-4">
-                    <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground">
+                    <h2 className="type-h2 text-[var(--notion-ink)]">
                       Education
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {visibleEdus.map((edu) => (
                         <div
                           key={edu.id || edu.index}
-                          className="rounded-xl border border-border bg-card p-4 flex flex-col justify-between shadow-xs space-y-2"
+                          className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-5 flex flex-col justify-between shadow-[var(--shadow-notion-soft)] space-y-2"
                         >
                           <div>
                             <div className="flex items-center justify-between mb-1.5">
-                              <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-md border border-border bg-secondary text-muted-foreground">
+                              <span className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
                                 {edu.index}
                               </span>
                               {edu.period && (
@@ -253,8 +253,8 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                             )}
                           </div>
                           {edu.status && (
-                            <div className="inline-flex items-center gap-1.5 pt-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <div className="inline-flex items-center gap-1.5 pt-2 text-[12px] text-[#13852c] dark:text-[#4ade80] font-semibold">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#1aae39] animate-pulse"></span>
                               <span>{edu.status}</span>
                             </div>
                           )}
@@ -272,7 +272,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
                 return (
                   <div key="experience" className="space-y-4">
-                    <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground">
+                    <h2 className="type-h2 text-[var(--notion-ink)]">
                       Professional Experience
                     </h2>
                     <div className="space-y-3">
@@ -306,12 +306,12 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
               if (sectionId === 'contact' && contact.visible) {
                 return (
                   <div key="contact" className="space-y-4 pt-2">
-                    <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground">
+                    <h2 className="type-h2 text-[var(--notion-ink)]">
                       Get in Touch
                     </h2>
                     <div className="flex items-center gap-3 flex-wrap">
                       {contact.showEmail && (
-                        <div className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-mono font-medium rounded-md bg-primary text-primary-foreground shadow-xs">
+                        <div className="inline-flex items-center gap-2 h-10 px-5 text-[14px] font-medium rounded-full bg-[#0075de] text-white shadow-[var(--shadow-notion-soft)]">
                           <Mail className="w-3.5 h-3.5" />
                           <span>contact@aakashdas.live</span>
                         </div>
@@ -321,7 +321,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                           {['YouTube', 'Instagram', 'LinkedIn', 'X'].map((plat) => (
                             <div
                               key={plat}
-                              className="inline-flex items-center gap-1 h-9 px-3 text-xs font-medium rounded-md border border-input bg-background text-foreground shadow-xs"
+                              className="notion-btn-utility inline-flex items-center gap-1 h-9 px-3 text-[13px] font-medium"
                             >
                               <span>{plat}</span>
                               <ArrowUpRight className="w-3 h-3 text-muted-foreground/70" />

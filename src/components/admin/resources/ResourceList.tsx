@@ -50,7 +50,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
         <button
           type="button"
           onClick={onCreate}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer shrink-0"
+          className="notion-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Create Resource</span>
@@ -64,10 +64,10 @@ export const ResourceList: React.FC<ResourceListProps> = ({
             key={st}
             type="button"
             onClick={() => setStatusFilter(st)}
-            className={`px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg text-xs font-medium cursor-pointer ${
+            className={`px-3.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-full text-[13px] font-medium cursor-pointer transition-colors ${
               statusFilter === st
-                ? 'bg-primary text-primary-foreground'
-                : 'border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground'
+                ? 'bg-[#0075de] text-white'
+                : 'border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink-muted)] hover:bg-[var(--notion-canvas-soft)] hover:text-[var(--notion-ink)]'
             }`}
           >
             {st.charAt(0).toUpperCase() + st.slice(1)}
@@ -77,7 +77,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
 
       {/* Compact resource list */}
       {filteredResources.length === 0 ? (
-        <div className="p-8 text-center border border-border rounded-lg bg-card text-xs text-muted-foreground">
+        <div className="p-8 text-center border border-[var(--notion-hairline)] rounded-[16px] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] text-[14px] text-[var(--notion-ink-muted)]">
           {statusFilter === 'all'
             ? 'No resources found. Click "Create Resource" to add one.'
             : `No ${statusFilter} resources found.`}
@@ -92,7 +92,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
             return (
               <div
                 key={res.id || res.resourceNumber}
-                className="resource-card px-3.5 py-3 rounded-lg border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="resource-card px-4 py-3.5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 data-resource-number={res.resourceNumber}
                 data-resource-id={res.id || res.resourceNumber}
               >
@@ -107,12 +107,12 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                   </h3>
 
                   <span
-                    className={`text-[11px] font-mono px-2 py-0.5 rounded border shrink-0 ${
+                    className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border shrink-0 ${
                       isPub
-                        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                        ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
                         : isArch
-                        ? 'border-border bg-secondary text-muted-foreground'
-                        : 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400'
+                        ? 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)]'
+                        : 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
                     }`}
                   >
                     {statusLabel}
@@ -125,7 +125,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                     type="button"
                     disabled={busyResourceId === (res.id || res.resourceNumber)}
                     onClick={() => onEdit(res)}
-                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-xs font-medium rounded-md border border-border bg-background hover:bg-secondary text-foreground cursor-pointer disabled:opacity-50"
+                    className="notion-btn-utility inline-flex items-center justify-center gap-1 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer disabled:opacity-50"
                     aria-label={`Edit Resource ${res.resourceNumber}`}
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -136,10 +136,10 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                     type="button"
                     disabled={busyResourceId === (res.id || res.resourceNumber)}
                     onClick={() => onTogglePublish(res)}
-                    className={`px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-xs font-medium rounded-md border cursor-pointer disabled:opacity-50 ${
+                    className={`px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium rounded-[8px] border cursor-pointer disabled:opacity-50 ${
                       isPub
-                        ? 'border-border bg-background hover:bg-secondary text-muted-foreground hover:text-foreground'
-                        : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20'
+                        ? 'border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)] hover:text-[var(--notion-ink)]'
+                        : 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80] hover:bg-[#1aae39]/20'
                     }`}
                     aria-label={`${isPub ? 'Unpublish' : 'Publish'} Resource ${res.resourceNumber}`}
                   >
@@ -154,7 +154,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                     type="button"
                     disabled={busyResourceId === (res.id || res.resourceNumber)}
                     onClick={() => setDeleteTarget(res)}
-                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-xs font-medium rounded-md border border-destructive/20 bg-destructive/5 hover:bg-destructive/15 text-destructive cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium rounded-[8px] border border-destructive/20 bg-destructive/5 hover:bg-destructive/15 text-destructive cursor-pointer disabled:opacity-50"
                     aria-label={`Delete Resource ${res.resourceNumber}`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -170,7 +170,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
-          <div className="w-full max-w-sm p-5 rounded-xl border border-border bg-card shadow-lg space-y-4">
+          <div className="w-full max-w-sm p-6 rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-elevated)] space-y-4">
             <h3 className="text-base font-semibold text-foreground m-0">Delete Resource</h3>
             <p className="text-xs text-muted-foreground m-0 leading-relaxed">
               Permanently delete <strong>NO. {deleteTarget.resourceNumber}</strong> ({deleteTarget.title})?
@@ -179,7 +179,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-3 py-1.5 text-xs font-medium rounded-md border border-border bg-background hover:bg-secondary text-foreground cursor-pointer"
+                className="notion-btn-utility px-3.5 py-1.5 text-[13px] font-medium cursor-pointer"
               >
                 Cancel
               </button>
@@ -189,7 +189,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                   onDelete(deleteTarget.id || deleteTarget.resourceNumber);
                   setDeleteTarget(null);
                 }}
-                className="px-3 py-1.5 text-xs font-medium rounded-md bg-destructive text-destructive-foreground hover:bg-destructive/90 cursor-pointer"
+                className="px-4 py-1.5 text-[13px] font-medium rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 cursor-pointer"
               >
                 Confirm Delete
               </button>

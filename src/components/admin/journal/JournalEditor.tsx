@@ -249,7 +249,7 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
   return (
     <div className="journal-editor-container space-y-6 max-w-5xl mx-auto">
       {isDevPreview && (
-        <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs">
+        <div className="p-3.5 rounded-[12px] border border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] text-[13px]">
           <strong>Development Preview Mode:</strong> Changes are stored locally in session preview until Google Sign-In.
         </div>
       )}
@@ -260,7 +260,7 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="p-2 rounded-lg border border-border bg-background hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shadow-xs shrink-0 cursor-pointer"
+            className="p-2 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)] hover:text-[var(--notion-ink)] transition-colors shadow-[var(--shadow-notion-flat)] shrink-0 cursor-pointer"
             title="Back to Journal list"
             aria-label="Back to Journal list"
           >
@@ -271,16 +271,16 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
               {title ? title : isNew ? 'Create Journal Article' : 'Article Editor'}
             </h2>
             <span
-              className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-medium border ${
+              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                 status === 'published'
-                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-                  : 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400'
+                  ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
+                  : 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
               }`}
             >
               {status.toUpperCase()}
             </span>
             {isDirty && (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] border border-[#dd5b00]/25">
                 Unsaved changes
               </span>
             )}
@@ -292,7 +292,7 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 sm:flex-initial px-3.5 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg border border-border bg-background hover:bg-secondary text-foreground transition-colors shadow-xs cursor-pointer"
+            className="flex-1 sm:flex-initial notion-btn-utility px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer"
           >
             Cancel
           </button>
@@ -301,7 +301,7 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
             type="button"
             disabled={isSaving}
             onClick={() => handleSave('draft')}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg border border-border bg-card hover:bg-secondary text-foreground transition-colors shadow-xs cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="flex-1 sm:flex-initial notion-btn-utility inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -314,10 +314,10 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
           <button
             type="button"
             onClick={() => setActiveMode(activeMode === 'preview' ? 'editor' : 'preview')}
-            className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg border transition-colors shadow-xs cursor-pointer whitespace-nowrap ${
+            className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium rounded-[8px] border transition-colors cursor-pointer whitespace-nowrap ${
               activeMode === 'preview'
-                ? 'border-primary bg-primary/10 text-primary font-semibold'
-                : 'border-border bg-card hover:bg-secondary text-foreground'
+                ? 'border-[#0075de] bg-[#0075de]/10 text-[#0075de] font-semibold'
+                : 'border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)]'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -328,7 +328,7 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
             type="button"
             disabled={isSaving}
             onClick={() => handleSave('publish')}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="flex-1 sm:flex-initial notion-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -342,13 +342,13 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
 
       {/* Real Save / Error Feedback */}
       {errorMsg && (
-        <div role="alert" className="p-3.5 rounded-xl border border-destructive/30 bg-destructive/10 text-destructive text-xs flex items-center gap-2">
+        <div role="alert" className="p-3.5 rounded-[12px] border border-destructive/30 bg-destructive/10 text-destructive text-[13px] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
       {successMsg && (
-        <div role="status" className="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+        <div role="status" className="p-3.5 rounded-[12px] border border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80] text-[13px] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMsg}</span>
         </div>

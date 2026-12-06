@@ -279,9 +279,9 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
 
   const statusTone =
     productionStatus === 'Live'
-      ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+      ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
       : productionStatus === 'Deploying'
-      ? 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400'
+      ? 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
       : 'border-destructive/30 bg-destructive/10 text-destructive';
 
   return (
@@ -296,7 +296,7 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
           type="button"
           onClick={() => setIsConfirmOpen(true)}
           disabled={deployPhase === 'running'}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 cursor-pointer"
+          className="notion-btn-primary inline-flex items-center gap-2 px-4 py-2 text-[13px] font-medium disabled:opacity-50 cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${deployPhase === 'running' ? 'animate-spin' : ''}`} />
           <span>{deployPhase === 'running' ? 'Deploying...' : 'Build & Deploy'}</span>
@@ -307,12 +307,12 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
       {deployMessage && (
         <div
           role="alert"
-          className={`rounded-lg border px-4 py-3 text-xs flex items-center justify-between gap-3 ${
+          className={`rounded-[12px] border px-4 py-3 text-[13px] flex items-center justify-between gap-3 ${
             deployPhase === 'success'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
               : deployPhase === 'failed'
               ? 'border-destructive/30 bg-destructive/10 text-destructive'
-              : 'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+              : 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -341,7 +341,7 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
       {needsTokenPrompt && (
         <form
           onSubmit={handleSaveTokenAndDeploy}
-          className="p-4 rounded-lg border border-border bg-card space-y-3"
+          className="p-5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-3"
         >
           <label htmlFor="gh-token" className="text-xs font-medium text-foreground block">
             GitHub Dispatch Token
@@ -353,11 +353,11 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
               value={githubToken}
               onChange={(e) => setGithubToken(e.target.value)}
               placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-              className="flex-1 px-3 py-1.5 text-xs font-mono rounded-lg border border-input bg-background text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+              className="flex-1 px-3 py-1.5 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
             />
             <button
               type="submit"
-              className="px-4 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 shrink-0 cursor-pointer"
+              className="notion-btn-primary px-4 py-1.5 text-[13px] font-medium shrink-0 cursor-pointer"
             >
               Continue & Deploy
             </button>
@@ -366,11 +366,11 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
       )}
 
       {/* Deployment Status */}
-      <div className="p-4 sm:p-5 rounded-lg border border-border bg-card grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="p-5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1">
           <span className="text-xs text-muted-foreground block">Production Status</span>
           <span
-            className={`inline-flex items-center text-xs font-medium px-2.5 py-0.5 rounded-md border ${statusTone}`}
+            className={`inline-flex items-center text-[12px] font-semibold px-2.5 py-0.5 rounded-full border ${statusTone}`}
           >
             {productionStatus}
           </span>
@@ -386,14 +386,14 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
       <div className="space-y-2.5">
         <h2 className="text-sm font-semibold text-foreground m-0">Publishing Inventory</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="p-4 rounded-lg border border-border bg-card flex flex-wrap items-center justify-between gap-2">
+          <div className="p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-medium text-foreground">Resources</span>
             <span className="text-xs font-mono text-muted-foreground">
               {inventory.publishedResources} Published · {inventory.draftResources} Draft
             </span>
           </div>
 
-          <div className="p-4 rounded-lg border border-border bg-card flex flex-wrap items-center justify-between gap-2">
+          <div className="p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-medium text-foreground">Journal</span>
             <span className="text-xs font-mono text-muted-foreground">
               {inventory.publishedJournals} Published · {inventory.draftJournals} Draft
@@ -410,7 +410,7 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
           aria-labelledby="confirm-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80"
         >
-          <div className="w-full max-w-sm p-5 rounded-xl border border-border bg-card shadow-lg space-y-4">
+          <div className="w-full max-w-sm p-6 rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-elevated)] space-y-4">
             <h2 id="confirm-modal-title" className="text-base font-semibold text-foreground m-0">
               Build & Deploy Website
             </h2>
@@ -421,14 +421,14 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setIsConfirmOpen(false)}
-                className="px-3 py-1.5 text-xs font-medium rounded-md border border-border bg-background hover:bg-secondary text-foreground cursor-pointer"
+                className="notion-btn-utility px-3.5 py-1.5 text-[13px] font-medium cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleTriggerBuild}
-                className="px-3 py-1.5 text-xs font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer"
+                className="notion-btn-primary px-4 py-1.5 text-[13px] font-medium cursor-pointer"
               >
                 Confirm Build & Deploy
               </button>

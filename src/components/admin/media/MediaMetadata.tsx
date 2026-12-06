@@ -22,7 +22,7 @@ export function formatBytes(bytes?: number): string {
 
 export const MediaMetadata: React.FC<MediaMetadataProps> = ({ metadata }) => {
   return (
-    <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-muted-foreground bg-secondary/50 border border-border/80 px-3 py-1.5 rounded-lg">
+    <div className="flex flex-wrap items-center gap-3 text-[12px] text-[var(--notion-ink-muted)] bg-[var(--notion-canvas-soft)] border border-[var(--notion-hairline)] px-3 py-1.5 rounded-[8px]">
       {metadata.name && (
         <span className="inline-flex items-center gap-1 truncate max-w-[200px]" title={metadata.name}>
           <FileImage className="w-3 h-3 text-muted-foreground shrink-0" />

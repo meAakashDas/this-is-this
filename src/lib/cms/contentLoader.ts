@@ -8,20 +8,15 @@
 
 import snapshotData from '../../data/cms-snapshot.json' with { type: 'json' };
 import { siteConfig as defaultSiteConfig } from '../../data/siteConfig.ts';
-import { aboutData as defaultAboutData } from '../../data/aboutData.ts';
 import {
   resourcesData as defaultResourcesData,
   getAllPublishedResources as defaultGetAllPublishedResources,
   getPublishedResourceByNumber as defaultGetPublishedResourceByNumber,
-  getAllPublishedResourceNumbers as defaultGetAllPublishedResourceNumbers,
-  getAdjacentPublishedResources as defaultGetAdjacentPublishedResources,
 } from '../../data/resources.ts';
 import {
   sampleJournalEntries as defaultSampleJournalEntries,
   getAllJournalArticles as defaultGetAllJournalArticles,
   getJournalArticleBySlug as defaultGetJournalArticleBySlug,
-  getAllJournalSlugs as defaultGetAllJournalSlugs,
-  getAdjacentJournalArticles as defaultGetAdjacentJournalArticles,
   type JournalEntry,
 } from '../../data/journal.ts';
 import type { Resource } from '../../types/index.ts';

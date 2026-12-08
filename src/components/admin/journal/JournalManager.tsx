@@ -28,7 +28,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
   const [isRecordLoading, setIsRecordLoading] = useState(false);
   const [recordNotFoundSlug, setRecordNotFoundSlug] = useState<string | null>(null);
   const [activeView, setActiveView] = useState<'list' | 'editor'>('list');
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<JournalDocument | null>(null);
   const [editorSessionKey, setEditorSessionKey] = useState<string>('initial');
 
@@ -107,7 +106,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
 
             if (mounted) {
               if (found) {
-                setSelectedSlug(found.slug);
                 setSelectedArticle(found);
                 setEditorSessionKey(`edit-${found.slug}`);
                 setActiveView('editor');
@@ -119,7 +117,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
               setIsRecordLoading(false);
             }
           } else if (isCreate) {
-            setSelectedSlug(null);
             setSelectedArticle(null);
             setEditorSessionKey(`create-${Date.now()}`);
             setActiveView('editor');
@@ -151,7 +148,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
 
   // Navigation handlers
   const handleCreate = () => {
-    setSelectedSlug(null);
     setSelectedArticle(null);
     setEditorSessionKey(`create-${Date.now()}`);
     setRecordNotFoundSlug(null);
@@ -170,7 +166,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
           (a) => a.slug === slug || a.id === slug || a.legacyId === slug
         );
         if (foundLocal) {
-          setSelectedSlug(foundLocal.slug);
           setSelectedArticle(foundLocal);
           setEditorSessionKey(`edit-${foundLocal.slug}`);
           setActiveView('editor');
@@ -186,7 +181,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
         null;
 
       if (fullDoc) {
-        setSelectedSlug(fullDoc.slug);
         setSelectedArticle(fullDoc);
         setEditorSessionKey(`edit-${fullDoc.slug}`);
         setActiveView('editor');
@@ -198,7 +192,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
       console.warn('Error fetching journal article for edit:', err);
       const cached = articles.find((a) => a.slug === slug || a.id === slug) || null;
       if (cached) {
-        setSelectedSlug(cached.slug);
         setSelectedArticle(cached);
         setEditorSessionKey(`edit-${cached.slug}`);
         setActiveView('editor');
@@ -213,7 +206,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
 
   const handleBackToList = () => {
     updateUrlParam(null);
-    setSelectedSlug(null);
     setSelectedArticle(null);
     setRecordNotFoundSlug(null);
     setActiveView('list');
@@ -245,7 +237,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
         updated = [finalDoc, ...articles];
       }
       persistArticles(updated);
-      setSelectedSlug(finalDoc.slug);
       setSelectedArticle(finalDoc);
       updateUrlParam(finalDoc.slug);
       toast.success(isPub ? `Article "${finalDoc.title}" published (Dev Preview).` : `Draft "${finalDoc.title}" saved (Dev Preview).`);
@@ -262,7 +253,6 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
 
       const refreshed = await getAllJournalsForAdmin();
       setArticles(refreshed);
-      setSelectedSlug(savedDoc.slug);
       setSelectedArticle(savedDoc);
       updateUrlParam(savedDoc.slug);
       toast.success(

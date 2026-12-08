@@ -1,4 +1,4 @@
-import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getFirebaseConfig, isFirebaseConfigured } from './config.ts';
 
 let cachedApp: FirebaseApp | null = null;

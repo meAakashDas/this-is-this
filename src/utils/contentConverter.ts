@@ -270,22 +270,6 @@ export function htmlToContentBlocks(html: string): ContentBlock[] {
   // Node environment: robust regex-based extraction
   const cleanHtml = html.replace(/\r\n/g, '\n');
 
-  // Headings
-  const headingRegex = /<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/gi;
-  // Paragraphs
-  const pRegex = /<p[^>]*>([\s\S]*?)<\/p>/gi;
-  // Blockquotes
-  const quoteRegex = /<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi;
-  // Lists
-  const ulRegex = /<ul[^>]*>([\s\S]*?)<\/ul>/gi;
-  const olRegex = /<ol[^>]*>([\s\S]*?)<\/ol>/gi;
-  // Callouts
-  const calloutRegex = /<aside[^>]*class=["'][^"']*callout-box(?:\s+([a-z]+))?[^"']*["'][^>]*>([\s\S]*?)<\/aside>/gi;
-  // Tables
-  const tableRegex = /<table[^>]*>([\s\S]*?)<\/table>/gi;
-  // HR
-  const hrRegex = /<hr\s*\/?>/gi;
-
   // Simple sequential block segmenter using tags
   const blockTagRegex = /<(h[1-4]|p|blockquote|ul|ol|aside|table|hr)[^>]*>[\s\S]*?<\/\1>|<hr\s*\/?>/gi;
   let match: RegExpExecArray | null;

@@ -756,8 +756,7 @@
   white-space: nowrap;
 }
 
-.surface-card,
-.card-editorial {
+.surface-card {
   background-color: var(--bg-elevated);
   color: var(--ink-primary);
   border: 1px solid var(--border-hairline);
@@ -766,8 +765,7 @@
   transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
-.surface-card:hover,
-.card-editorial:hover {
+.surface-card:hover {
   border-color: var(--border-strong);
 }
 

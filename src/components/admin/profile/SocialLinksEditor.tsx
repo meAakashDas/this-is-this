@@ -3,7 +3,6 @@ import {
   Eye,
   EyeOff,
   ExternalLink,
-  Share2,
   AlertCircle,
 } from 'lucide-react';
 import { HugeiconsIcon } from '@hugeicons/react';

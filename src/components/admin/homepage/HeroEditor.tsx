@@ -1,7 +1,7 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Switch } from '../../liquid-glass/controls/Switch';
-import { ImagePreview, ImageUploader, type ImageMetaInfo } from '../media/index.ts';
+import { ImagePreview, ImageUploader } from '../media/index.ts';
 import { compressImageFile } from '../../../utils/imageCompressor.ts';
 
 export interface HeroFormState {

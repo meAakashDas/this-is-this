@@ -100,7 +100,6 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
       (a) => a.visible !== false && !a.url?.trim().toLowerCase().startsWith('blob:')
     )
   );
-  const [attachmentsMutated, setAttachmentsMutated] = useState(false);
   const [stagedAttachmentIds, setStagedAttachmentIds] = useState<Set<string>>(new Set());
 
   // Queue storage paths removed/replaced during this edit session; only delete after Firestore save succeeds
@@ -153,9 +152,6 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
     meta?: { attachmentsMutated?: boolean; stagedAttachmentId?: string }
   ) => {
     setAttachments(updated);
-    if (meta?.attachmentsMutated) {
-      setAttachmentsMutated(true);
-    }
     if (meta?.stagedAttachmentId) {
       setStagedAttachmentIds((prev) => {
         const next = new Set(prev);
@@ -489,7 +485,6 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
       setNumberInput(resolvedNumber);
       setStatus(latestDoc.status || (latestDoc.published ? 'published' : 'draft'));
       setIsDirty(false);
-      setAttachmentsMutated(false);
       setStagedAttachmentIds(new Set());
       if (!exportGenerationFailed) {
         setSuccessMsg(

@@ -173,21 +173,29 @@ test.describe('Resource Detail Page Export System — Complete Technical Verific
       const expectedVideos = collectExpectedYouTubeVideos(res, doc);
       await page.goto(`/resources/${res.resourceNumber}`);
 
-      const iframes = page.locator(
-        '.written-content-section iframe[src*="youtube-nocookie.com/embed/"], .video-section iframe[src*="youtube-nocookie.com/embed/"]'
+      const facades = page.locator(
+        '.written-content-section [data-youtube-facade], .video-section [data-youtube-facade]'
       );
-      await expect(iframes.first()).toBeVisible();
-      expect(await iframes.count()).toBeGreaterThanOrEqual(expectedVideos.length);
+      await expect(facades.first()).toBeVisible();
+      expect(await facades.count()).toBeGreaterThanOrEqual(expectedVideos.length);
 
-      const renderedSrcs = await iframes.evaluateAll((els) =>
-        els.map((el) => el.getAttribute('src') || '')
+      const renderedIds = await facades.evaluateAll((els) =>
+        els.map((el) => el.getAttribute('data-youtube-id') || el.getAttribute('data-embed-url') || '')
       );
       for (const yt of expectedVideos) {
         expect(
-          renderedSrcs.some((src) => src.includes(`youtube-nocookie.com/embed/${yt.videoId}`)),
-          `Missing YouTube embed ${yt.videoId} on /resources/${res.resourceNumber}`
+          renderedIds.some((val) => val.includes(yt.videoId)),
+          `Missing YouTube video ${yt.videoId} on /resources/${res.resourceNumber}`
         ).toBe(true);
       }
+
+      // Click first facade to verify click-to-load iframe activates with youtube-nocookie URL
+      await facades.first().scrollIntoViewIfNeeded();
+      await facades.first().click();
+      const activeIframe = page.locator(
+        '.written-content-section iframe[src*="youtube-nocookie.com/embed/"], .video-section iframe[src*="youtube-nocookie.com/embed/"]'
+      ).first();
+      await expect(activeIframe).toBeVisible();
     }
   });
 });

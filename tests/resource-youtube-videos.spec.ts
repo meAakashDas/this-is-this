@@ -281,13 +281,13 @@ test.describe('Resources Pipeline — End-to-End YouTube Video Verification', ()
     const response = await page.goto('/resources/001', { waitUntil: 'load' });
     expect(response?.status()).toBe(200);
 
-    // Wait for inline or fallback YouTube embed in DOM
-    const iframes = page.locator('.written-content-section iframe[src*="youtube-nocookie.com/embed/"]');
-    await expect(iframes.first()).toBeVisible({ timeout: 10000 });
-    const count = await iframes.count();
+    // Wait for inline or fallback YouTube facade in DOM, then verify click-to-load embed
+    const facades = page.locator('.written-content-section [data-youtube-facade]');
+    await expect(facades.first()).toBeVisible({ timeout: 10000 });
+    const count = await facades.count();
     expect(count).toBeGreaterThanOrEqual(1);
 
-    // Check every YouTube iframe is responsive, non-empty, and fits mobile & desktop viewports
+    // Check YouTube facade is responsive, non-empty, and fits mobile & desktop viewports
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 844 });
       await page.waitForTimeout(150);
@@ -297,10 +297,10 @@ test.describe('Resources Pipeline — End-to-End YouTube Video Verification', ()
       );
       expect(overflow, `Horizontal overflow at ${width}px`).toBe(false);
 
-      const firstIframe = iframes.first();
-      await firstIframe.scrollIntoViewIfNeeded();
-      await expect(firstIframe).toBeVisible();
-      const box = await firstIframe.boundingBox();
+      const firstFacade = facades.first();
+      await firstFacade.scrollIntoViewIfNeeded();
+      await expect(firstFacade).toBeVisible();
+      const box = await firstFacade.boundingBox();
       expect(box).not.toBeNull();
       expect(box!.width).toBeGreaterThan(200);
       expect(box!.height).toBeGreaterThan(120);
@@ -311,6 +311,17 @@ test.describe('Resources Pipeline — End-to-End YouTube Video Verification', ()
       expect(ratio).toBeGreaterThan(1.65);
       expect(ratio).toBeLessThan(1.9);
     }
+
+    // Activate facade and verify the real YouTube iframe mounts and fills 16:9 box
+    const firstFacade = facades.first();
+    await firstFacade.scrollIntoViewIfNeeded();
+    await firstFacade.click();
+    const activeIframe = page.locator('.written-content-section iframe[src*="youtube-nocookie.com/embed/"]').first();
+    await expect(activeIframe).toBeVisible({ timeout: 10000 });
+    const iframeBox = await activeIframe.boundingBox();
+    expect(iframeBox).not.toBeNull();
+    expect(iframeBox!.width).toBeGreaterThan(200);
+    expect(iframeBox!.height).toBeGreaterThan(120);
 
     expect(consoleErrors).toEqual([]);
   });

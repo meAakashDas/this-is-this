@@ -817,6 +817,17 @@
   text-decoration-thickness: 1px;
 }
 
+.journal-entries-section a.entry-link,
+.journal-entries-section a.entry-link:visited,
+.featured-card-link,
+.featured-card-link:visited,
+.resource-card-link,
+.resource-card-link:visited,
+.pagination-link,
+.pagination-link:visited {
+  color: var(--ink-primary);
+}
+
 .site-footer {
   background-color: var(--bg-surface);
   color: var(--ink-secondary);

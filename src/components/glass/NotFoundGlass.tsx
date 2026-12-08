@@ -54,7 +54,7 @@ export const NotFoundGlass: React.FC = () => {
             asChild
             material="tinted"
             size="lg"
-            className="btn btn-primary bg-[#0071e3] text-white hover:bg-[#0077ed] w-full sm:w-auto no-underline font-medium"
+            className="bg-[#0066CC] text-white hover:bg-[#005bb5] w-full sm:w-auto no-underline font-medium"
             icon={<ArrowLeft aria-hidden="true" />}
             iconPosition="start"
           >
@@ -67,7 +67,7 @@ export const NotFoundGlass: React.FC = () => {
             asChild
             material="tinted"
             size="lg"
-            className="btn btn-secondary border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--bg-muted)] w-full sm:w-auto no-underline font-medium"
+            className="border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] hover:bg-[#f7f7f5] dark:hover:bg-[#2c2c2e] w-full sm:w-auto no-underline font-medium"
             icon={<Search aria-hidden="true" className="text-[var(--ink-muted)]" />}
             iconPosition="start"
           >

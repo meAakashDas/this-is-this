@@ -11,6 +11,7 @@ import type { FeaturedResourcesState } from './FeaturedResourcesEditor.tsx';
 import type { FeaturedJournalState } from './FeaturedJournalEditor.tsx';
 import type { SectionMeta } from './HomepageSectionsEditor.tsx';
 import { resourcesData } from '../../../data/resources.ts';
+import { getResponsiveGridClass } from '../../../utils/gridLayout.ts';
 
 interface HomepagePreviewProps {
   hero: HeroFormState;
@@ -154,7 +155,7 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
 
             {/* SECTION: Featured Resources */}
             {isSectionVisible('featuredResources') && resourcesConfig.visible && (
-              <div className="space-y-4 pt-6 border-t border-[var(--border-hairline)]">
+              <div className="space-y-4 pt-6">
                 <div className="flex items-baseline justify-between">
                   <h2 className="type-h2 text-[var(--ink-primary)] m-0">
                     {resourcesConfig.heading || 'Free Resources'}
@@ -163,9 +164,11 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
                 </div>
 
                 <div
-                  className={`grid gap-4 ${
-                    device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'
-                  }`}
+                  className={
+                    device === 'mobile'
+                      ? 'grid grid-cols-1 gap-4'
+                      : getResponsiveGridClass(currentResourceIds.length, 3)
+                  }
                 >
                   {currentResourceIds.map((resId) => {
                     const matched = resourcesData.find((r) => r.resourceNumber === resId);
@@ -189,7 +192,7 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
                           </p>
                         </div>
 
-                        <div className="pt-2.5 border-t border-[var(--border-hairline)] flex justify-end">
+                        <div className="pt-2 flex justify-end">
                           <span className="text-[13px] font-medium text-[var(--accent-text)] inline-flex items-center gap-1">
                             <span>Open</span>
                             <ArrowRight className="w-3 h-3" />

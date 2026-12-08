@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, FileText, Eye, Share2 } from 'lucide-react';
+import { Download, FileText, Eye, Share2, Check } from 'lucide-react';
 import { setGlassTempo } from '@/components/liquid-glass/engine';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import {
@@ -7,7 +7,6 @@ import {
   GlassButtonGroupItem,
   GlassButtonGroupSeparator,
 } from '@/components/liquid-glass/glass-button-group';
-import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
 
 setGlassTempo('quick');
 
@@ -29,6 +28,7 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
   docxDownloadFilename,
 }) => {
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const handleScrollToPreview = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -39,7 +39,11 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
   const handleShare = async () => {
     const showStatus = (msg: string) => {
       setShareFeedback(msg);
-      window.setTimeout(() => setShareFeedback(null), 3000);
+      setCopied(true);
+      window.setTimeout(() => {
+        setShareFeedback(null);
+        setCopied(false);
+      }, 2500);
     };
 
     const copyUrl = async (targetUrl: string) => {
@@ -75,7 +79,7 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
 
   return (
     <div
-      className="resource-top-actions flex items-center gap-2.5 pt-3 border-t border-[var(--border-hairline)] flex-wrap"
+      className="resource-top-actions overflow-visible flex items-center gap-2.5 sm:gap-3 pt-2 flex-wrap"
       aria-label="Resource actions"
     >
       {hasDocActions && (
@@ -84,7 +88,7 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
           material="tinted"
           tempo="quick"
           aria-label="Resource export actions"
-          className="border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] flex-wrap"
+          className="h-10 border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7]"
         >
           {effectivePdfUrl && (
             <GlassButtonGroupItem asChild>
@@ -124,8 +128,9 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
           size="md"
           material="tinted"
           tempo="quick"
-          className="action-btn btn-view-pdf border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] font-medium text-[13.5px]"
+          className="action-btn btn-view-pdf h-10 border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] hover:bg-[#f7f7f5] dark:hover:bg-[#2c2c2e] font-medium text-[13.5px]"
           icon={<Eye aria-hidden="true" />}
+          iconPosition="start"
         >
           <a
             href="#view-as-pdf"
@@ -139,23 +144,22 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
         </GlassButton>
       )}
 
-      <GlassActionButton
+      <GlassButton
+        type="button"
         material="tinted"
         size="md"
-        className="action-btn btn-share-resource border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] font-medium"
-        pendingLabel="Sharing"
-        successLabel="Copied"
-        errorLabel="Retry"
-        resetAfter={2500}
-        onAction={handleShare}
+        tempo="quick"
+        className="action-btn btn-share-resource h-10 border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] hover:bg-[#f7f7f5] dark:hover:bg-[#2c2c2e] font-medium text-[13.5px]"
+        onClick={handleShare}
         data-share-btn
         data-title={title}
         data-url={permanentUrl}
         aria-label="Share resource"
-        icon={<Share2 aria-hidden="true" />}
+        icon={copied ? <Check aria-hidden="true" className="text-[var(--status-success)]" /> : <Share2 aria-hidden="true" />}
+        iconPosition="start"
       >
-        <span data-share-label>Share</span>
-      </GlassActionButton>
+        <span data-share-label>{copied ? 'Copied' : 'Share'}</span>
+      </GlassButton>
 
       <span
         data-share-feedback

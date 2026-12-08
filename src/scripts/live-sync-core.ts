@@ -27,6 +27,7 @@ import {
   renderVideoBlockToHtml,
 } from '../utils/youtube.ts';
 import { normalizeResourceNumberString } from '../utils/resourceSearch.ts';
+import { getResponsiveGridClass } from '../utils/gridLayout.ts';
 
 const CACHE_KEY_RESOURCES = 'risepaisa_live_resources';
 const CACHE_KEY_JOURNALS = 'risepaisa_live_journals';
@@ -192,6 +193,7 @@ async function syncResourcesCatalog(db: any) {
   if (!liveResources) return;
 
   if (liveResources.length === 0) {
+    grid.className = 'resources-library-grid grid grid-cols-1 gap-5 max-w-xl mx-auto w-full';
     grid.innerHTML = `
       <div class="empty-resources-card surface-grouped p-12 text-center text-[var(--ink-muted)] type-body-md col-span-full">
         <p class="empty-resources-text m-0">No resources published yet.</p>
@@ -199,6 +201,8 @@ async function syncResourcesCatalog(db: any) {
     `;
     return;
   }
+
+  grid.className = `resources-library-grid ${getResponsiveGridClass(liveResources.length, 3)}`;
 
   const emptyCard = grid.querySelector('.empty-resources-card');
   if (emptyCard) emptyCard.remove();
@@ -261,11 +265,11 @@ async function syncResourcesCatalog(db: any) {
             <h3 class="resource-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2">
               ${escapeHtml(res.title)}
             </h3>
-            <p class="resource-desc type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">
+            <p class="resource-desc type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1 line-clamp-3 break-words">
               ${escapeHtml(getDisplayShortDescription(res))}
             </p>
           </div>
-          <div class="resource-card-footer flex items-center justify-end pt-4 mt-auto border-t border-[var(--border-hairline)] text-[14px]">
+          <div class="resource-card-footer flex items-center justify-end pt-2 mt-auto text-[14px]">
             <span class="resource-open-action inline-flex items-center gap-1.5 font-medium text-[var(--accent-text)] group-hover:translate-x-0.5 transition-transform">
               <span>${escapeHtml(labelText)}</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="open-arrow"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -578,7 +582,7 @@ async function renderDynamicResourceDetail(container: HTMLElement, data: any) {
           <h1 class="resource-detail-title resource-title type-h1 text-[var(--ink-primary)] m-0 text-balance">${title}</h1>
           ${shortDesc ? `<p class="resource-short-description type-body-lg text-[var(--ink-muted)] leading-relaxed m-0 max-w-2xl">${escapeHtml(shortDesc)}</p>` : ''}
           ${data.publishedAt ? `<div class="resource-date-row"><time datetime="${escapeHtml(data.publishedAt)}" class="resource-date type-caption text-[var(--ink-muted)]">Published ${escapeHtml(data.publishedAt)}</time></div>` : ''}
-          <div class="resource-top-actions flex items-center gap-2 pt-3 border-t border-[var(--border-hairline)] flex-wrap" aria-label="Resource actions">
+          <div class="resource-top-actions overflow-visible flex items-center gap-2.5 sm:gap-3 pt-2 flex-wrap" aria-label="Resource actions">
             ${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(dynamicPdfName)}" class="action-btn btn-save-pdf btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline"><span>Save as PDF</span></a>` : ''}
             ${docxUrl ? `<a href="${escapeHtml(docxUrl)}" download="${escapeHtml(dynamicDocxName)}" class="action-btn btn-save-docx btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline"><span>Save as DOCX</span></a>` : ''}
             ${pdfUrl ? `<a href="#view-as-pdf" class="action-btn btn-view-pdf btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline" aria-label="View embedded PDF preview"><span>View as PDF</span></a>` : ''}
@@ -586,8 +590,6 @@ async function renderDynamicResourceDetail(container: HTMLElement, data: any) {
             <span data-share-feedback class="share-feedback-msg text-[13px] font-medium text-[var(--status-success)] px-1" style="display:none;" role="status" aria-live="polite">Link copied to clipboard</span>
           </div>
         </header>
-
-        <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
 
         ${isSafePublicUrl(data.coverImage) ? `<figure class="resource-cover-figure rounded-[14px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] m-0"><img src="${escapeHtml(data.coverImage)}" alt="${escapeHtml(data.thumbnailAlt || data.title)}" class="resource-cover-img w-full max-h-80 object-cover block" /></figure>` : ''}
         ${data.fullDescription ? `<div class="resource-full-description surface-grouped p-5 sm:p-6 type-body-md text-[var(--ink-secondary)] leading-relaxed"><p class="m-0">${escapeHtml(data.fullDescription)}</p></div>` : ''}
@@ -618,7 +620,7 @@ async function renderDynamicResourceDetail(container: HTMLElement, data: any) {
 
         ${bodyHtml ? `<section class="resource-section written-content-section flex flex-col gap-6"><div class="main-educational-content flex flex-col gap-6"><div class="resource-document-content editorial-prose resource-content editorial-reading-container max-w-none space-y-4">${bodyHtml}</div>${resolveLegacyBottomYoutubeHtml(data)}</div></section>` : ''}
 
-        ${generatedSectionInner ? `<section class="resource-section generated-documents-section flex flex-col gap-4 pt-4 border-t border-[var(--border-hairline)]" aria-labelledby="generated-documents-heading">${generatedSectionInner}</section>` : ''}
+        ${generatedSectionInner ? `<section class="resource-section generated-documents-section flex flex-col gap-4 pt-2" aria-labelledby="generated-documents-heading">${generatedSectionInner}</section>` : ''}
 
         ${pdfUrl ? `
           <section id="view-as-pdf" class="resource-section pdf-preview-section rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] overflow-hidden scroll-mt-20">
@@ -1408,6 +1410,7 @@ async function syncHomepage(db: any) {
       }
       displayed = displayed.slice(0, count);
 
+      featuredList.className = `featured-list ${getResponsiveGridClass(displayed.length, 3)}`;
       featuredList.innerHTML = displayed
         .map(
           (res) => `
@@ -1421,10 +1424,10 @@ async function syncHomepage(db: any) {
               <h3 class="card-title type-h3 text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2">
                 ${escapeHtml(res.title)}
               </h3>
-              <p class="card-desc type-body-sm text-[var(--ink-muted)] line-clamp-3 mb-6 flex-1 m-0 leading-relaxed">
+              <p class="card-desc type-body-sm text-[var(--ink-muted)] line-clamp-3 break-words mb-5 flex-1 m-0 leading-relaxed">
                 ${escapeHtml(res.description || '')}
               </p>
-              <div class="card-footer flex items-center justify-end pt-4 mt-auto border-t border-[var(--border-hairline)]">
+              <div class="card-footer flex items-center justify-end pt-2 mt-auto">
                 <span class="card-action inline-flex items-center gap-1.5 font-medium text-[var(--accent-text)] text-[14px] group-hover:translate-x-0.5 transition-transform">
                   <span>${escapeHtml(res.cardActionLabel || 'Open')}</span>
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="action-arrow"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -1493,16 +1496,17 @@ async function syncAboutPage(db: any) {
       const workGrid = aboutPageEl.querySelector<HTMLElement>('.work-grid');
       if (workGrid) {
         const visibleWork = aboutData.workEntries.filter((w: any) => w.visible !== false);
+        workGrid.className = `cards-grid work-grid ${getResponsiveGridClass(visibleWork.length, 3)}`;
         workGrid.innerHTML = visibleWork
           .map((item: any) => `
             <article class="entry-card work-card surface-card flex flex-col h-full p-6">
-              <div class="card-top-bar flex items-center justify-between gap-2 mb-4">
+              <div class="card-top-bar flex items-center justify-between gap-2 mb-3.5">
                 <span class="entry-index badge-pill">${escapeHtml(item.index)}</span>
               </div>
               <h3 class="card-title type-title text-[var(--ink-primary)] m-0 mb-2">${escapeHtml(item.name)}</h3>
-              <p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed flex-1 m-0 mb-5">${escapeHtml(item.desc)}</p>
+              <p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed flex-1 m-0">${escapeHtml(item.desc)}</p>
               ${item.link && isSafePublicUrl(item.link.url) ? `
-                <div class="card-action-wrap mt-auto pt-4 border-t border-[var(--border-hairline)]">
+                <div class="card-action-wrap mt-auto pt-4">
                   <a href="${escapeHtml(item.link.url)}" ${item.link.isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="entry-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent-text)] hover:underline underline-offset-4 transition-opacity no-underline group py-1">
                     <span>${escapeHtml(item.link.text)}</span>
                   </a>
@@ -1518,6 +1522,7 @@ async function syncAboutPage(db: any) {
       const mediaList = aboutPageEl.querySelector<HTMLElement>('.media-cards-list');
       if (mediaList) {
         const visibleMedia = aboutData.mediaEntries.filter((m: any) => m.visible !== false);
+        mediaList.className = `media-cards-list ${getResponsiveGridClass(visibleMedia.length, 2)}`;
         mediaList.innerHTML = visibleMedia
           .map((m: any) => `
             <article class="media-feature-card surface-card p-6 sm:p-7 flex flex-col gap-3">
@@ -1541,6 +1546,7 @@ async function syncAboutPage(db: any) {
       const eduGrid = aboutPageEl.querySelector<HTMLElement>('.education-grid');
       if (eduGrid) {
         const visibleEdu = aboutData.educationEntries.filter((e: any) => e.visible !== false);
+        eduGrid.className = `cards-grid education-grid ${getResponsiveGridClass(visibleEdu.length, 2)}`;
         eduGrid.innerHTML = visibleEdu
           .map((edu: any) => `
             <article class="entry-card education-card surface-card p-6 flex flex-col gap-2.5 h-full">
@@ -1552,7 +1558,7 @@ async function syncAboutPage(db: any) {
               ${edu.degree ? `<p class="edu-degree-line type-body-sm font-medium text-[var(--ink-secondary)] m-0">${escapeHtml(edu.degree)}</p>` : ''}
               ${edu.institution ? `<p class="edu-institution-line type-caption text-[var(--ink-muted)] m-0">${escapeHtml(edu.institution)}</p>` : ''}
               ${edu.desc ? `<p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">${escapeHtml(edu.desc)}</p>` : ''}
-              ${edu.status ? `<div class="edu-status-wrap inline-flex items-center gap-2 pt-3.5 mt-auto border-t border-[var(--border-hairline)] text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(edu.status)}</span></div>` : ''}
+              ${edu.status ? `<div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(edu.status)}</span></div>` : ''}
             </article>
           `)
           .join('');
@@ -1569,6 +1575,7 @@ async function syncAboutPage(db: any) {
           expSection.style.display = 'none';
         }
       } else {
+        const expGridClass = `cards-grid experience-grid ${getResponsiveGridClass(visibleExp.length, 2)}`;
         const cardsHtml = visibleExp
           .map((exp: any, eIdx: number) => `
             <article class="entry-card experience-card surface-card p-6 flex flex-col gap-2.5 h-full">
@@ -1579,7 +1586,7 @@ async function syncAboutPage(db: any) {
               <h3 class="card-title type-title text-[var(--ink-primary)] m-0">${escapeHtml(exp.position)}</h3>
               <p class="exp-org-line type-body-sm font-medium text-[var(--ink-secondary)] m-0">${escapeHtml(exp.organization)}</p>
               ${exp.desc ? `<p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">${escapeHtml(exp.desc)}</p>` : ''}
-              ${exp.status ? `<div class="exp-status-wrap inline-flex items-center gap-2 pt-3.5 mt-auto border-t border-[var(--border-hairline)] text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(exp.status)}</span></div>` : ''}
+              ${exp.status ? `<div class="exp-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(exp.status)}</span></div>` : ''}
             </article>
           `)
           .join('');
@@ -1587,7 +1594,10 @@ async function syncAboutPage(db: any) {
         if (expSection) {
           expSection.style.display = '';
           const expGrid = expSection.querySelector<HTMLElement>('.experience-grid');
-          if (expGrid) expGrid.innerHTML = cardsHtml;
+          if (expGrid) {
+            expGrid.className = expGridClass;
+            expGrid.innerHTML = cardsHtml;
+          }
         } else {
           expSection = document.createElement('section');
           expSection.className = 'about-section about-experience-section flex flex-col gap-6 sm:gap-7';
@@ -1596,17 +1606,9 @@ async function syncAboutPage(db: any) {
             <div class="section-header">
               <h2 id="experience-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">Experience</h2>
             </div>
-            <div class="cards-grid experience-grid grid grid-cols-1 md:grid-cols-2 gap-5">${cardsHtml}</div>
+            <div class="${expGridClass}">${cardsHtml}</div>
           `;
-          const sep = document.createElement('div');
-          sep.className = 'h-px bg-[var(--border-hairline)] w-full';
-          sep.setAttribute('role', 'separator');
-          const adminEntry = aboutPageEl.querySelector<HTMLElement>('.admin-entry-wrap');
-          if (adminEntry) {
-            adminEntry.before(expSection, sep);
-          } else {
-            aboutPageEl.append(expSection, sep);
-          }
+          aboutPageEl.append(expSection);
         }
       }
     }

@@ -1,5 +1,6 @@
 ---
 import { getPublicResources, getPublicHomePage } from '../lib/cms/contentLoader';
+import { getResponsiveGridClass } from '../utils/gridLayout';
 import Icon from './Icon.astro';
 
 const home = getPublicHomePage();
@@ -35,7 +36,7 @@ const displayedResources = allPublished.slice(0, customCount);
     </div>
   </div>
 
-  <div class="featured-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" role="list">
+  <div class={`featured-list ${getResponsiveGridClass(displayedResources.length, 3)}`} role="list">
     {displayedResources.map((res) => (
       <article
         class="featured-card surface-card group relative flex flex-col h-full p-6"
@@ -58,11 +59,11 @@ const displayedResources = allPublished.slice(0, customCount);
             {res.title}
           </h3>
 
-          <p class="card-desc type-body-sm text-[var(--ink-muted)] line-clamp-3 mb-6 flex-1 m-0 leading-relaxed">
+          <p class="card-desc type-body-sm text-[var(--ink-muted)] line-clamp-3 break-words mb-5 flex-1 m-0 leading-relaxed">
             {res.description}
           </p>
 
-          <div class="card-footer flex items-center justify-end pt-4 mt-auto border-t border-[var(--border-hairline)]">
+          <div class="card-footer flex items-center justify-end pt-2 mt-auto">
             <span class="card-action inline-flex items-center gap-1.5 font-medium text-[var(--accent-text)] text-[14px] group-hover:translate-x-0.5 transition-transform">
               <span>Open</span>
               <Icon name="arrow-right" size={14} class="action-arrow" />

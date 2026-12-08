@@ -45,13 +45,11 @@ const pageDesc = article.excerpt;
 
     <!-- Open Editorial Reading Column -->
     <div class="flex flex-col">
-      <header class="article-header">
+      <header class="article-header mb-8 sm:mb-10">
         <h1 class="article-title type-h1 text-[var(--ink-primary)] m-0 text-balance leading-tight">
           {article.title}
         </h1>
       </header>
-
-      <div class="h-px bg-[var(--border-hairline)] w-full my-7 sm:my-8" role="separator"></div>
 
       <div class="article-content space-y-6">
         {article.contentHtml ? (
@@ -97,7 +95,7 @@ const pageDesc = article.excerpt;
             <Icon name="arrow-right" size={12} class="rotate-180 transition-transform group-hover:-translate-x-0.5" />
             <span>Previous Entry</span>
           </span>
-          <span class="pagination-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-1">
+          <span class="pagination-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-2">
             {prev.title}
           </span>
         </a>
@@ -112,7 +110,7 @@ const pageDesc = article.excerpt;
             <span>Next Entry</span>
             <Icon name="arrow-right" size={12} class="transition-transform group-hover:translate-x-0.5" />
           </span>
-          <span class="pagination-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-1">
+          <span class="pagination-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-2">
             {next.title}
           </span>
         </a>

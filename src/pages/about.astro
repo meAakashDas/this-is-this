@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { getPublicSiteConfig, getPublicAboutPage } from '../lib/cms/contentLoader';
+import { getResponsiveGridClass } from '../utils/gridLayout';
 
 const siteConfig = getPublicSiteConfig();
 const aboutPage = getPublicAboutPage();
@@ -113,7 +114,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
   description={pageDesc}
   currentPath="/about"
 >
-  <div class="page-container about-page max-w-[1024px] mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 space-y-14 sm:space-y-16">
+  <div class="page-container about-page max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 space-y-16 sm:space-y-20">
     {sectionOrder.map((sectionId) => {
       const isVisible = sectionVisibility[sectionId] !== false;
       if (!isVisible) return null;
@@ -161,7 +162,6 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 })}
               </div>
             </section>
-            <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
           </>
         );
       }
@@ -176,10 +176,10 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 </h2>
               </div>
 
-              <div class="cards-grid work-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div class={`cards-grid work-grid ${getResponsiveGridClass(workEntries.length, 3)}`}>
                 {workEntries.map((item) => (
                   <article class="entry-card work-card surface-card flex flex-col h-full p-6">
-                    <div class="card-top-bar flex items-center justify-between gap-2 mb-4">
+                    <div class="card-top-bar flex items-center justify-between gap-2 mb-3.5">
                       <span class="entry-index badge-pill">
                         {item.index}
                       </span>
@@ -187,11 +187,11 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                     <h3 class="card-title type-title text-[var(--ink-primary)] m-0 mb-2">
                       {item.name}
                     </h3>
-                    <p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed flex-1 m-0 mb-5">
+                    <p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed flex-1 m-0">
                       {item.desc}
                     </p>
                     {item.link && (
-                      <div class="card-action-wrap mt-auto pt-4 border-t border-[var(--border-hairline)]">
+                      <div class="card-action-wrap mt-auto pt-4">
                         <a
                           href={item.link.url}
                           target={item.link.isExternal ? '_blank' : undefined}
@@ -211,7 +211,6 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 ))}
               </div>
             </section>
-            <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
           </>
         );
       }
@@ -226,7 +225,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 </h2>
               </div>
 
-              <div class="media-cards-list flex flex-col gap-4">
+              <div class={`media-cards-list ${getResponsiveGridClass(mediaEntries.length, 2)}`}>
                 {mediaEntries.map((mediaEntry) => (
                   <article class="media-feature-card surface-card p-6 sm:p-7 flex flex-col gap-3">
                     <div class="media-card-header flex items-center justify-between gap-2">
@@ -251,7 +250,6 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 ))}
               </div>
             </section>
-            <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
           </>
         );
       }
@@ -266,7 +264,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 </h2>
               </div>
 
-              <div class="cards-grid education-grid grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class={`cards-grid education-grid ${getResponsiveGridClass(educationEntries.length, 2)}`}>
                 {educationEntries.map((edu) => (
                   <article class="entry-card education-card surface-card p-6 flex flex-col gap-2.5 h-full">
                     <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
@@ -298,7 +296,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                       </p>
                     )}
                     {edu.status && (
-                      <div class="edu-status-wrap inline-flex items-center gap-2 pt-3.5 mt-auto border-t border-[var(--border-hairline)] text-[13px] font-medium text-[var(--status-success)]">
+                      <div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span>
                         <span class="status-text">{edu.status}</span>
                       </div>
@@ -307,7 +305,6 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 ))}
               </div>
             </section>
-            <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
           </>
         );
       }
@@ -322,7 +319,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 </h2>
               </div>
 
-              <div class="cards-grid experience-grid grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class={`cards-grid experience-grid ${getResponsiveGridClass(experienceEntries.length, 2)}`}>
                 {experienceEntries.map((exp, eIdx) => (
                   <article class="entry-card experience-card surface-card p-6 flex flex-col gap-2.5 h-full">
                     <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
@@ -347,7 +344,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                       </p>
                     )}
                     {exp.status && (
-                      <div class="exp-status-wrap inline-flex items-center gap-2 pt-3.5 mt-auto border-t border-[var(--border-hairline)] text-[13px] font-medium text-[var(--status-success)]">
+                      <div class="exp-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span>
                         <span class="status-text">{exp.status}</span>
                       </div>
@@ -356,7 +353,6 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 ))}
               </div>
             </section>
-            <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
           </>
         );
       }
@@ -367,17 +363,5 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
 
       return null;
     })}
-
-    <!-- Discreet Administrator Sign-In Entry Point -->
-    <div class="admin-entry-wrap pt-8 pb-2 flex justify-center text-center">
-      <a
-        href="/admin"
-        data-astro-prefetch="false"
-        class="admin-sign-in-link inline-flex items-center min-h-[36px] px-3 text-[13px] font-normal text-[var(--ink-muted)] hover:text-[var(--accent-text)] transition-colors no-underline"
-        aria-label="Admin Sign In"
-      >
-        Sign in
-      </a>
-    </div>
   </div>
 </BaseLayout>

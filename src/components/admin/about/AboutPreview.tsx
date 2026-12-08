@@ -8,6 +8,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { GlassTabs } from '../../liquid-glass/glass-tabs';
+import { getResponsiveGridClass } from '../../../utils/gridLayout.ts';
 import type {
   CmsWorkEntry,
   CmsMediaEntry,
@@ -112,7 +113,6 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                         <p className="text-[var(--ink-muted)] italic">No bio paragraphs added yet.</p>
                       )}
                     </div>
-                    <div className="h-px bg-[var(--border-hairline)] w-full mt-6" />
                   </div>
                 );
               }
@@ -126,7 +126,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                     <h2 className="type-h2 text-[var(--ink-primary)]">
                       My Work
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className={device === 'mobile' ? 'grid grid-cols-1 gap-4' : getResponsiveGridClass(visibleWorks.length, 3)}>
                       {visibleWorks.map((work) => (
                         <div
                           key={work.id || work.index}
@@ -156,7 +156,6 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                         </div>
                       ))}
                     </div>
-                    <div className="h-px bg-[var(--border-hairline)] w-full mt-6" />
                   </div>
                 );
               }
@@ -170,7 +169,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                     <h2 className="type-h2 text-[var(--ink-primary)]">
                       Conversations & Media
                     </h2>
-                    <div className="space-y-3">
+                    <div className={device === 'mobile' ? 'grid grid-cols-1 gap-4' : getResponsiveGridClass(visibleMedia.length, 2)}>
                       {visibleMedia.map((media) => (
                         <div
                           key={media.id}
@@ -193,7 +192,6 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                         </div>
                       ))}
                     </div>
-                    <div className="h-px bg-[var(--border-hairline)] w-full mt-6" />
                   </div>
                 );
               }
@@ -207,7 +205,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                     <h2 className="type-h2 text-[var(--ink-primary)]">
                       Education
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className={device === 'mobile' ? 'grid grid-cols-1 gap-4' : getResponsiveGridClass(visibleEdus.length, 2)}>
                       {visibleEdus.map((edu) => (
                         <div
                           key={edu.id || edu.index}
@@ -246,7 +244,6 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                         </div>
                       ))}
                     </div>
-                    <div className="h-px bg-[var(--border-hairline)] w-full mt-6" />
                   </div>
                 );
               }
@@ -260,7 +257,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                     <h2 className="type-h2 text-[var(--ink-primary)]">
                       Professional Experience
                     </h2>
-                    <div className="space-y-3">
+                    <div className={device === 'mobile' ? 'grid grid-cols-1 gap-4' : getResponsiveGridClass(visibleExps.length, 2)}>
                       {visibleExps.map((exp) => (
                         <div
                           key={exp.id}
@@ -283,7 +280,6 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
                         </div>
                       ))}
                     </div>
-                    <div className="h-px bg-[var(--border-hairline)] w-full mt-6" />
                   </div>
                 );
               }
@@ -322,11 +318,6 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
               return null;
             })}
 
-            <div className="pt-8 pb-2 text-center">
-              <span className="text-[12px] font-normal text-[var(--ink-muted)] cursor-default">
-                Sign in
-              </span>
-            </div>
           </div>
         </div>
       </div>

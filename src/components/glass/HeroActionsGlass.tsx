@@ -28,7 +28,7 @@ export const HeroActionsGlass: React.FC<HeroActionsGlassProps> = ({
           asChild
           material="tinted"
           size="lg"
-          className="btn btn-primary hero-btn hero-btn-primary bg-[#0071e3] text-white hover:bg-[#0077ed] active:bg-[#005bb5] no-underline group w-full sm:w-auto font-medium"
+          className="btn btn-primary hero-btn hero-btn-primary bg-[#0066CC] text-white hover:bg-[#005bb5] active:bg-[#004c99] no-underline group w-full sm:w-auto font-medium"
           icon={<ArrowRight aria-hidden="true" className="hero-btn-arrow transition-transform group-hover:translate-x-0.5" />}
           iconPosition="end"
         >
@@ -42,7 +42,7 @@ export const HeroActionsGlass: React.FC<HeroActionsGlassProps> = ({
           asChild
           material="tinted"
           size="lg"
-          className="btn btn-secondary hero-btn hero-btn-secondary border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--bg-muted)] no-underline w-full sm:w-auto font-medium"
+          className="hero-btn hero-btn-secondary border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] hover:bg-[#f7f7f5] dark:hover:bg-[#2c2c2e] no-underline w-full sm:w-auto font-medium"
         >
           <a href={secondaryCtaUrl}>
             <span>{secondaryCtaText}</span>

@@ -177,7 +177,7 @@ function getFileExtension(format?: string, url?: string): string {
         </nav>
 
         <!-- Clean Open-Canvas Header -->
-        <header class="resource-detail-header flex flex-col gap-4">
+        <header class="resource-detail-header flex flex-col gap-4 overflow-visible">
           <div class="resource-num-row flex items-center justify-between gap-2">
             <span class="resource-num-badge badge-pill">
               NO. {resource!.resourceNumber}
@@ -213,8 +213,6 @@ function getFileExtension(format?: string, url?: string): string {
             docxDownloadFilename={docxDownloadFilename}
           />
         </header>
-
-        <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
 
         {resource!.coverImage && (
           <figure class="resource-cover-figure rounded-[14px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] m-0">
@@ -331,10 +329,10 @@ function getFileExtension(format?: string, url?: string): string {
         <!-- Generated Resource Documents -->
         {(effectivePdfUrl || effectiveDocxUrl) && (
           <section
-            class="resource-section generated-documents-section flex flex-col gap-4 pt-4 border-t border-[var(--border-hairline)]"
+            class="resource-section generated-documents-section flex flex-col gap-4 pt-2"
             aria-labelledby="generated-documents-heading"
           >
-            <div class="section-header pt-4">
+            <div class="section-header">
               <h2 id="generated-documents-heading" class="section-heading type-h2 text-[var(--ink-primary)] m-0">
                 Download Resource Document
               </h2>

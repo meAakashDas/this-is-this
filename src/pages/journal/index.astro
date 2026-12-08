@@ -23,14 +23,14 @@ const articles = getPublicJournalArticles();
       </p>
     </header>
 
-    <!-- Minimalist Hairline Editorial List -->
-    <section class="journal-entries-section border-t border-b border-[var(--border-hairline)]" aria-label="Journal Entries">
+    <!-- Minimalist Editorial List -->
+    <section class="journal-entries-section" aria-label="Journal Entries">
       <div class="journal-list divide-y divide-[var(--border-hairline)]" role="feed">
         {articles.map((article) => (
           <article class="journal-entry-item py-7 sm:py-9 group" role="article" data-journal-slug={article.slug}>
             <a
               href={`/journal/${article.slug}`}
-              class="entry-link block no-underline text-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] rounded-[8px]"
+              class="entry-link block no-underline text-[var(--ink-primary)] visited:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] rounded-[8px]"
               aria-label={`Read entry: ${article.title}`}
             >
               <h2 class="entry-title type-h2 text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2.5 leading-snug">

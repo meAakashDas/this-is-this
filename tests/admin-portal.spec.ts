@@ -1,11 +1,14 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Admin Authentication & Portal Security QA', () => {
-  test('1. Discreet Sign in link is present exclusively at bottom of /about', async ({ page }) => {
+  test('1. Discreet Sign in link is integrated into the shared footer without floating sections', async ({ page }) => {
     await page.goto('/about');
 
-    // Locate the discreet sign-in link
-    const signInLink = page.locator('a.admin-sign-in-link');
+    // Floating standalone sign-in wrapper is removed from /about body
+    await expect(page.locator('.admin-entry-wrap')).toHaveCount(0);
+
+    // Locate the discreet sign-in link inside the shared footer
+    const signInLink = page.locator('footer.site-footer a.admin-sign-in-link');
     await expect(signInLink).toBeVisible();
     await expect(signInLink).toHaveText('Sign in');
     await expect(signInLink).toHaveAttribute('href', '/admin');
@@ -17,29 +20,28 @@ test.describe('Admin Authentication & Portal Security QA', () => {
     expect(pageText).not.toContain('aakashdas.photo@gmail.com');
   });
 
-  test('2. Discreet Sign in link is strictly absent from all other public routes and components', async ({
+  test('2. Shared footer renders consistent Sign in link across public routes and stays absent from header', async ({
     page,
   }) => {
     const publicRoutes = [
       '/',
+      '/about',
       '/resources',
       '/resources/001',
       '/journal',
       '/journal/why-i-believe-in-learning-in-public',
-      '/404',
     ];
 
     for (const route of publicRoutes) {
       await page.goto(route);
-      const adminLinks = page.locator('a[href="/admin"], a.admin-sign-in-link');
-      await expect(adminLinks).toHaveCount(0);
-
-      // Verify header and footer do not link to admin
+      // Header never exposes admin link
       const headerAdmin = page.locator('header a[href*="admin"]');
       await expect(headerAdmin).toHaveCount(0);
 
-      const footerAdmin = page.locator('footer a[href*="admin"]');
-      await expect(footerAdmin).toHaveCount(0);
+      // Shared footer consistently renders discreet Sign in link
+      const footerAdmin = page.locator('footer.site-footer a.admin-sign-in-link');
+      await expect(footerAdmin).toHaveCount(1);
+      await expect(footerAdmin).toHaveAttribute('href', '/admin');
     }
   });
 
@@ -92,9 +94,9 @@ test.describe('Admin Authentication & Portal Security QA', () => {
     expect(bodyText).not.toContain('Aakash Das · Private Portal');
   });
 
-  test('5. Clicking Sign in on /about navigates to /admin', async ({ page }) => {
+  test('5. Clicking Sign in in the footer navigates to /admin', async ({ page }) => {
     await page.goto('/about');
-    const signInLink = page.locator('a.admin-sign-in-link');
+    const signInLink = page.locator('footer.site-footer a.admin-sign-in-link');
     await signInLink.click();
     await page.waitForURL('**/admin');
     expect(page.url()).toContain('/admin');

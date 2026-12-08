@@ -1,8 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
+import { createInputController } from '@ui-sdk/react/input';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { GlassBadge } from '@/components/liquid-glass/glass-badge';
+import type { GlassOptics } from '@/components/liquid-glass/glass-layer';
 import { getFirebaseConfig } from '../../lib/firebase/config';
 import {
   normalizeSearchNumber,
@@ -26,6 +28,23 @@ interface ResourceFinderGlassProps {
 const FINDER_CACHE_KEY = 'risepaisa_live_resources';
 const FINDER_CACHE_TIME_KEY = 'risepaisa_live_timestamp';
 const FINDER_CACHE_TTL_MS = 10 * 1000;
+
+const FINDER_INPUT_OPTICS: GlassOptics = {
+  shadow: 0,
+  shadowSoftness: 0.05,
+  shadowOffset: 0,
+  rim: 0.25,
+  bevel: 0.2,
+  inner: 0.05,
+  reflection: 0.08,
+  caustic: 0,
+  outlineColor: '#000000',
+  outlineAlpha: 0.06,
+  dark: {
+    outlineColor: '#ffffff',
+    outlineAlpha: 0.14,
+  },
+};
 
 let inflightFetch: Promise<SearchableResourceEntry[] | null> | null = null;
 
@@ -109,21 +128,30 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
   const statusId = idPrefix === 'finder' ? 'finder-status' : `${idPrefix}-status`;
 
   const [value, setValue] = useState('');
+  const [inputController] = useState(() => createInputController());
   const [hydrated, setHydrated] = useState(false);
   const [feedback, setFeedback] = useState<{ message: string; type: 'error' | 'info' } | null>(null);
   const inputWrapperRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setHydrated(true);
     const preMap = (window as unknown as { __finderPreHydration?: Record<string, string> })
       .__finderPreHydration;
     const preVal = preMap?.[inputId];
-    if (preVal) {
-      const sanitized = preVal.replace(/[^0-9]/g, '');
-      if (sanitized) setValue(sanitized);
-      delete preMap[inputId];
+    const domInput = document.getElementById(inputId) as HTMLInputElement | null;
+    const rawPre = preVal || domInput?.value || '';
+    if (rawPre) {
+      const sanitized = rawPre.replace(/[^0-9]/g, '');
+      if (sanitized) {
+        setValue(sanitized);
+        inputController.setValue(sanitized);
+        if (domInput && domInput.value !== sanitized) {
+          domInput.value = sanitized;
+        }
+      }
+      if (preMap) delete preMap[inputId];
     }
-  }, [inputId]);
+  }, [inputId, inputController]);
 
   const warmLiveIndex = () => {
     if (!readLiveCachedResources()) {
@@ -228,6 +256,7 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
             type="text"
             size="lg"
             material="tinted"
+            controller={inputController}
             start={showIconPrefix ? <Search aria-hidden="true" className="text-[var(--ink-muted)]" /> : undefined}
             clearable
             clearLabel="Clear resource number"
@@ -240,10 +269,11 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
             inputMode="numeric"
             maxLength={6}
             pattern="[0-9]*"
+            optics={FINDER_INPUT_OPTICS}
             aria-describedby={statusId}
             required
-            className="w-full rounded-[12px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
-            inputClassName="finder-search-input text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)]"
+            className="w-full rounded-full border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] shadow-none"
+            inputClassName="finder-search-input text-[15px] text-[#171717] dark:text-[#f5f5f7] placeholder:text-[#777777] dark:placeholder:text-[#98989d]"
             data-finder-input
           />
         </div>
@@ -254,7 +284,7 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
           material="tinted"
           size="lg"
           aria-label={buttonLabel}
-          className="finder-search-btn btn btn-primary bg-[#0071e3] text-white hover:bg-[#0077ed] active:bg-[#005bb5] font-medium shrink-0"
+          className="finder-search-btn btn btn-primary bg-[#0066CC] text-white hover:bg-[#005bb5] active:bg-[#004c99] font-medium shrink-0"
           icon={<ArrowRight aria-hidden="true" className="btn-arrow" />}
           iconPosition="end"
         >

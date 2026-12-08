@@ -45,7 +45,7 @@ const journalSection = homePage.sections?.journal || {
       </div>
     )}
 
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 sm:pb-12 space-y-10 sm:space-y-11">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-12 sm:pb-14 space-y-10 sm:space-y-11">
       {sectionOrder.map((sectionId) => {
         if (sectionId === 'finder' && finderSection.visible !== false) {
           return (
@@ -78,18 +78,18 @@ const journalSection = homePage.sections?.journal || {
 
         if (sectionId === 'journal' && journalSection.visible !== false) {
           return (
-            <section class="homepage-section journal-zone pt-6 sm:pt-7 pb-2" aria-labelledby="journal-heading">
+            <section class="homepage-section journal-zone pt-4 sm:pt-5 pb-1" aria-labelledby="journal-heading">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                <div class="flex flex-col gap-1.5 max-w-2xl">
+                <div class="flex flex-col gap-2 max-w-2xl">
                   <h2 id="journal-heading" class="journal-heading m-0">
                     <a
                       href={journalSection.ctaUrl || '/journal'}
-                      class="journal-title-link inline-flex items-center type-h2 text-[var(--ink-primary)] hover:text-[var(--accent-text)] transition-colors no-underline"
+                      class="journal-title-link inline-flex items-center type-h1 text-[var(--ink-primary)] hover:text-[var(--accent-text)] transition-colors no-underline"
                     >
                       {journalSection.heading || 'Journal'}
                     </a>
                   </h2>
-                  <p class="type-body-sm text-[var(--ink-muted)] m-0 leading-relaxed">
+                  <p class="type-body-sm text-[var(--ink-muted)] m-0 leading-[1.58]">
                     {journalSection.description || 'Essays, research notes, and reflections on finance, technology, and building in Nepal.'}
                   </p>
                 </div>

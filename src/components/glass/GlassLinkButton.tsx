@@ -41,6 +41,10 @@ export const GlassLinkButton: React.FC<GlassLinkButtonProps> = ({
 }) => {
   const IconData = ICONS[icon];
   const paletteClass = variant === 'primary' ? TINTED_PRIMARY_CLASS : TINTED_SECONDARY_CLASS;
+  const nudgeClass =
+    icon === 'arrow-left'
+      ? 'transition-transform duration-150 group-hover/link:-translate-x-0.5'
+      : 'transition-transform duration-150 group-hover/link:translate-x-0.5';
 
   return (
     <GlassButton
@@ -48,8 +52,12 @@ export const GlassLinkButton: React.FC<GlassLinkButtonProps> = ({
       size={size}
       material="tinted"
       tempo="quick"
-      className={`${paletteClass} font-medium no-underline group ${className}`}
-      icon={<HugeiconsIcon icon={IconData} />}
+      className={`${paletteClass} font-medium no-underline group/link ${className}`}
+      icon={
+        <span className={nudgeClass}>
+          <HugeiconsIcon icon={IconData} />
+        </span>
+      }
       iconPosition={iconPosition}
     >
       <a

@@ -300,7 +300,7 @@ export function getPublicAboutPage(): AboutPageDocument {
         degree: 'BSc (Hons) Information Technology',
         institution: 'Coventry University | Via Softwarica College of IT & E-Commerce',
         period: '2025–2028',
-        status: 'Currently pursuing.',
+        status: 'Currently pursuing',
       },
       {
         id: 'edu-2',

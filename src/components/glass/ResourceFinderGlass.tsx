@@ -259,7 +259,7 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
             optics={FLAT_INPUT_OPTICS}
             aria-describedby={statusId}
             required
-            className="w-full rounded-full border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] shadow-none"
+            className="w-full rounded-full border border-[#e5e5e3] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[#0066CC] dark:focus-within:border-[#2997ff] focus-within:outline-2 focus-within:outline-[#0066CC]/25 dark:focus-within:outline-[#2997ff]/30 focus-within:outline-offset-0 transition-all duration-150"
             inputClassName="finder-search-input text-[15px] text-[#171717] dark:text-[#f5f5f7] placeholder:text-[#777777] dark:placeholder:text-[#98989d]"
             data-finder-input
           />

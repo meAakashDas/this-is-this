@@ -171,7 +171,8 @@ test.describe('AakashDas.live — Professional About Page QA', () => {
       'Coventry University | Via Softwarica College of IT & E-Commerce'
     );
     await expect(cards.nth(0)).toContainText('2025–2028');
-    await expect(cards.nth(0)).toContainText('Currently pursuing.');
+    await expect(cards.nth(0)).toContainText('Currently pursuing');
+    await expect(cards.nth(0).locator('.status-text')).not.toHaveText(/\.$/);
 
     // Entry 02: CA Coursework / Transition
     await expect(cards.nth(1)).toContainText('02');

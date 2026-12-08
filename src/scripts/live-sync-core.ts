@@ -1525,7 +1525,7 @@ async function syncAboutPage(db: any) {
         mediaList.className = `media-cards-list ${getResponsiveGridClass(visibleMedia.length, 2)}`;
         mediaList.innerHTML = visibleMedia
           .map((m: any) => `
-            <article class="media-feature-card surface-card p-6 sm:p-7 flex flex-col gap-3">
+            <article class="media-feature-card surface-card p-6 flex flex-col gap-3">
               <div class="media-card-header flex items-center justify-between gap-2">
                 <div class="media-badge-group flex items-center gap-2.5 flex-wrap">
                   <span class="card-role-badge media-role-badge badge-pill">${escapeHtml(m.role)}</span>
@@ -1558,7 +1558,7 @@ async function syncAboutPage(db: any) {
               ${edu.degree ? `<p class="edu-degree-line type-body-sm font-medium text-[var(--ink-secondary)] m-0">${escapeHtml(edu.degree)}</p>` : ''}
               ${edu.institution ? `<p class="edu-institution-line type-caption text-[var(--ink-muted)] m-0">${escapeHtml(edu.institution)}</p>` : ''}
               ${edu.desc ? `<p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">${escapeHtml(edu.desc)}</p>` : ''}
-              ${edu.status ? `<div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(edu.status)}</span></div>` : ''}
+              ${edu.status ? `<div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(String(edu.status).replace(/\.+$/, ''))}</span></div>` : ''}
             </article>
           `)
           .join('');
@@ -1586,7 +1586,7 @@ async function syncAboutPage(db: any) {
               <h3 class="card-title type-title text-[var(--ink-primary)] m-0">${escapeHtml(exp.position)}</h3>
               <p class="exp-org-line type-body-sm font-medium text-[var(--ink-secondary)] m-0">${escapeHtml(exp.organization)}</p>
               ${exp.desc ? `<p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">${escapeHtml(exp.desc)}</p>` : ''}
-              ${exp.status ? `<div class="exp-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(exp.status)}</span></div>` : ''}
+              ${exp.status ? `<div class="exp-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(String(exp.status).replace(/\.+$/, ''))}</span></div>` : ''}
             </article>
           `)
           .join('');
@@ -1600,7 +1600,7 @@ async function syncAboutPage(db: any) {
           }
         } else {
           expSection = document.createElement('section');
-          expSection.className = 'about-section about-experience-section flex flex-col gap-6 sm:gap-7';
+          expSection.className = 'about-section about-experience-section flex flex-col gap-5 sm:gap-6';
           expSection.setAttribute('aria-labelledby', 'experience-heading');
           expSection.innerHTML = `
             <div class="section-header">

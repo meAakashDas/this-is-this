@@ -40,7 +40,7 @@ export const HeaderNavGlass: React.FC<HeaderNavGlassProps> = ({
                 <span
                   aria-hidden
                   data-glass-highlight=""
-                  className="absolute inset-0 rounded-full bg-white dark:bg-[#2c2c2e] [[data-glass-moving]_&]:opacity-0"
+                  className="absolute inset-0 rounded-full bg-white dark:bg-[#2c2c2e] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-none [[data-glass-moving]_&]:opacity-0"
                 />
               )}
               <a
@@ -49,7 +49,7 @@ export const HeaderNavGlass: React.FC<HeaderNavGlassProps> = ({
                 className={`nav-link relative z-20 inline-flex h-8 items-center px-3 rounded-full text-[13.5px] leading-none transition-colors no-underline whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] ${
                   isActive
                     ? 'nav-link-active text-[#171717] dark:text-[#f5f5f7] font-medium'
-                    : 'text-[#707070] dark:text-[#98989d] hover:text-[#171717] dark:hover:text-[#f5f5f7] font-normal'
+                    : 'text-[#666666] dark:text-[#98989d] hover:text-[#171717] dark:hover:text-[#f5f5f7] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] font-normal'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >

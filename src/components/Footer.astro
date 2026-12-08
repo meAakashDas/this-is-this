@@ -26,7 +26,7 @@ const whatsappHref = siteConfig.whatsappNumber
     <!-- Left: Navigation & Social Directory -->
     <div class="footer-left flex flex-col items-center lg:items-start gap-3">
       <!-- Footer Navigation -->
-      <nav class="footer-nav flex items-center justify-center lg:justify-start gap-1 flex-wrap" aria-label="Footer Navigation">
+      <nav class="footer-nav flex items-center justify-center lg:justify-start lg:-ml-2.5 gap-1 flex-wrap" aria-label="Footer Navigation">
         {siteConfig.navItems.map((item) => (
           <a
             href={item.href}
@@ -38,7 +38,7 @@ const whatsappHref = siteConfig.whatsappNumber
       </nav>
 
       <!-- Social Links -->
-      <div class="footer-social-links flex items-center justify-center lg:justify-start gap-1 flex-wrap" aria-label="Footer Social Links">
+      <div class="footer-social-links flex items-center justify-center lg:justify-start lg:-ml-2.5 gap-1 flex-wrap" aria-label="Footer Social Links">
         {siteConfig.socialLinks.map((social) => (
           <a
             href={social.url}
@@ -58,7 +58,7 @@ const whatsappHref = siteConfig.whatsappNumber
     <div class="footer-contact-wrap flex flex-col items-center lg:items-end gap-3">
       <a
         href={`mailto:${siteConfig.email}`}
-        class="footer-email inline-link inline-flex items-center gap-2 min-h-[36px] text-[13.5px] font-medium px-2 py-1 rounded-[8px] transition-colors whitespace-nowrap"
+        class="footer-email inline-link inline-flex items-center gap-2 min-h-[36px] text-[13.5px] font-medium px-2 py-1 lg:-mr-2 rounded-[8px] transition-colors whitespace-nowrap"
       >
         <Icon name="mail" size={14} class="shrink-0" />
         <span>{siteConfig.email}</span>

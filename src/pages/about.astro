@@ -90,7 +90,7 @@ const educationEntries = aboutPage.educationEntries && aboutPage.educationEntrie
         degree: 'BSc (Hons) Information Technology',
         institution: 'Coventry University | Via Softwarica College of IT & E-Commerce',
         period: '2025–2028',
-        status: 'Currently pursuing.',
+        status: 'Currently pursuing',
       },
       {
         index: '02',
@@ -114,7 +114,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
   description={pageDesc}
   currentPath="/about"
 >
-  <div class="page-container about-page max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 space-y-16 sm:space-y-20">
+  <div class="page-container about-page max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-14 sm:pb-20 space-y-12 sm:space-y-14">
     {sectionOrder.map((sectionId) => {
       const isVisible = sectionVisibility[sectionId] !== false;
       if (!isVisible) return null;
@@ -122,7 +122,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
       if (sectionId === 'about-intro' || sectionId === 'intro') {
         return (
           <>
-            <section class="about-section about-intro-section flex flex-col gap-6 sm:gap-7" aria-labelledby="about-intro-title">
+            <section class="about-section about-intro-section flex flex-col gap-5 sm:gap-6" aria-labelledby="about-intro-title">
               <header class="intro-header flex flex-col gap-2">
                 <h1 id="about-intro-title" class="about-title type-display-2 text-[var(--ink-primary)] m-0 text-balance">
                   {aboutPage.title || 'About Aakash Das'}
@@ -169,7 +169,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
       if (sectionId === 'work') {
         return (
           <>
-            <section class="about-section about-work-section flex flex-col gap-6 sm:gap-7" aria-labelledby="work-heading">
+            <section class="about-section about-work-section flex flex-col gap-5 sm:gap-6" aria-labelledby="work-heading">
               <div class="section-header">
                 <h2 id="work-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
                   My Work
@@ -216,7 +216,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
       if (sectionId === 'media') {
         return (
           <>
-            <section class="about-section about-media-section flex flex-col gap-6 sm:gap-7" aria-labelledby="media-heading">
+            <section class="about-section about-media-section flex flex-col gap-5 sm:gap-6" aria-labelledby="media-heading">
               <div class="section-header">
                 <h2 id="media-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
                   Conversations & Media
@@ -225,7 +225,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
 
               <div class={`media-cards-list ${getResponsiveGridClass(mediaEntries.length, 2)}`}>
                 {mediaEntries.map((mediaEntry) => (
-                  <article class="media-feature-card surface-card p-6 sm:p-7 flex flex-col gap-3">
+                  <article class="media-feature-card surface-card p-6 flex flex-col gap-3">
                     <div class="media-card-header flex items-center justify-between gap-2">
                       <div class="media-badge-group flex items-center gap-2.5 flex-wrap">
                         <span class="card-role-badge media-role-badge badge-pill">
@@ -255,7 +255,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
       if (sectionId === 'education') {
         return (
           <>
-            <section class="about-section about-education-section flex flex-col gap-6 sm:gap-7" aria-labelledby="education-heading">
+            <section class="about-section about-education-section flex flex-col gap-5 sm:gap-6" aria-labelledby="education-heading">
               <div class="section-header">
                 <h2 id="education-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
                   Education
@@ -296,7 +296,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                     {edu.status && (
                       <div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span>
-                        <span class="status-text">{edu.status}</span>
+                        <span class="status-text">{edu.status.replace(/\.+$/, '')}</span>
                       </div>
                     )}
                   </article>
@@ -310,7 +310,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
       if (sectionId === 'experience' && experienceEntries.length > 0) {
         return (
           <>
-            <section class="about-section about-experience-section flex flex-col gap-6 sm:gap-7" aria-labelledby="experience-heading">
+            <section class="about-section about-experience-section flex flex-col gap-5 sm:gap-6" aria-labelledby="experience-heading">
               <div class="section-header">
                 <h2 id="experience-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
                   Experience
@@ -344,7 +344,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                     {exp.status && (
                       <div class="exp-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]">
                         <span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span>
-                        <span class="status-text">{exp.status}</span>
+                        <span class="status-text">{exp.status.replace(/\.+$/, '')}</span>
                       </div>
                     )}
                   </article>

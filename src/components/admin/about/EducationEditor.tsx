@@ -148,7 +148,7 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
                   type="text"
                   value={item.status || ''}
                   onChange={(e) => handleUpdate(index, 'status', e.target.value)}
-                  placeholder="Currently pursuing."
+                  placeholder="Currently pursuing"
                   className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                 />
               </div>

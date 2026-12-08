@@ -15,7 +15,7 @@ export const FooterActionsGlass: React.FC<FooterActionsGlassProps> = ({
 }) => {
   return (
     <div
-      className="footer-direct-actions flex items-center gap-2 flex-wrap justify-center lg:justify-end"
+      className="footer-direct-actions flex items-center gap-2 min-h-[36px] flex-wrap justify-center lg:justify-end"
       aria-label="Direct Contact"
     >
       <GlassButton
@@ -52,10 +52,15 @@ export const FooterActionsGlass: React.FC<FooterActionsGlassProps> = ({
         </a>
       </GlassButton>
 
+      <span
+        className="hidden sm:inline-block h-3.5 w-px bg-[var(--border-strong)] mx-1 shrink-0"
+        aria-hidden="true"
+      />
+
       <a
         href="/admin"
         data-astro-prefetch="false"
-        className="admin-sign-in-link inline-flex items-center h-8 px-2.5 text-[12.5px] font-normal text-[var(--ink-muted)] hover:text-[var(--accent-text)] transition-colors no-underline whitespace-nowrap shrink-0"
+        className="admin-sign-in-link inline-flex items-center h-8 px-2 text-[12.5px] font-normal text-[var(--ink-muted)] hover:text-[var(--accent-text)] transition-colors no-underline whitespace-nowrap shrink-0"
         aria-label="Admin Sign In"
       >
         Sign in

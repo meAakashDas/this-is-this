@@ -2,6 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { RefreshCw, CheckCircle2, AlertCircle } from 'lucide-react';
 import { toast } from '../../liquid-glass/glass-toast';
 import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassInput } from '../../liquid-glass/glass-input';
+import { GlassSlideToConfirm } from '../../liquid-glass/glass-slide-to-confirm';
+import { sweepPage } from '../../liquid-glass/glass-sweep';
+import { FLAT_INPUT_OPTICS, TINTED_PRIMARY_CLASS } from '../../glass/glassOptics';
 import {
   GlassDialog,
   GlassDialogClose,
@@ -358,21 +362,27 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
           <label htmlFor="gh-token" className="text-xs font-medium text-foreground block">
             GitHub Dispatch Token
           </label>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <input
+          <div className="flex flex-col sm:flex-row gap-2 items-center">
+            <GlassInput
               id="gh-token"
               type="password"
+              size="lg"
+              material="tinted"
+              optics={FLAT_INPUT_OPTICS}
               value={githubToken}
-              onChange={(e) => setGithubToken(e.target.value)}
+              onValueChange={setGithubToken}
               placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-              className="flex-1 px-3 py-1.5 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
+              className="flex-1 w-full rounded-full border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
             />
-            <button
+            <GlassButton
               type="submit"
-              className="btn-primary px-4 py-1.5 text-[13px] font-medium shrink-0 cursor-pointer"
+              size="lg"
+              material="tinted"
+              tempo="quick"
+              className={`${TINTED_PRIMARY_CLASS} font-medium shrink-0`}
             >
-              Continue & Deploy
-            </button>
+              <span>Continue & Deploy</span>
+            </GlassButton>
           </div>
         </form>
       )}
@@ -423,12 +433,35 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
           <GlassDialogDescription>
             Publish {inventory.publishedResources} resources and {inventory.publishedJournals} journal articles via GitHub Actions. Draft items stay excluded.
           </GlassDialogDescription>
+          <div className="pt-2">
+            <GlassSlideToConfirm
+              size="md"
+              pendingLabel="Dispatching..."
+              successLabel="Triggered"
+              fillClassName="bg-[#0066CC] text-white"
+              onConfirm={async () => {
+                const point = {
+                  x: typeof window !== 'undefined' ? window.innerWidth / 2 : 500,
+                  y: typeof window !== 'undefined' ? window.innerHeight / 2 : 400,
+                };
+                const work = handleTriggerBuild();
+                const didSweep = sweepPage({
+                  at: point,
+                  work,
+                  change: () => setIsConfirmOpen(false),
+                });
+                if (!didSweep) {
+                  await work;
+                  setIsConfirmOpen(false);
+                }
+              }}
+            >
+              Slide to confirm deploy
+            </GlassSlideToConfirm>
+          </div>
           <GlassDialogFooter>
             <GlassDialogClose variant="quiet" onClick={() => setIsConfirmOpen(false)}>
               Cancel
-            </GlassDialogClose>
-            <GlassDialogClose variant="solid" onClick={handleTriggerBuild}>
-              Confirm Build & Deploy
             </GlassDialogClose>
           </GlassDialogFooter>
         </GlassDialogContent>

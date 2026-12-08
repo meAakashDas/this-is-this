@@ -24,6 +24,26 @@ export const FLAT_INPUT_OPTICS: GlassOptics = {
   },
 };
 
+export const FLAT_CARD_OPTICS: GlassOptics = {
+  shadow: 0,
+  shadowSoftness: 0.04,
+  shadowOffset: 0,
+  rim: 0.22,
+  bevel: 0.18,
+  inner: 0.03,
+  reflection: 0.05,
+  caustic: 0,
+  outlineColor: '#000000',
+  outlineAlpha: 0.06,
+  dark: {
+    outlineColor: '#ffffff',
+    outlineAlpha: 0.14,
+  },
+};
+
+export const TINTED_CARD_CLASS =
+  'flat-glass-card surface-card bg-[var(--bg-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] rounded-[14px] relative';
+
 export const TINTED_PRIMARY_CLASS =
   'bg-[#0066CC] bg-gradient-to-b from-[#0071E3] to-[#0066CC] text-white border border-[#005bb5]/25 shadow-[0_1px_2px_rgba(0,0,0,0.08)] hover:from-[#0077ED] hover:to-[#0066CC] hover:shadow-[0_3px_10px_rgba(0,102,204,0.22)] hover:-translate-y-[0.5px] active:translate-y-0 transition-all duration-150';
 

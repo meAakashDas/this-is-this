@@ -29,6 +29,19 @@ import {
 import { normalizeResourceNumberString } from '../utils/resourceSearch.ts';
 import { getResponsiveGridClass } from '../utils/gridLayout.ts';
 
+function shouldPreserveHydratedIsland(
+  container: Element | null,
+  selector: string,
+  expectedTitles: string[]
+): boolean {
+  if (!container || !container.closest('astro-island')) return false;
+  const rendered = Array.from(container.querySelectorAll(selector)).map(
+    (el) => el.textContent?.trim() || ''
+  );
+  if (rendered.length !== expectedTitles.length) return false;
+  return expectedTitles.every((t, i) => rendered[i] === t.trim());
+}
+
 const CACHE_KEY_RESOURCES = 'risepaisa_live_resources';
 const CACHE_KEY_JOURNALS = 'risepaisa_live_journals';
 const CACHE_KEY_HOME = 'risepaisa_live_home';
@@ -241,8 +254,9 @@ async function syncResourcesCatalog(db: any) {
       const titleEl = card.querySelector('.resource-title');
       const descEl = card.querySelector('.resource-desc');
       const cardDesc = getDisplayShortDescription(res);
-      if (titleEl && res.title && titleEl.textContent !== res.title) {
-        titleEl.textContent = res.title;
+      const titleTarget = linkEl || titleEl;
+      if (titleTarget && res.title && titleTarget.textContent?.trim() !== res.title.trim()) {
+        titleTarget.textContent = res.title;
       }
       if (descEl && descEl.textContent !== cardDesc) {
         descEl.textContent = cardDesc;
@@ -1171,6 +1185,16 @@ async function syncJournalCatalog(db: any) {
   const liveJournals = await fetchPublishedJournalsLive(db);
   if (!liveJournals) return;
 
+  if (
+    shouldPreserveHydratedIsland(
+      list,
+      '.entry-title',
+      liveJournals.map((j) => String(j.title || ''))
+    )
+  ) {
+    return;
+  }
+
   const validSlugs = new Set(liveJournals.map((j) => j.slug));
   Array.from(list.querySelectorAll<HTMLElement>('[data-journal-slug]')).forEach((entry) => {
     const slug = entry.getAttribute('data-journal-slug');
@@ -1410,10 +1434,17 @@ async function syncHomepage(db: any) {
       }
       displayed = displayed.slice(0, count);
 
-      featuredList.className = `featured-list ${getResponsiveGridClass(displayed.length, 3)}`;
-      featuredList.innerHTML = displayed
-        .map(
-          (res) => `
+      if (
+        !shouldPreserveHydratedIsland(
+          featuredList,
+          '.featured-card-link',
+          displayed.map((r) => String(r.title || ''))
+        )
+      ) {
+        featuredList.className = `featured-list ${getResponsiveGridClass(displayed.length, 3)}`;
+        featuredList.innerHTML = displayed
+          .map(
+            (res) => `
           <article class="featured-card surface-card group relative flex flex-col h-full p-6" role="listitem" data-featured-resource-number="${escapeHtml(res.resourceNumber)}" data-featured-resource-id="${escapeHtml(res.id || res.resourceNumber)}">
             <a href="/resources/${escapeHtml(res.id || res.resourceNumber)}" class="featured-card-link flex flex-col flex-1 no-underline text-inherit" aria-label="Resource ${escapeHtml(res.resourceNumber)}: ${escapeHtml(res.title)}">
               <div class="card-meta-row flex items-center justify-between gap-2 mb-3.5">
@@ -1436,8 +1467,9 @@ async function syncHomepage(db: any) {
             </a>
           </article>
         `
-        )
-        .join('');
+          )
+          .join('');
+      }
     }
   } catch (err) {
     console.warn('[LiveSync] Error syncing homepage:', err);
@@ -1496,9 +1528,16 @@ async function syncAboutPage(db: any) {
       const workGrid = aboutPageEl.querySelector<HTMLElement>('.work-grid');
       if (workGrid) {
         const visibleWork = aboutData.workEntries.filter((w: any) => w.visible !== false);
-        workGrid.className = `cards-grid work-grid ${getResponsiveGridClass(visibleWork.length, 3)}`;
-        workGrid.innerHTML = visibleWork
-          .map((item: any) => `
+        if (
+          !shouldPreserveHydratedIsland(
+            workGrid,
+            '.card-title',
+            visibleWork.map((w: any) => String(w.name || ''))
+          )
+        ) {
+          workGrid.className = `cards-grid work-grid ${getResponsiveGridClass(visibleWork.length, 3)}`;
+          workGrid.innerHTML = visibleWork
+            .map((item: any) => `
             <article class="entry-card work-card surface-card flex flex-col h-full p-6">
               <div class="card-top-bar flex items-center justify-between gap-2 mb-3.5">
                 <span class="entry-index badge-pill">${escapeHtml(item.index)}</span>
@@ -1514,7 +1553,8 @@ async function syncAboutPage(db: any) {
               ` : ''}
             </article>
           `)
-          .join('');
+            .join('');
+        }
       }
     }
 
@@ -1522,9 +1562,16 @@ async function syncAboutPage(db: any) {
       const mediaList = aboutPageEl.querySelector<HTMLElement>('.media-cards-list');
       if (mediaList) {
         const visibleMedia = aboutData.mediaEntries.filter((m: any) => m.visible !== false);
-        mediaList.className = `media-cards-list ${getResponsiveGridClass(visibleMedia.length, 2)}`;
-        mediaList.innerHTML = visibleMedia
-          .map((m: any) => `
+        if (
+          !shouldPreserveHydratedIsland(
+            mediaList,
+            '.media-show-title',
+            visibleMedia.map((m: any) => String(m.show || ''))
+          )
+        ) {
+          mediaList.className = `media-cards-list ${getResponsiveGridClass(visibleMedia.length, 2)}`;
+          mediaList.innerHTML = visibleMedia
+            .map((m: any) => `
             <article class="media-feature-card surface-card p-6 flex flex-col gap-3">
               <div class="media-card-header flex items-center justify-between gap-2">
                 <div class="media-badge-group flex items-center gap-2.5 flex-wrap">
@@ -1538,7 +1585,8 @@ async function syncAboutPage(db: any) {
               </div>
             </article>
           `)
-          .join('');
+            .join('');
+        }
       }
     }
 
@@ -1546,9 +1594,16 @@ async function syncAboutPage(db: any) {
       const eduGrid = aboutPageEl.querySelector<HTMLElement>('.education-grid');
       if (eduGrid) {
         const visibleEdu = aboutData.educationEntries.filter((e: any) => e.visible !== false);
-        eduGrid.className = `cards-grid education-grid ${getResponsiveGridClass(visibleEdu.length, 2)}`;
-        eduGrid.innerHTML = visibleEdu
-          .map((edu: any) => `
+        if (
+          !shouldPreserveHydratedIsland(
+            eduGrid,
+            '.card-title',
+            visibleEdu.map((e: any) => String(e.title || ''))
+          )
+        ) {
+          eduGrid.className = `cards-grid education-grid ${getResponsiveGridClass(visibleEdu.length, 2)}`;
+          eduGrid.innerHTML = visibleEdu
+            .map((edu: any) => `
             <article class="entry-card education-card surface-card p-6 flex flex-col gap-2.5 h-full">
               <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
                 <span class="entry-index badge-pill">${escapeHtml(edu.index)}</span>
@@ -1561,7 +1616,8 @@ async function syncAboutPage(db: any) {
               ${edu.status ? `<div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(String(edu.status).replace(/\.+$/, ''))}</span></div>` : ''}
             </article>
           `)
-          .join('');
+            .join('');
+        }
       }
     }
 
@@ -1594,7 +1650,14 @@ async function syncAboutPage(db: any) {
         if (expSection) {
           expSection.style.display = '';
           const expGrid = expSection.querySelector<HTMLElement>('.experience-grid');
-          if (expGrid) {
+          if (
+            expGrid &&
+            !shouldPreserveHydratedIsland(
+              expGrid,
+              '.card-title',
+              visibleExp.map((e: any) => String(e.position || ''))
+            )
+          ) {
             expGrid.className = expGridClass;
             expGrid.innerHTML = cardsHtml;
           }

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
 import GlassLinkButton from '../../components/glass/GlassLinkButton.tsx';
 import JournalShareGlass from '../../components/glass/JournalShareGlass.tsx';
+import JournalPaginationGlass from '../../components/glass/JournalPaginationGlass.tsx';
 import {
   getPublicSiteConfig,
   getPublicJournalArticleBySlug,
@@ -91,36 +91,10 @@ const pageDesc = article.excerpt;
     </div>
 
     <!-- Adjacent Article Navigation (Prev / Next) -->
-    <nav class="article-pagination grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-[var(--border-hairline)]" aria-label="Adjacent Articles">
-      {prev ? (
-        <a
-          href={`/journal/${prev.slug}`}
-          class="pagination-link surface-card group flex flex-col p-5 sm:p-6 no-underline text-inherit"
-        >
-          <span class="pagination-direction type-caption text-[var(--ink-muted)] flex items-center gap-1.5 mb-2">
-            <Icon name="arrow-right" size={12} class="rotate-180 transition-transform group-hover:-translate-x-0.5" />
-            <span>Previous Entry</span>
-          </span>
-          <span class="pagination-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-2">
-            {prev.title}
-          </span>
-        </a>
-      ) : <div />}
-
-      {next ? (
-        <a
-          href={`/journal/${next.slug}`}
-          class="pagination-link surface-card group flex flex-col p-5 sm:p-6 no-underline text-inherit sm:text-right"
-        >
-          <span class="pagination-direction type-caption text-[var(--ink-muted)] flex items-center sm:justify-end gap-1.5 mb-2">
-            <span>Next Entry</span>
-            <Icon name="arrow-right" size={12} class="transition-transform group-hover:translate-x-0.5" />
-          </span>
-          <span class="pagination-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-2">
-            {next.title}
-          </span>
-        </a>
-      ) : <div />}
-    </nav>
+    <JournalPaginationGlass
+      client:visible
+      prev={prev ? { slug: prev.slug, title: prev.title } : undefined}
+      next={next ? { slug: next.slug, title: next.title } : undefined}
+    />
   </article>
 </BaseLayout>

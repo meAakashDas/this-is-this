@@ -1,13 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ResourceFinder from '../../components/ResourceFinder.astro';
-import GlassLinkButton from '../../components/glass/GlassLinkButton.tsx';
+import ResourcesLibraryGlass from '../../components/glass/ResourcesLibraryGlass.tsx';
 import { getPublicSiteConfig, getPublicResources } from '../../lib/cms/contentLoader';
 import { isMeaningfulDescription } from '../../utils/documentExport';
-import { getResponsiveGridClass } from '../../utils/gridLayout';
 
 const siteConfig = getPublicSiteConfig();
 const publishedResources = getPublicResources();
+
+const catalogItems = publishedResources.map((res) => ({
+  id: res.id,
+  resourceNumber: res.resourceNumber,
+  title: res.title,
+  category: (res as { category?: string }).category,
+  descriptionText:
+    res.shortDescription?.trim() ||
+    (isMeaningfulDescription(res.description, res.title) ? res.description : ''),
+}));
 ---
 
 <BaseLayout
@@ -50,54 +59,7 @@ const publishedResources = getPublicResources();
         </h2>
       </div>
 
-      {publishedResources.length > 0 ? (
-        <div class={`resources-library-grid ${getResponsiveGridClass(publishedResources.length, 3)}`} role="list">
-          {publishedResources.map((res) => (
-            <article class="resource-row-card surface-card group flex flex-col h-full p-6" role="listitem" data-resource-number={res.resourceNumber} data-resource-id={res.id || res.resourceNumber}>
-              <div class="flex flex-col flex-1">
-                <div class="resource-card-header flex items-center justify-between gap-2 mb-3.5">
-                  <span class="resource-num badge-pill">
-                    NO. {res.resourceNumber}
-                  </span>
-                </div>
-
-                <div class="resource-card-body flex-1 flex flex-col mb-5">
-                  <h3 class="resource-title type-title m-0 mb-2">
-                    <a
-                      href={`/resources/${res.id || res.resourceNumber}`}
-                      class="resource-card-link no-underline text-[var(--ink-primary)] visited:text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors"
-                      aria-label={`Open Resource ${res.resourceNumber}: ${res.title}`}
-                    >
-                      {res.title}
-                    </a>
-                  </h3>
-                  <p class="resource-desc type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1 line-clamp-3 break-words">
-                    {res.shortDescription?.trim() || (isMeaningfulDescription(res.description, res.title) ? res.description : '')}
-                  </p>
-                </div>
-
-                <div class="resource-card-footer flex items-center justify-end pt-2 mt-auto text-[14px]">
-                  <GlassLinkButton
-                    client:load
-                    href={`/resources/${res.id || res.resourceNumber}`}
-                    label="Open"
-                    size="sm"
-                    variant="secondary"
-                    icon="arrow-right"
-                    iconPosition="end"
-                    linkClassName="resource-open-action"
-                    ariaLabel={`Open Resource ${res.resourceNumber}: ${res.title}`}
-                  />
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div class="empty-resources-card surface-grouped p-12 text-center text-[var(--ink-muted)] type-body-md">
-          <p class="empty-resources-text m-0">No resources published yet.</p>
-        </div>
-      )}
+      <ResourcesLibraryGlass client:load resources={catalogItems} />
     </section>
   </div>
 </BaseLayout>

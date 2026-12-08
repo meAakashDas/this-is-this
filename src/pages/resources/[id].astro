@@ -7,7 +7,9 @@ import ResourceContentRenderer from '../../components/ResourceContentRenderer.as
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import ResourceActionsGlass from '../../components/glass/ResourceActionsGlass.tsx';
 import PdfPreviewActionsGlass from '../../components/glass/PdfPreviewActionsGlass.tsx';
+import ResourceChecklistGlass from '../../components/glass/ResourceChecklistGlass.tsx';
 import ResourceStudyNotesGlass from '../../components/glass/ResourceStudyNotesGlass.tsx';
+import GlassLinkButton from '../../components/glass/GlassLinkButton.tsx';
 import {
   getPublicSiteConfig,
   getPublicResourceByNumber,
@@ -139,6 +141,30 @@ const displayShortDescription = isPublished
       : '')
   : '';
 
+function decodeBasicEntities(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .trim();
+}
+
+const checklistItems: string[] = (() => {
+  if (!isPublished) return [];
+  const rawHtml = resource!.blocknoteHtml || resource!.contentHtml || '';
+  const matches = Array.from(
+    rawHtml.matchAll(/editorial-checklist-item[^>]*>[\s\S]*?<span[^>]*>.*?<\/span>\s*<span[^>]*>([\s\S]*?)<\/span>/gi)
+  );
+  const extracted = matches
+    .map((m) => decodeBasicEntities(m[1] || ''))
+    .filter((t) => t.length > 0 && t.length <= 120);
+  return Array.from(new Set(extracted)).slice(0, 10);
+})();
+
 function getFileExtension(format?: string, url?: string): string {
   const lowerFormat = (format || '').toLowerCase();
   const lowerUrl = (url || '').toLowerCase();
@@ -261,17 +287,20 @@ function getFileExtension(format?: string, url?: string): string {
                         <span class="file-type-badge badge-pill">{fileType}</span>
                       </div>
                     </div>
-                    <a
+                    <GlassLinkButton
+                      client:load
                       href={att.url}
                       download={isExternal ? undefined : (att.fileName || att.name)}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
-                      class="attachment-download-link btn btn-primary inline-flex items-center justify-center gap-2 text-[14px] no-underline shrink-0"
-                      aria-label={`Download ${att.name}`}
-                    >
-                      <span>Download</span>
-                      <Icon name="arrow-right" size={14} class="download-arrow" />
-                    </a>
+                      external={isExternal}
+                      label="Download"
+                      size="md"
+                      variant="primary"
+                      icon="download"
+                      iconPosition="start"
+                      linkClassName="attachment-download-link"
+                      ariaLabel={`Download ${att.name}`}
+                      className="shrink-0"
+                    />
                   </div>
                 );
               })}
@@ -358,15 +387,19 @@ function getFileExtension(format?: string, url?: string): string {
                       )}
                     </div>
                   </div>
-                  <a
+                  <GlassLinkButton
+                    client:load
                     href={effectivePdfUrl}
                     download={resource!.generatedPdf?.fileName || pdfDownloadFilename}
-                    class="generated-pdf-download-link btn btn-utility rounded-full inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0"
-                    aria-label={`Download ${resource!.title} as PDF`}
-                  >
-                    <Icon name="download" size={14} />
-                    <span>Download as PDF</span>
-                  </a>
+                    label="Download as PDF"
+                    size="sm"
+                    variant="secondary"
+                    icon="download"
+                    iconPosition="start"
+                    linkClassName="generated-pdf-download-link"
+                    ariaLabel={`Download ${resource!.title} as PDF`}
+                    className="shrink-0"
+                  />
                 </div>
               )}
 
@@ -387,15 +420,19 @@ function getFileExtension(format?: string, url?: string): string {
                       )}
                     </div>
                   </div>
-                  <a
+                  <GlassLinkButton
+                    client:load
                     href={effectiveDocxUrl}
                     download={resource!.generatedDocx?.fileName || docxDownloadFilename}
-                    class="generated-docx-download-link btn btn-utility rounded-full inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0"
-                    aria-label={`Download ${resource!.title} as DOCX`}
-                  >
-                    <Icon name="file-text" size={14} />
-                    <span>Download as DOCX</span>
-                  </a>
+                    label="Download as DOCX"
+                    size="sm"
+                    variant="secondary"
+                    icon="file"
+                    iconPosition="start"
+                    linkClassName="generated-docx-download-link"
+                    ariaLabel={`Download ${resource!.title} as DOCX`}
+                    className="shrink-0"
+                  />
                 </div>
               )}
             </div>
@@ -450,6 +487,15 @@ function getFileExtension(format?: string, url?: string): string {
               </object>
             </div>
           </section>
+        )}
+
+        <!-- Interactive Roadmap Progress Checklist (LiquidGlass Checkbox) -->
+        {checklistItems.length > 0 && (
+          <ResourceChecklistGlass
+            client:load
+            resourceKey={resource!.id || resource!.resourceNumber}
+            items={checklistItems}
+          />
         )}
 
         <!-- Collapsible Study & Format Notes (LiquidGlass Accordion) -->
@@ -525,13 +571,24 @@ function getFileExtension(format?: string, url?: string): string {
         </p>
 
         <div class="not-found-actions flex items-center justify-center gap-3 pt-3 flex-wrap">
-          <a href="/resources" class="btn btn-primary inline-flex items-center gap-2 no-underline">
-            <Icon name="search" size={15} />
-            <span>Search Resource Catalog</span>
-          </a>
-          <a href="/" class="btn btn-secondary inline-flex items-center gap-2 no-underline">
-            <span>← Return to Homepage</span>
-          </a>
+          <GlassLinkButton
+            client:load
+            href="/resources"
+            label="Search Resource Catalog"
+            size="lg"
+            variant="primary"
+            icon="search"
+            iconPosition="start"
+          />
+          <GlassLinkButton
+            client:load
+            href="/"
+            label="Return to Homepage"
+            size="lg"
+            variant="secondary"
+            icon="arrow-left"
+            iconPosition="start"
+          />
         </div>
       </div>
     )}

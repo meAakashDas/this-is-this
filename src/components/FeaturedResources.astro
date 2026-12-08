@@ -1,7 +1,6 @@
 ---
 import { getPublicResources, getPublicHomePage } from '../lib/cms/contentLoader';
-import { getResponsiveGridClass } from '../utils/gridLayout';
-import GlassLinkButton from './glass/GlassLinkButton.tsx';
+import FeaturedResourcesGlass from './glass/FeaturedResourcesGlass.tsx';
 
 const home = getPublicHomePage();
 const featuredHeading = home.sections?.featuredResources?.heading || 'Free Resources';
@@ -27,62 +26,5 @@ const displayedResources = allPublished.slice(0, customCount);
     </h2>
   </div>
 
-  <div class={`featured-list ${getResponsiveGridClass(displayedResources.length, 3)}`} role="list">
-    {displayedResources.map((res) => (
-      <article
-        class="featured-card surface-card group relative flex flex-col h-full p-6"
-        role="listitem"
-        data-featured-resource-number={res.resourceNumber}
-        data-featured-resource-id={res.id || res.resourceNumber}
-      >
-        <div class="flex flex-col flex-1">
-          <div class="card-meta-row flex items-center justify-between gap-2 mb-3.5">
-            <span class="res-num-badge badge-pill">
-              NO. {res.resourceNumber}
-            </span>
-          </div>
-
-          <h3 class="card-title type-h3 m-0 mb-2">
-            <a
-              href={`/resources/${res.id || res.resourceNumber}`}
-              class="featured-card-link no-underline text-[var(--ink-primary)] visited:text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors"
-              aria-label={`Resource ${res.resourceNumber}: ${res.title}`}
-            >
-              {res.title}
-            </a>
-          </h3>
-
-          <p class="card-desc type-body-sm text-[var(--ink-muted)] line-clamp-3 break-words mb-5 flex-1 m-0 leading-relaxed">
-            {res.description}
-          </p>
-
-          <div class="card-footer flex items-center justify-end pt-2 mt-auto">
-            <GlassLinkButton
-              client:load
-              href={`/resources/${res.id || res.resourceNumber}`}
-              label="Open"
-              size="sm"
-              variant="secondary"
-              icon="arrow-right"
-              iconPosition="end"
-              linkClassName="card-action"
-              ariaLabel={`Open Resource ${res.resourceNumber}: ${res.title}`}
-            />
-          </div>
-        </div>
-      </article>
-    ))}
-  </div>
-  <div class="featured-actions mt-6 sm:mt-7 flex justify-center">
-    <GlassLinkButton
-      client:load
-      href="/resources"
-      label="View all"
-      size="sm"
-      variant="secondary"
-      icon="arrow-right"
-      iconPosition="end"
-      linkClassName="view-all-link"
-    />
-  </div>
+  <FeaturedResourcesGlass client:load resources={displayedResources} />
 </section>

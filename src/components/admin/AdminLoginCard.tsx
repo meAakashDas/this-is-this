@@ -1,6 +1,8 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
 import { GlassButton } from '../liquid-glass/glass-button';
+import { GlassCard } from '../liquid-glass/glass-card';
+import { FLAT_CARD_OPTICS } from '../glass/glassOptics';
 import type { AdminAuthStatus } from '../../lib/auth/types.ts';
 
 interface AdminLoginCardProps {
@@ -29,7 +31,11 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({
   return (
     <div className="min-h-screen overflow-x-hidden flex items-center justify-center p-4 bg-[var(--bg-surface)] text-[var(--ink-primary)] selection:bg-[var(--accent-tint)] selection:text-[var(--ink-primary)]">
       <div className="w-full max-w-[380px]">
-        <div className="bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[16px] p-8 sm:p-10 shadow-[var(--shadow-subtle)] flex flex-col items-center text-center gap-6">
+        <GlassCard
+          material="tinted"
+          optics={FLAT_CARD_OPTICS}
+          className="bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[16px] p-8 sm:p-10 flex flex-col items-center text-center gap-6 relative"
+        >
           <h1 className="type-h2 text-[var(--ink-primary)] m-0">
             Admin Access
           </h1>
@@ -87,7 +93,7 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({
               </>
             )}
           </GlassButton>
-        </div>
+        </GlassCard>
       </div>
     </div>
   );

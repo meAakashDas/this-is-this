@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GlassLinkButton from '../components/glass/GlassLinkButton.tsx';
+import AboutCardsGlass from '../components/glass/AboutCardsGlass.tsx';
 import { getPublicSiteConfig, getPublicAboutPage } from '../lib/cms/contentLoader';
-import { getResponsiveGridClass } from '../utils/gridLayout';
 
 const siteConfig = getPublicSiteConfig();
 const aboutPage = getPublicAboutPage();
@@ -176,38 +175,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 </h2>
               </div>
 
-              <div class={`cards-grid work-grid ${getResponsiveGridClass(workEntries.length, 3)}`}>
-                {workEntries.map((item) => (
-                  <article class="entry-card work-card surface-card flex flex-col h-full p-6">
-                    <div class="card-top-bar flex items-center justify-between gap-2 mb-3.5">
-                      <span class="entry-index badge-pill">
-                        {item.index}
-                      </span>
-                    </div>
-                    <h3 class="card-title type-title text-[var(--ink-primary)] m-0 mb-2">
-                      {item.name}
-                    </h3>
-                    <p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed flex-1 m-0">
-                      {item.desc}
-                    </p>
-                    {item.link && (
-                      <div class="card-action-wrap mt-auto pt-4">
-                        <GlassLinkButton
-                          client:load
-                          href={item.link.url}
-                          label={item.link.text}
-                          size="sm"
-                          variant="secondary"
-                          icon={item.link.isExternal ? 'arrow-up-right' : 'arrow-right'}
-                          iconPosition="end"
-                          external={item.link.isExternal}
-                          linkClassName="entry-link"
-                        />
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
+              <AboutCardsGlass client:load kind="work" items={workEntries} />
             </section>
           </>
         );
@@ -223,30 +191,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 </h2>
               </div>
 
-              <div class={`media-cards-list ${getResponsiveGridClass(mediaEntries.length, 2)}`}>
-                {mediaEntries.map((mediaEntry) => (
-                  <article class="media-feature-card surface-card p-6 flex flex-col gap-3">
-                    <div class="media-card-header flex items-center justify-between gap-2">
-                      <div class="media-badge-group flex items-center gap-2.5 flex-wrap">
-                        <span class="card-role-badge media-role-badge badge-pill">
-                          {mediaEntry.role}
-                        </span>
-                        <span class="media-format-tag type-caption text-[var(--ink-muted)]">
-                          {mediaEntry.format || 'Featured Interview'}
-                        </span>
-                      </div>
-                    </div>
-                    <div class="media-card-body flex flex-col gap-1.5">
-                      <h3 class="media-show-title type-title text-[var(--ink-primary)] m-0">
-                        {mediaEntry.show}
-                      </h3>
-                      <p class="media-show-desc type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 max-w-2xl">
-                        {mediaEntry.desc}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <AboutCardsGlass client:load kind="media" items={mediaEntries} />
             </section>
           </>
         );
@@ -262,46 +207,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 </h2>
               </div>
 
-              <div class={`cards-grid education-grid ${getResponsiveGridClass(educationEntries.length, 2)}`}>
-                {educationEntries.map((edu) => (
-                  <article class="entry-card education-card surface-card p-6 flex flex-col gap-2.5 h-full">
-                    <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
-                      <span class="entry-index badge-pill">
-                        {edu.index}
-                      </span>
-                      {edu.period && (
-                        <span class="edu-period-tag type-caption tabular-nums text-[var(--ink-muted)]">
-                          {edu.period}
-                        </span>
-                      )}
-                    </div>
-                    <h3 class="card-title type-title text-[var(--ink-primary)] m-0">
-                      {edu.title}
-                    </h3>
-                    {edu.degree && (
-                      <p class="edu-degree-line type-body-sm font-medium text-[var(--ink-secondary)] m-0">
-                        {edu.degree}
-                      </p>
-                    )}
-                    {edu.institution && (
-                      <p class="edu-institution-line type-caption text-[var(--ink-muted)] m-0">
-                        {edu.institution}
-                      </p>
-                    )}
-                    {edu.desc && (
-                      <p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">
-                        {edu.desc}
-                      </p>
-                    )}
-                    {edu.status && (
-                      <div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span>
-                        <span class="status-text">{edu.status.replace(/\.+$/, '')}</span>
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
+              <AboutCardsGlass client:load kind="education" items={educationEntries} />
             </section>
           </>
         );
@@ -317,39 +223,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                 </h2>
               </div>
 
-              <div class={`cards-grid experience-grid ${getResponsiveGridClass(experienceEntries.length, 2)}`}>
-                {experienceEntries.map((exp, eIdx) => (
-                  <article class="entry-card experience-card surface-card p-6 flex flex-col gap-2.5 h-full">
-                    <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
-                      <span class="entry-index badge-pill">
-                        {String(eIdx + 1).padStart(2, '0')}
-                      </span>
-                      {exp.period && (
-                        <span class="exp-period-tag type-caption tabular-nums text-[var(--ink-muted)]">
-                          {exp.period}
-                        </span>
-                      )}
-                    </div>
-                    <h3 class="card-title type-title text-[var(--ink-primary)] m-0">
-                      {exp.position}
-                    </h3>
-                    <p class="exp-org-line type-body-sm font-medium text-[var(--ink-secondary)] m-0">
-                      {exp.organization}
-                    </p>
-                    {exp.desc && (
-                      <p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">
-                        {exp.desc}
-                      </p>
-                    )}
-                    {exp.status && (
-                      <div class="exp-status-wrap inline-flex items-center gap-2 pt-3 mt-auto text-[13px] font-medium text-[var(--status-success)]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span>
-                        <span class="status-text">{exp.status.replace(/\.+$/, '')}</span>
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
+              <AboutCardsGlass client:load kind="experience" items={experienceEntries} />
             </section>
           </>
         );

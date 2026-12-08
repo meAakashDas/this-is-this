@@ -1,10 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import GlassLinkButton from '../../components/glass/GlassLinkButton.tsx';
+import JournalListGlass from '../../components/glass/JournalListGlass.tsx';
 import { getPublicSiteConfig, getPublicJournalArticles } from '../../lib/cms/contentLoader';
 
 const siteConfig = getPublicSiteConfig();
-const articles = getPublicJournalArticles();
+const articles = getPublicJournalArticles().map((a) => ({
+  slug: a.slug,
+  title: a.title,
+  excerpt: a.excerpt,
+}));
 ---
 
 <BaseLayout
@@ -23,39 +27,9 @@ const articles = getPublicJournalArticles();
       </p>
     </header>
 
-    <!-- Minimalist Editorial List -->
+    <!-- Editorial List with LiquidGlass Filter + GlassCard Entries -->
     <section class="journal-entries-section" aria-label="Journal Entries">
-      <div class="journal-list divide-y divide-[var(--border-hairline)]" role="feed">
-        {articles.map((article) => (
-          <article class="journal-entry-item py-7 sm:py-9 group flex flex-col gap-4" role="article" data-journal-slug={article.slug}>
-            <a
-              href={`/journal/${article.slug}`}
-              class="entry-link block no-underline text-[var(--ink-primary)] visited:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] rounded-[8px]"
-              aria-label={`Read entry: ${article.title}`}
-            >
-              <h2 class="entry-title type-h2 text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2.5 leading-snug">
-                {article.title}
-              </h2>
-
-              <p class="entry-excerpt type-body-md font-normal text-[var(--ink-muted)] leading-relaxed m-0 max-w-2xl">
-                {article.excerpt}
-              </p>
-            </a>
-
-            <div class="entry-action flex items-center">
-              <GlassLinkButton
-                client:load
-                href={`/journal/${article.slug}`}
-                label="Read entry"
-                size="sm"
-                variant="secondary"
-                icon="arrow-right"
-                iconPosition="end"
-              />
-            </div>
-          </article>
-        ))}
-      </div>
+      <JournalListGlass client:load articles={articles} />
     </section>
   </div>
 </BaseLayout>

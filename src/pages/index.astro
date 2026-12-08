@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ResourceFinder from '../components/ResourceFinder.astro';
 import FeaturedResources from '../components/FeaturedResources.astro';
-import GlassLinkButton from '../components/glass/GlassLinkButton.tsx';
+import JournalCardGlass from '../components/glass/JournalCardGlass.tsx';
 import { getPublicSiteConfig, getPublicHomePage } from '../lib/cms/contentLoader';
 
 const siteConfig = getPublicSiteConfig();
@@ -79,31 +79,13 @@ const journalSection = homePage.sections?.journal || {
         if (sectionId === 'journal' && journalSection.visible !== false) {
           return (
             <section class="homepage-section journal-zone pt-4 sm:pt-5 pb-1" aria-labelledby="journal-heading">
-              <div class="max-w-xl mx-auto flex flex-col items-center text-center gap-5">
-                <div class="flex flex-col items-center gap-2">
-                  <h2 id="journal-heading" class="journal-heading m-0">
-                    <a
-                      href={journalSection.ctaUrl || '/journal'}
-                      class="journal-title-link inline-flex items-center justify-center type-h1 text-[var(--ink-primary)] hover:text-[var(--accent-text)] transition-colors no-underline"
-                    >
-                      {journalSection.heading || 'Journal'}
-                    </a>
-                  </h2>
-                  <p class="type-body-sm text-[var(--ink-muted)] m-0 leading-[1.58]">
-                    {journalSection.description || 'Essays, research notes, and reflections on finance, technology, and building in Nepal.'}
-                  </p>
-                </div>
-                <GlassLinkButton
-                  client:load
-                  href={journalSection.ctaUrl || '/journal'}
-                  label={journalSection.ctaText || 'Read articles'}
-                  size="md"
-                  variant="secondary"
-                  icon="arrow-right"
-                  iconPosition="end"
-                  className="shrink-0"
-                />
-              </div>
+              <JournalCardGlass
+                client:load
+                heading={journalSection.heading || 'Journal'}
+                description={journalSection.description || 'Essays, research notes, and reflections on finance, technology, and building in Nepal.'}
+                ctaText={journalSection.ctaText || 'Read articles'}
+                ctaUrl={journalSection.ctaUrl || '/journal'}
+              />
             </section>
           );
         }

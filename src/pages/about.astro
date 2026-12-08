@@ -123,12 +123,12 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
         return (
           <>
             <section class="about-section about-intro-section flex flex-col gap-5 sm:gap-6" aria-labelledby="about-intro-title">
-              <header class="intro-header flex flex-col gap-2">
+              <header class="intro-header flex flex-col items-center text-center gap-2">
                 <h1 id="about-intro-title" class="about-title type-display-2 text-[var(--ink-primary)] m-0 text-balance">
                   {aboutPage.title || 'About Aakash Das'}
                 </h1>
               </header>
-              <div class="about-lead-copy flex flex-col gap-4 max-w-[70ch]">
+              <div class="about-lead-copy flex flex-col gap-4 max-w-[68ch] mx-auto text-center">
                 {introParagraphs.map((para, pIdx) => {
                   if (pIdx === 0) {
                     return (
@@ -170,7 +170,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
         return (
           <>
             <section class="about-section about-work-section flex flex-col gap-5 sm:gap-6" aria-labelledby="work-heading">
-              <div class="section-header">
+              <div class="section-header text-center">
                 <h2 id="work-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
                   My Work
                 </h2>
@@ -217,7 +217,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
         return (
           <>
             <section class="about-section about-media-section flex flex-col gap-5 sm:gap-6" aria-labelledby="media-heading">
-              <div class="section-header">
+              <div class="section-header text-center">
                 <h2 id="media-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
                   Conversations & Media
                 </h2>
@@ -256,7 +256,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
         return (
           <>
             <section class="about-section about-education-section flex flex-col gap-5 sm:gap-6" aria-labelledby="education-heading">
-              <div class="section-header">
+              <div class="section-header text-center">
                 <h2 id="education-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
                   Education
                 </h2>
@@ -311,7 +311,7 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
         return (
           <>
             <section class="about-section about-experience-section flex flex-col gap-5 sm:gap-6" aria-labelledby="experience-heading">
-              <div class="section-header">
+              <div class="section-header text-center">
                 <h2 id="experience-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
                   Experience
                 </h2>

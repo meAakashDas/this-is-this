@@ -98,11 +98,11 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
               if (sectionId === 'intro') {
                 return (
-                  <div key="intro" className="space-y-4">
+                  <div key="intro" className="space-y-4 text-center">
                     <h1 className="type-h1 text-[var(--ink-primary)]">
                       {title || 'About Aakash Das'}
                     </h1>
-                    <div className="space-y-3 max-w-3xl text-sm md:text-base leading-relaxed text-[var(--ink-muted)]">
+                    <div className="space-y-3 max-w-3xl mx-auto text-sm md:text-base leading-relaxed text-[var(--ink-muted)]">
                       {introParagraphs.length > 0 ? (
                         introParagraphs.map((para, i) => (
                           <p key={i} className={i === 0 ? 'text-[var(--ink-primary)] font-normal' : ''}>
@@ -123,7 +123,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
                 return (
                   <div key="work" className="space-y-4">
-                    <h2 className="type-h2 text-[var(--ink-primary)]">
+                    <h2 className="type-h2 text-[var(--ink-primary)] text-center">
                       My Work
                     </h2>
                     <div className={device === 'mobile' ? 'grid grid-cols-1 gap-4' : getResponsiveGridClass(visibleWorks.length, 3)}>
@@ -166,7 +166,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
                 return (
                   <div key="media" className="space-y-4">
-                    <h2 className="type-h2 text-[var(--ink-primary)]">
+                    <h2 className="type-h2 text-[var(--ink-primary)] text-center">
                       Conversations & Media
                     </h2>
                     <div className={device === 'mobile' ? 'grid grid-cols-1 gap-4' : getResponsiveGridClass(visibleMedia.length, 2)}>
@@ -202,7 +202,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
                 return (
                   <div key="education" className="space-y-4">
-                    <h2 className="type-h2 text-[var(--ink-primary)]">
+                    <h2 className="type-h2 text-[var(--ink-primary)] text-center">
                       Education
                     </h2>
                     <div className={device === 'mobile' ? 'grid grid-cols-1 gap-4' : getResponsiveGridClass(visibleEdus.length, 2)}>
@@ -254,7 +254,7 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({
 
                 return (
                   <div key="experience" className="space-y-4">
-                    <h2 className="type-h2 text-[var(--ink-primary)]">
+                    <h2 className="type-h2 text-[var(--ink-primary)] text-center">
                       Professional Experience
                     </h2>
                     <div className={device === 'mobile' ? 'grid grid-cols-1 gap-4' : getResponsiveGridClass(visibleExps.length, 2)}>

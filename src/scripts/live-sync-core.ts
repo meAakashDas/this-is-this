@@ -193,7 +193,7 @@ async function syncResourcesCatalog(db: any) {
   if (!liveResources) return;
 
   if (liveResources.length === 0) {
-    grid.className = 'resources-library-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full';
+    grid.className = `resources-library-grid ${getResponsiveGridClass(0, 3)}`;
     grid.innerHTML = `
       <div class="empty-resources-card surface-grouped p-12 text-center text-[var(--ink-muted)] type-body-md col-span-full">
         <p class="empty-resources-text m-0">No resources published yet.</p>
@@ -1603,7 +1603,7 @@ async function syncAboutPage(db: any) {
           expSection.className = 'about-section about-experience-section flex flex-col gap-5 sm:gap-6';
           expSection.setAttribute('aria-labelledby', 'experience-heading');
           expSection.innerHTML = `
-            <div class="section-header">
+            <div class="section-header text-center">
               <h2 id="experience-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">Experience</h2>
             </div>
             <div class="${expGridClass}">${cardsHtml}</div>

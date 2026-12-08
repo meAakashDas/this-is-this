@@ -79,12 +79,12 @@ const journalSection = homePage.sections?.journal || {
         if (sectionId === 'journal' && journalSection.visible !== false) {
           return (
             <section class="homepage-section journal-zone pt-4 sm:pt-5 pb-1" aria-labelledby="journal-heading">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                <div class="flex flex-col gap-2 max-w-2xl">
+              <div class="max-w-xl mx-auto flex flex-col items-center text-center gap-5">
+                <div class="flex flex-col items-center gap-2">
                   <h2 id="journal-heading" class="journal-heading m-0">
                     <a
                       href={journalSection.ctaUrl || '/journal'}
-                      class="journal-title-link inline-flex items-center type-h1 text-[var(--ink-primary)] hover:text-[var(--accent-text)] transition-colors no-underline"
+                      class="journal-title-link inline-flex items-center justify-center type-h1 text-[var(--ink-primary)] hover:text-[var(--accent-text)] transition-colors no-underline"
                     >
                       {journalSection.heading || 'Journal'}
                     </a>
@@ -101,7 +101,7 @@ const journalSection = homePage.sections?.journal || {
                   variant="secondary"
                   icon="arrow-right"
                   iconPosition="end"
-                  className="shrink-0 self-start sm:self-center"
+                  className="shrink-0"
                 />
               </div>
             </section>

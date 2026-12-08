@@ -155,12 +155,11 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
 
             {/* SECTION: Featured Resources */}
             {isSectionVisible('featuredResources') && resourcesConfig.visible && (
-              <div className="space-y-4 pt-6">
-                <div className="flex items-baseline justify-between">
+              <div className="space-y-5 pt-6">
+                <div className="text-center">
                   <h2 className="type-h2 text-[var(--ink-primary)] m-0">
                     {resourcesConfig.heading || 'Free Resources'}
                   </h2>
-                  <span className="text-[13px] font-medium text-[var(--accent-text)]">View all →</span>
                 </div>
 
                 <div
@@ -202,13 +201,20 @@ export const HomepagePreview: React.FC<HomepagePreviewProps> = ({
                     );
                   })}
                 </div>
+
+                <div className="flex justify-center pt-1">
+                  <span className="btn-secondary text-[13px] h-9 px-4 inline-flex items-center gap-1.5 shrink-0">
+                    <span>View all</span>
+                    <ArrowRight className="w-3 h-3 text-[var(--ink-muted)]" />
+                  </span>
+                </div>
               </div>
             )}
 
             {/* SECTION: Journal */}
             {isSectionVisible('journal') && journalConfig.visible && (
-              <div className="border-t border-b border-[var(--border-hairline)] py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1">
+              <div className="border-t border-b border-[var(--border-hairline)] py-6 flex flex-col items-center text-center gap-4">
+                <div className="space-y-1 max-w-xl">
                   <h2 className="type-title text-[var(--ink-primary)] m-0">
                     {journalConfig.heading || 'Journal'}
                   </h2>

@@ -17,8 +17,8 @@ const getDisplayName = (platform: string) => {
 ---
 
 <section class="social-section pt-2" aria-labelledby="contact-heading">
-  <div class="flex flex-col gap-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+  <div class="flex flex-col items-center text-center gap-6">
+    <div class="flex flex-col items-center gap-4">
       <div class="flex flex-col gap-1.5 max-w-xl">
         <h2 id="contact-heading" class="section-title type-h2 text-[var(--ink-primary)] m-0">
           {contactHeading}
@@ -33,7 +33,7 @@ const getDisplayName = (platform: string) => {
     </div>
 
     {showSocial && siteConfig.socialLinks.length > 0 && (
-      <div class="social-links-pills flex items-center gap-2 flex-wrap pt-2" aria-label="Social Channels">
+      <div class="social-links-pills flex items-center justify-center gap-2 flex-wrap pt-2" aria-label="Social Channels">
         {siteConfig.socialLinks.map((social) => (
           <a
             href={social.url}

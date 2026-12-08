@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Loader2,
 } from 'lucide-react';
+import { GlassButton } from '../../liquid-glass/glass-button';
 import type {
   JournalDocument,
   JournalStatus,
@@ -260,15 +261,17 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
       {/* Top Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-border">
         <div className="flex items-center gap-3 min-w-0">
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            material="tinted"
             onClick={onCancel}
-            className="p-2 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors shrink-0 cursor-pointer"
+            className="w-8 !px-0 bg-[var(--bg-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] shrink-0"
             title="Back to Journal list"
             aria-label="Back to Journal list"
           >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
+            <ArrowLeft />
+          </GlassButton>
           <div className="min-w-0 flex items-center gap-2 flex-wrap">
             <h2 className="text-xl font-semibold tracking-tight text-[var(--ink-primary)] m-0 truncate">
               {title ? title : isNew ? 'Create Journal Article' : 'Article Editor'}
@@ -292,54 +295,54 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
 
         {/* Actions: Cancel, Save Draft, Live Preview, Publish / Update Article */}
         <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto sm:shrink-0">
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            material="tinted"
             onClick={onCancel}
-            className="flex-1 sm:flex-initial btn-utility px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer"
+            className="flex-1 sm:flex-initial bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
           >
-            Cancel
-          </button>
+            <span>Cancel</span>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            material="tinted"
             disabled={isSaving}
             onClick={() => handleSave('draft')}
-            className="flex-1 sm:flex-initial btn-utility inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            icon={isSaving ? <Loader2 className="animate-spin" /> : <Save />}
+            className="flex-1 sm:flex-initial bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
           >
-            {isSaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Save className="w-3.5 h-3.5" />
-            )}
             <span>Save Draft</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            material="tinted"
             onClick={() => setActiveMode(activeMode === 'preview' ? 'editor' : 'preview')}
-            className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium rounded-[8px] border transition-colors cursor-pointer whitespace-nowrap ${
+            icon={<Eye />}
+            className={
               activeMode === 'preview'
-                ? 'border-[var(--accent-solid)] bg-[var(--accent-tint)] text-[var(--accent-text)] font-semibold'
-                : 'border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-primary)]'
-            }`}
+                ? 'flex-1 sm:flex-initial bg-[var(--accent-tint)] text-[var(--accent-text)] font-semibold'
+                : 'flex-1 sm:flex-initial bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium'
+            }
           >
-            <Eye className="w-3.5 h-3.5" />
             <span>{activeMode === 'preview' ? 'Back to Writing' : 'Live Preview'}</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            material="tinted"
             disabled={isSaving}
             onClick={() => handleSave('publish')}
-            className="flex-1 sm:flex-initial btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            icon={isSaving ? <Loader2 className="animate-spin" /> : <Send />}
+            className="flex-1 sm:flex-initial bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] font-medium"
           >
-            {isSaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Send className="w-3.5 h-3.5" />
-            )}
             <span>{status === 'published' ? 'Update Article' : 'Publish Article'}</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 

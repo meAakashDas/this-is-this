@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Save, RotateCcw, CheckCircle2, AlertCircle, Loader2, Send } from 'lucide-react';
+import { Save, RotateCcw, CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassActionButton } from '../../liquid-glass/glass-action-button';
+import { GlassButtonGroup, GlassButtonGroupItem } from '../../liquid-glass/glass-button-group';
 import { HeroEditor } from './HeroEditor.tsx';
 import { FeaturedResourcesEditor } from './FeaturedResourcesEditor.tsx';
 import { FeaturedJournalEditor } from './FeaturedJournalEditor.tsx';
@@ -316,43 +319,44 @@ export const HomepageEditor: React.FC<HomepageEditorProps> = ({ isDevPreview = f
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {isDirty && (
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              material="tinted"
               onClick={handleReset}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg border border-border bg-card hover:bg-secondary text-foreground cursor-pointer whitespace-nowrap"
+              icon={<RotateCcw />}
+              className="flex-1 sm:flex-initial bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
-            </button>
+            </GlassButton>
           )}
 
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            material="tinted"
             onClick={() => handleSave(false)}
             disabled={isSaving}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg border border-border bg-card hover:bg-secondary text-foreground disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            icon={<Save />}
+            className="flex-1 sm:flex-initial bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
           >
-            {isSaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Save className="w-3.5 h-3.5" />
-            )}
             <span>Save Draft</span>
-          </button>
+          </GlassButton>
 
-          <button
-            type="button"
-            onClick={() => handleSave(true)}
+          <GlassActionButton
+            size="sm"
+            material="tinted"
+            onAction={() => handleSave(true)}
             disabled={isSaving}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            pendingLabel="Publishing..."
+            successLabel="Published"
+            errorLabel="Retry"
+            resetAfter={1600}
+            icon={<Send />}
+            className="flex-1 sm:flex-initial bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] font-medium"
           >
-            {isSaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Send className="w-3.5 h-3.5" />
-            )}
             <span>Publish</span>
-          </button>
+          </GlassActionButton>
         </div>
       </div>
 
@@ -383,23 +387,31 @@ export const HomepageEditor: React.FC<HomepageEditorProps> = ({ isDevPreview = f
         </div>
       )}
 
-      {/* Simple Section Filter Tabs */}
-      <div className="flex items-center gap-1.5 flex-wrap">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setSubTab(tab.id)}
-            className={`px-3.5 py-1.5 text-[13px] font-medium rounded-full cursor-pointer transition-colors ${
-              subTab === tab.id
-                ? 'bg-[var(--accent-solid)] text-white'
-                : 'border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      {/* LiquidGlass Section Switcher Toolbar */}
+      <GlassButtonGroup
+        size="md"
+        material="tinted"
+        aria-label="Homepage editor sections"
+        className="flex-wrap max-w-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)]"
+      >
+        {tabs.map((tab) => {
+          const isActive = subTab === tab.id;
+          return (
+            <GlassButtonGroupItem
+              key={tab.id}
+              onClick={() => setSubTab(tab.id)}
+              aria-pressed={isActive}
+              className={
+                isActive
+                  ? 'bg-[var(--accent-solid)] text-white'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+              }
+            >
+              {tab.label}
+            </GlassButtonGroupItem>
+          );
+        })}
+      </GlassButtonGroup>
 
       {/* Section Panel */}
       <div>

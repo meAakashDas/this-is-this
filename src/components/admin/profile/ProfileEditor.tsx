@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Save, RotateCcw, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Save, RotateCcw, CheckCircle2, AlertCircle } from 'lucide-react';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassActionButton } from '../../liquid-glass/glass-action-button';
 import type { CmsSocialLink } from '../../../types/cms/siteSettings.ts';
 import { BiographyEditor } from './BiographyEditor.tsx';
 import { ContactEditor, type ContactInfoState } from './ContactEditor.tsx';
@@ -251,34 +253,32 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ isDevPreview = fal
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {isDirty && (
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              material="tinted"
               onClick={handleReset}
-              className="flex-1 sm:flex-initial btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer whitespace-nowrap"
+              icon={<RotateCcw />}
+              className="flex-1 sm:flex-initial bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
-            </button>
+            </GlassButton>
           )}
 
-          <button
-            type="button"
-            onClick={handleSave}
+          <GlassActionButton
+            size="sm"
+            material="tinted"
+            onAction={handleSave}
             disabled={isSaving}
-            className="flex-1 sm:flex-initial btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            pendingLabel="Saving..."
+            successLabel="Saved"
+            errorLabel="Retry"
+            resetAfter={1600}
+            icon={<Save />}
+            className="flex-1 sm:flex-initial bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] font-medium"
           >
-            {isSaving ? (
-              <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>Saving...</span>
-              </>
-            ) : (
-              <>
-                <Save className="w-3.5 h-3.5" />
-                <span>Save Profile</span>
-              </>
-            )}
-          </button>
+            <span>Save Profile</span>
+          </GlassActionButton>
         </div>
       </div>
 

@@ -4,7 +4,10 @@ import { AdminLoginCard } from './AdminLoginCard.tsx';
 import { AdminHeader } from './AdminHeader.tsx';
 import { AdminSidebar, type AdminTab } from './AdminSidebar.tsx';
 import { GlassToaster } from '../liquid-glass/glass-toast';
+import { setGlassTempo } from '../liquid-glass/engine';
 import { Loader2, Info } from 'lucide-react';
+
+setGlassTempo('quick');
 
 const ProfileEditor = lazy(() =>
   import('./profile/ProfileEditor.tsx').then((m) => ({ default: m.ProfileEditor }))
@@ -127,25 +130,27 @@ export const AdminPortal: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-surface)] text-[var(--ink-primary)] flex flex-col overflow-x-clip">
-      <AdminHeader
-        user={user}
-        onLogout={logout}
-        mobileNavOpen={mobileNavOpen}
-        onOpenMobileNav={() => setMobileNavOpen(true)}
-      />
+    <div className="min-h-screen lg:h-dvh bg-[var(--bg-surface)] text-[var(--ink-primary)] flex flex-col lg:grid lg:grid-rows-[auto_minmax(0,1fr)] overflow-x-clip lg:overflow-hidden">
+      <div className="shrink-0">
+        <AdminHeader
+          user={user}
+          onLogout={logout}
+          mobileNavOpen={mobileNavOpen}
+          onOpenMobileNav={() => setMobileNavOpen(true)}
+        />
 
-      {isDevPreview && (
-        <div className="bg-[var(--status-warning-bg)] border-b border-[var(--status-warning-border)] px-3 sm:px-4 py-2 text-center text-[12px] font-medium text-[var(--status-warning)] flex items-center justify-center gap-2">
-          <Info className="w-3.5 h-3.5 shrink-0" />
-          <span className="leading-snug">
-            Development Preview Mode Active. Live Firestore writes require Google Sign-In.
-          </span>
-        </div>
-      )}
+        {isDevPreview && (
+          <div className="bg-[var(--status-warning-bg)] border-b border-[var(--status-warning-border)] px-3 sm:px-4 py-2 text-center text-[12px] font-medium text-[var(--status-warning)] flex items-center justify-center gap-2">
+            <Info className="w-3.5 h-3.5 shrink-0" />
+            <span className="leading-snug">
+              Development Preview Mode Active. Live Firestore writes require Google Sign-In.
+            </span>
+          </div>
+        )}
+      </div>
 
-      <main className="flex-1 max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+      <main className="flex-1 min-h-0 max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:overflow-hidden">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start lg:h-full lg:min-h-0">
           <AdminSidebar
             activeTab={activeTab}
             onSelectTab={handleSelectTab}
@@ -154,7 +159,10 @@ export const AdminPortal: React.FC = () => {
             user={user}
           />
 
-          <section className="flex-1 w-full min-w-0" aria-label="Admin Content Pane">
+          <section
+            className="flex-1 w-full min-w-0 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:pr-1"
+            aria-label="Admin Content Pane"
+          >
             <Suspense fallback={<AdminTabFallback />}>
               {activeTab === 'homepage' ? (
                 <HomepageEditor isDevPreview={isDevPreview} />

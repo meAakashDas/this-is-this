@@ -1,5 +1,6 @@
 import React from 'react';
-import { User, Sparkles, ExternalLink, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import { Switch } from '../../liquid-glass/controls/Switch';
 import { ImagePreview, ImageUploader, type ImageMetaInfo } from '../media/index.ts';
 import { compressImageFile } from '../../../utils/imageCompressor.ts';
 
@@ -213,29 +214,18 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Primary CTA */}
           <div className="rounded-[8px] border border-[var(--border-hairline)] p-4 space-y-3 bg-[var(--bg-surface)]">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-foreground">
                 Primary Button
               </span>
-              <button
-                type="button"
-                onClick={() =>
-                  handleCtaChange('primaryCta', 'visible', !hero.primaryCta.visible)
-                }
-                className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
-              >
-                {hero.primaryCta.visible ? (
-                  <>
-                    <Eye className="w-3 h-3 text-[var(--status-success)]" />
-                    <span>Visible</span>
-                  </>
-                ) : (
-                  <>
-                    <EyeOff className="w-3 h-3" />
-                    <span>Hidden</span>
-                  </>
-                )}
-              </button>
+              <Switch
+                size="sm"
+                color="#0071e3"
+                labelSide="left"
+                label={hero.primaryCta.visible ? 'Visible' : 'Hidden'}
+                checked={hero.primaryCta.visible}
+                onChange={(checked) => handleCtaChange('primaryCta', 'visible', checked)}
+              />
             </div>
 
             <div className="space-y-1.5">
@@ -271,33 +261,18 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
 
           {/* Secondary CTA */}
           <div className="rounded-[8px] border border-[var(--border-hairline)] p-4 space-y-3 bg-[var(--bg-surface)]">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-foreground">
                 Secondary Button
               </span>
-              <button
-                type="button"
-                onClick={() =>
-                  handleCtaChange(
-                    'secondaryCta',
-                    'visible',
-                    !hero.secondaryCta.visible
-                  )
-                }
-                className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
-              >
-                {hero.secondaryCta.visible ? (
-                  <>
-                    <Eye className="w-3 h-3 text-[var(--status-success)]" />
-                    <span>Visible</span>
-                  </>
-                ) : (
-                  <>
-                    <EyeOff className="w-3 h-3" />
-                    <span>Hidden</span>
-                  </>
-                )}
-              </button>
+              <Switch
+                size="sm"
+                color="#0071e3"
+                labelSide="left"
+                label={hero.secondaryCta.visible ? 'Visible' : 'Hidden'}
+                checked={hero.secondaryCta.visible}
+                onChange={(checked) => handleCtaChange('secondaryCta', 'visible', checked)}
+              />
             </div>
 
             <div className="space-y-1.5">

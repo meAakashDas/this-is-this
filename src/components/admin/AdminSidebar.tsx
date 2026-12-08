@@ -7,10 +7,12 @@ import {
   PenSquare,
   Globe,
   Settings,
-  X,
   ExternalLink,
   ShieldCheck,
 } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Cancel01Icon } from '@hugeicons/core-free-icons';
+import { GlassButton } from '../liquid-glass/glass-button';
 import type { AdminUser } from '../../lib/auth/types.ts';
 
 export type AdminTab =
@@ -78,7 +80,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar Navigation (1024px+) */}
-      <aside className="hidden lg:block w-56 shrink-0">
+      <aside className="hidden lg:block w-56 shrink-0 lg:max-h-full lg:min-h-0 lg:overflow-y-auto">
         <nav aria-label="Admin Navigation" className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-2 flex flex-col gap-1">
           {NAV_ITEMS.map((item) => {
             const IconComponent = item.icon;
@@ -137,14 +139,16 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 </span>
               </div>
 
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                material="tinted"
                 onClick={() => onCloseMobile?.()}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] cursor-pointer"
+                className="w-8 !px-0 bg-[var(--bg-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] shrink-0"
               >
-                <X className="w-4 h-4" />
-              </button>
+                <HugeiconsIcon icon={Cancel01Icon} />
+              </GlassButton>
             </div>
 
             {user && (

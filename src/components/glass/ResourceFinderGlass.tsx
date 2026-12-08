@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
@@ -109,8 +109,21 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
   const statusId = idPrefix === 'finder' ? 'finder-status' : `${idPrefix}-status`;
 
   const [value, setValue] = useState('');
+  const [hydrated, setHydrated] = useState(false);
   const [feedback, setFeedback] = useState<{ message: string; type: 'error' | 'info' } | null>(null);
   const inputWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setHydrated(true);
+    const preMap = (window as unknown as { __finderPreHydration?: Record<string, string> })
+      .__finderPreHydration;
+    const preVal = preMap?.[inputId];
+    if (preVal) {
+      const sanitized = preVal.replace(/[^0-9]/g, '');
+      if (sanitized) setValue(sanitized);
+      delete preMap[inputId];
+    }
+  }, [inputId]);
 
   const warmLiveIndex = () => {
     if (!readLiveCachedResources()) {
@@ -201,6 +214,7 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
       className={minimal ? 'finder-minimal-form w-full' : 'finder-form flex flex-col gap-3'}
       noValidate
       data-finder-form
+      data-hydrated={hydrated ? 'true' : undefined}
       onSubmit={handleSubmit}
     >
       <div className="finder-search-box flex items-center gap-2.5 w-full">
@@ -305,9 +319,13 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
     >
       <div className="finder-card surface-card p-6 sm:p-8 max-w-2xl mx-auto">
         <div className="finder-header flex flex-col items-start gap-2 mb-6">
-          <GlassBadge className="bg-[var(--bg-surface)] text-[var(--ink-secondary)]">
-            {badgeText.slice(0, 6)}
-          </GlassBadge>
+          {!/\s/.test(badgeText.trim()) && badgeText.trim().length <= 6 ? (
+            <GlassBadge className="bg-[var(--bg-surface)] text-[var(--ink-secondary)]">
+              {badgeText.trim()}
+            </GlassBadge>
+          ) : (
+            <span className="badge-pill">{badgeText}</span>
+          )}
           <h2 id={`${idPrefix}-heading`} className="finder-title type-h2 text-[var(--ink-primary)] m-0">
             {title}
           </h2>

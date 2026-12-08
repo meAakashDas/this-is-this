@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Save, RotateCcw, CheckCircle2, AlertCircle, Loader2, Plus, Trash2 } from 'lucide-react';
+import { Save, RotateCcw, CheckCircle2, AlertCircle } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Delete02Icon, PlusSignIcon } from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassActionButton } from '../../liquid-glass/glass-action-button';
 import type {
   SiteSettingsDocument,
   CmsSocialLink,
@@ -384,34 +388,32 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {isDirty && (
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              material="tinted"
               onClick={handleReset}
-              className="flex-1 sm:flex-initial btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer whitespace-nowrap"
+              icon={<RotateCcw />}
+              className="flex-1 sm:flex-initial bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
-            </button>
+            </GlassButton>
           )}
 
-          <button
-            type="button"
-            onClick={handleSave}
+          <GlassActionButton
+            size="sm"
+            material="tinted"
+            onAction={handleSave}
             disabled={isSaving}
-            className="flex-1 sm:flex-initial btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            pendingLabel="Saving..."
+            successLabel="Saved"
+            errorLabel="Retry"
+            resetAfter={1600}
+            icon={<Save />}
+            className="flex-1 sm:flex-initial bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] font-medium"
           >
-            {isSaving ? (
-              <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>Saving...</span>
-              </>
-            ) : (
-              <>
-                <Save className="w-3.5 h-3.5" />
-                <span>Save Settings</span>
-              </>
-            )}
-          </button>
+            <span>Save Settings</span>
+          </GlassActionButton>
         </div>
       </div>
 
@@ -582,14 +584,16 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
                   onChange={(e) => handleUpdateSocialUrl(index, e.target.value)}
                   className="flex-1 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                 />
-                <button
+                <GlassButton
                   type="button"
+                  size="sm"
+                  material="tinted"
                   onClick={() => handleRemoveSocial(index)}
                   aria-label={`Remove ${link.platform}`}
-                  className="inline-flex items-center justify-center px-2.5 py-1.5 rounded-md border border-border bg-background hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs cursor-pointer self-start sm:self-auto"
+                  className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20 self-start sm:self-auto shrink-0"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                  <HugeiconsIcon icon={Delete02Icon} />
+                </GlassButton>
               </div>
             ))}
           </div>
@@ -620,14 +624,16 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
                 aria-label="New social profile URL"
                 className="flex-1 text-xs font-mono rounded-lg border border-input bg-background px-3 py-1.5 text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
               />
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                material="tinted"
                 onClick={handleAddSocial}
-                className="btn-utility inline-flex items-center justify-center gap-1 px-3 py-1.5 text-[13px] font-medium shrink-0 cursor-pointer"
+                icon={<HugeiconsIcon icon={PlusSignIcon} />}
+                className="bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium shrink-0"
               >
-                <Plus className="w-3.5 h-3.5" />
                 <span>Add Link</span>
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

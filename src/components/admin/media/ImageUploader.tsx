@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { Upload, AlertCircle, FileImage, Check, Link as LinkIcon, Info } from 'lucide-react';
+import { Upload, AlertCircle, Link as LinkIcon, Info } from 'lucide-react';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassTabs } from '../../liquid-glass/glass-tabs';
 import { UploadProgress } from './UploadProgress.tsx';
 import type { ImageMetaInfo } from './MediaMetadata.tsx';
 import { tryGetFirebaseStorage } from '../../../lib/firebase/index.ts';
@@ -182,32 +184,16 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       />
 
       {/* Mode Switch Tabs */}
-      <div className="flex items-center gap-1 p-1 bg-[var(--bg-surface)] rounded-[8px] border border-[var(--border-hairline)] max-w-xs">
-        <button
-          type="button"
-          onClick={() => setActiveTab('upload')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-1 px-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-            activeTab === 'upload'
-              ? 'bg-background text-foreground shadow-2xs'
-              : 'text-muted-foreground hover:text-foreground'
-          }`}
-        >
-          <Upload className="w-3.5 h-3.5" />
-          <span>Upload File</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('path')}
-          className={`flex-1 flex items-center justify-center gap-1.5 py-1 px-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-            activeTab === 'path'
-              ? 'bg-background text-foreground shadow-2xs'
-              : 'text-muted-foreground hover:text-foreground'
-          }`}
-        >
-          <LinkIcon className="w-3.5 h-3.5" />
-          <span>Enter Path / URL</span>
-        </button>
-      </div>
+      <GlassTabs
+        size="sm"
+        aria-label="Image source mode"
+        value={activeTab}
+        onValueChange={setActiveTab}
+        options={[
+          { value: 'upload', icon: <Upload />, label: 'Upload File' },
+          { value: 'path', icon: <LinkIcon />, label: 'Enter Path / URL' },
+        ]}
+      />
 
       {activeTab === 'upload' ? (
         /* Drag & Drop Zone */
@@ -256,13 +242,15 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               placeholder="/images/aakash-das.webp"
               className="flex-1 text-[13px] px-3 py-2 rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              material="tinted"
               onClick={() => handleApplyManualPath(manualPath)}
-              className="btn-primary px-4 py-2 text-[13px] font-medium shrink-0 cursor-pointer"
+              className="bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] font-medium shrink-0"
             >
-              Apply Image
-            </button>
+              <span>Apply Image</span>
+            </GlassButton>
           </div>
 
           {/* Quick Presets */}

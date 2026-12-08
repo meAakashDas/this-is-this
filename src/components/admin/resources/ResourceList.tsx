@@ -1,5 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { Plus, Edit3, Trash2 } from 'lucide-react';
+import { Edit3 } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Delete02Icon, PlusSignIcon } from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassTabs } from '../../liquid-glass/glass-tabs';
 import {
   GlassDialog,
   GlassDialogClose,
@@ -55,32 +59,31 @@ export const ResourceList: React.FC<ResourceListProps> = ({
           Resources
         </h2>
 
-        <button
+        <GlassButton
           type="button"
+          size="sm"
+          material="tinted"
           onClick={onCreate}
-          className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer shrink-0"
+          icon={<HugeiconsIcon icon={PlusSignIcon} />}
+          className="bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] font-medium shrink-0"
         >
-          <Plus className="w-4 h-4" />
           <span>Create Resource</span>
-        </button>
+        </GlassButton>
       </div>
 
-      {/* Simple status filter: All, Published, Draft */}
-      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter resources by status">
-        {(['all', 'published', 'draft'] as const).map((st) => (
-          <button
-            key={st}
-            type="button"
-            onClick={() => setStatusFilter(st)}
-            className={`px-3.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-full text-[13px] font-medium cursor-pointer transition-colors ${
-              statusFilter === st
-                ? 'bg-[var(--accent-solid)] text-white'
-                : 'border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
-            }`}
-          >
-            {st.charAt(0).toUpperCase() + st.slice(1)}
-          </button>
-        ))}
+      {/* LiquidGlass Status Filter */}
+      <div role="group" aria-label="Filter resources by status" className="inline-flex">
+        <GlassTabs
+          size="sm"
+          aria-label="Filter resources by status"
+          value={statusFilter}
+          onValueChange={setStatusFilter}
+          options={[
+            { value: 'all', label: 'All' },
+            { value: 'published', label: 'Published' },
+            { value: 'draft', label: 'Draft' },
+          ]}
+        />
       </div>
 
       {/* Compact resource list */}
@@ -127,47 +130,54 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                   </span>
                 </div>
 
-                {/* Actions: Edit, Publish/Unpublish, Delete */}
-                <div className="flex items-center gap-1.5 flex-wrap w-full sm:w-auto sm:shrink-0">
-                  <button
+                {/* Actions: Edit, Publish/Unpublish, Delete (min 8px gap) */}
+                <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto sm:shrink-0">
+                  <GlassButton
                     type="button"
+                    size="sm"
+                    material="tinted"
                     disabled={busyResourceId === (res.id || res.resourceNumber)}
                     onClick={() => onEdit(res)}
-                    className="btn-utility inline-flex items-center justify-center gap-1 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer disabled:opacity-50"
+                    icon={<Edit3 />}
+                    className="bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
                     aria-label={`Edit Resource ${res.resourceNumber}`}
                   >
-                    <Edit3 className="w-3.5 h-3.5" />
                     <span>Edit</span>
-                  </button>
+                  </GlassButton>
 
-                  <button
+                  <GlassButton
                     type="button"
+                    size="sm"
+                    material="tinted"
                     disabled={busyResourceId === (res.id || res.resourceNumber)}
                     onClick={() => onTogglePublish(res)}
-                    className={`px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium rounded-[8px] border cursor-pointer disabled:opacity-50 ${
+                    className={
                       isPub
-                        ? 'border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                        : 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)] hover:opacity-85'
-                    }`}
+                        ? 'bg-[var(--bg-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] font-medium'
+                        : 'bg-[var(--status-success-bg)] text-[var(--status-success)] font-medium'
+                    }
                     aria-label={`${isPub ? 'Unpublish' : 'Publish'} Resource ${res.resourceNumber}`}
                   >
-                    {busyResourceId === (res.id || res.resourceNumber)
-                      ? 'Working...'
-                      : isPub
-                        ? 'Unpublish'
-                        : 'Publish'}
-                  </button>
+                    <span>
+                      {busyResourceId === (res.id || res.resourceNumber)
+                        ? 'Working...'
+                        : isPub
+                          ? 'Unpublish'
+                          : 'Publish'}
+                    </span>
+                  </GlassButton>
 
-                  <button
+                  <GlassButton
                     type="button"
+                    size="sm"
+                    material="tinted"
                     disabled={busyResourceId === (res.id || res.resourceNumber)}
                     onClick={() => setDeleteTarget(res)}
-                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium rounded-[8px] border border-destructive/20 bg-destructive/5 hover:bg-destructive/15 text-destructive cursor-pointer disabled:opacity-50"
+                    className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20 shrink-0"
                     aria-label={`Delete Resource ${res.resourceNumber}`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Delete</span>
-                  </button>
+                    <HugeiconsIcon icon={Delete02Icon} />
+                  </GlassButton>
                 </div>
               </div>
             );

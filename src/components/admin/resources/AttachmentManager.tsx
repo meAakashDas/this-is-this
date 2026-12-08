@@ -5,13 +5,20 @@ import {
   FileSpreadsheet,
   FileArchive,
   Image,
-  Trash2,
   ExternalLink,
   AlertCircle,
   CheckCircle2,
   Loader2,
   RefreshCw,
 } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Delete02Icon } from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from '../../liquid-glass/glass-button-group';
 import type { CmsAttachment } from '../../../types/cms/resource.ts';
 import {
   uploadBinaryPermanently,
@@ -518,41 +525,51 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 flex-wrap w-full sm:w-auto sm:shrink-0">
-                  <a
-                    href={att.url}
-                    download={att.fileName || att.name}
-                    target={att.url.startsWith('http') ? '_blank' : undefined}
-                    rel={att.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="btn-utility inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium no-underline"
-                    aria-label={`Download ${att.fileName || att.name}`}
+                <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto sm:shrink-0">
+                  <GlassButtonGroup
+                    size="sm"
+                    material="tinted"
+                    aria-label={`Manage ${att.fileName || att.name}`}
+                    className="bg-[var(--bg-subtle)] text-[var(--ink-primary)]"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Download</span>
-                  </a>
-                  <button
+                    <GlassButtonGroupItem asChild>
+                      <a
+                        href={att.url}
+                        download={att.fileName || att.name}
+                        target={att.url.startsWith('http') ? '_blank' : undefined}
+                        rel={att.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        className="no-underline"
+                        aria-label={`Download ${att.fileName || att.name}`}
+                      >
+                        <ExternalLink />
+                        <span>Download</span>
+                      </a>
+                    </GlassButtonGroupItem>
+                    <GlassButtonGroupSeparator />
+                    <GlassButtonGroupItem
+                      disabled={uploadProgress !== null}
+                      onClick={() => {
+                        setReplacingIndex(index);
+                        replaceInputRef.current?.click();
+                      }}
+                      aria-label={`Replace ${att.fileName || att.name}`}
+                    >
+                      <RefreshCw />
+                      <span>Replace</span>
+                    </GlassButtonGroupItem>
+                  </GlassButtonGroup>
+
+                  <GlassButton
                     type="button"
-                    disabled={uploadProgress !== null}
-                    onClick={() => {
-                      setReplacingIndex(index);
-                      replaceInputRef.current?.click();
-                    }}
-                    className="btn-utility inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer disabled:opacity-50"
-                    aria-label={`Replace ${att.fileName || att.name}`}
-                  >
-                    <RefreshCw className="w-3.5 h-3.5" />
-                    <span>Replace</span>
-                  </button>
-                  <button
-                    type="button"
+                    size="sm"
+                    material="tinted"
                     disabled={uploadProgress !== null}
                     onClick={() => handleDelete(index)}
-                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-[8px] border border-destructive/20 bg-destructive/5 hover:bg-destructive/15 text-[12px] font-medium text-destructive transition-colors cursor-pointer disabled:opacity-50"
+                    className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20 shrink-0"
                     aria-label={`Delete ${att.fileName || att.name}`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Delete</span>
-                  </button>
+                    <HugeiconsIcon icon={Delete02Icon} />
+                  </GlassButton>
                 </div>
               </div>
 

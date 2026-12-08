@@ -1,5 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, ArrowUp, ArrowDown, BookOpen, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import {
+  ArrowUp01Icon,
+  ArrowDown01Icon,
+  Delete02Icon,
+  PlusSignIcon,
+} from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassButtonGroup, GlassButtonGroupItem } from '../../liquid-glass/glass-button-group';
 import { getPublishedResources } from '../../../lib/cms/resources.repository.ts';
 import { resourcesData } from '../../../data/resources.ts';
 
@@ -223,33 +232,37 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
                   </div>
 
                   {/* Ordering and removal actions */}
-                  <div className="flex items-center gap-1 shrink-0">
-                    <button
+                  <div className="flex items-center gap-2 shrink-0">
+                    <GlassButtonGroup size="sm" material="tinted" aria-label={`Reorder NO. ${id}`}>
+                      <GlassButtonGroupItem
+                        onClick={() => handleMoveUp(index)}
+                        disabled={index === 0}
+                        title="Move up"
+                        aria-label={`Move resource ${id} up`}
+                      >
+                        <HugeiconsIcon icon={ArrowUp01Icon} />
+                      </GlassButtonGroupItem>
+                      <GlassButtonGroupItem
+                        onClick={() => handleMoveDown(index)}
+                        disabled={index === currentIds.length - 1}
+                        title="Move down"
+                        aria-label={`Move resource ${id} down`}
+                      >
+                        <HugeiconsIcon icon={ArrowDown01Icon} />
+                      </GlassButtonGroupItem>
+                    </GlassButtonGroup>
+
+                    <GlassButton
                       type="button"
-                      onClick={() => handleMoveUp(index)}
-                      disabled={index === 0}
-                      title="Move up"
-                      className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    >
-                      <ArrowUp className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleMoveDown(index)}
-                      disabled={index === currentIds.length - 1}
-                      title="Move down"
-                      className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    >
-                      <ArrowDown className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
+                      size="sm"
+                      material="tinted"
                       onClick={() => handleRemove(id)}
                       title="Remove from homepage"
-                      className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-destructive/30 bg-destructive/5 text-destructive hover:bg-destructive/15 transition-colors cursor-pointer ml-1"
+                      aria-label={`Remove resource ${id}`}
+                      className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                      <HugeiconsIcon icon={Delete02Icon} />
+                    </GlassButton>
                   </div>
                 </div>
               );
@@ -276,15 +289,17 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
                   </option>
                 ))}
               </select>
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                material="tinted"
                 onClick={handleAdd}
                 disabled={!selectedIdToAdd}
-                className="btn-primary inline-flex items-center gap-1.5 h-9 px-4 text-[13px] font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
+                icon={<HugeiconsIcon icon={PlusSignIcon} />}
+                className="bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] font-medium shrink-0"
               >
-                <Plus className="w-3.5 h-3.5" />
                 <span>Add</span>
-              </button>
+              </GlassButton>
             </div>
           ) : (
             <p className="text-xs text-muted-foreground italic m-0">

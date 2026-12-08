@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Download, FileText, Eye, Share2 } from 'lucide-react';
+import { setGlassTempo } from '@/components/liquid-glass/engine';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import {
   GlassButtonGroup,
@@ -7,6 +8,8 @@ import {
   GlassButtonGroupSeparator,
 } from '@/components/liquid-glass/glass-button-group';
 import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
+
+setGlassTempo('quick');
 
 interface ResourceActionsGlassProps {
   title: string;
@@ -79,6 +82,7 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
         <GlassButtonGroup
           size="md"
           material="tinted"
+          tempo="quick"
           aria-label="Resource export actions"
           className="border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] flex-wrap"
         >
@@ -90,7 +94,7 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
                 className="action-btn btn-save-pdf inline-flex items-center gap-1.5 text-[13.5px] no-underline"
                 aria-label={`Save ${title} as PDF`}
               >
-                <Download aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                <Download aria-hidden="true" />
                 <span>Save as PDF</span>
               </a>
             </GlassButtonGroupItem>
@@ -106,7 +110,7 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
                 className="action-btn btn-save-docx inline-flex items-center gap-1.5 text-[13.5px] no-underline"
                 aria-label={`Save ${title} as DOCX`}
               >
-                <FileText aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                <FileText aria-hidden="true" />
                 <span>Save as DOCX</span>
               </a>
             </GlassButtonGroupItem>
@@ -119,8 +123,9 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
           asChild
           size="md"
           material="tinted"
+          tempo="quick"
           className="action-btn btn-view-pdf border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] font-medium text-[13.5px]"
-          icon={<Eye aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />}
+          icon={<Eye aria-hidden="true" />}
         >
           <a
             href="#view-as-pdf"
@@ -147,7 +152,7 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
         data-title={title}
         data-url={permanentUrl}
         aria-label="Share resource"
-        icon={<Share2 aria-hidden="true" className="w-3.5 h-3.5" />}
+        icon={<Share2 aria-hidden="true" />}
       >
         <span data-share-label>Share</span>
       </GlassActionButton>

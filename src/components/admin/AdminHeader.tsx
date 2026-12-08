@@ -1,5 +1,7 @@
 import React from 'react';
-import { LogOut, ExternalLink, ShieldCheck, Menu } from 'lucide-react';
+import { LogOut, ExternalLink, ShieldCheck } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Menu01Icon } from '@hugeicons/core-free-icons';
 import { GlassButton } from '../liquid-glass/glass-button';
 import type { AdminUser } from '../../lib/auth/types.ts';
 
@@ -32,16 +34,18 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
           {onOpenMobileNav && (
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              material="tinted"
               onClick={onOpenMobileNav}
               aria-label="Open navigation menu"
               aria-expanded={mobileNavOpen}
               aria-controls="admin-mobile-drawer"
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 -ml-1.5 rounded-full hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              className="lg:hidden w-8 !px-0 -ml-1 bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] shrink-0"
             >
-              <Menu className="w-4.5 h-4.5" />
-            </button>
+              <HugeiconsIcon icon={Menu01Icon} />
+            </GlassButton>
           )}
 
           <a

@@ -1,12 +1,15 @@
 import React, { useState, useMemo } from 'react';
 import {
   FileText,
-  Plus,
   Search,
   Edit3,
-  Trash2,
   AlertCircle,
 } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Delete02Icon, PlusSignIcon } from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassInput } from '../../liquid-glass/glass-input';
+import { GlassTabs } from '../../liquid-glass/glass-tabs';
 import {
   GlassDialog,
   GlassDialogClose,
@@ -72,45 +75,47 @@ export const JournalList: React.FC<JournalListProps> = ({
           Journal & Articles
         </h2>
 
-        <button
+        <GlassButton
           type="button"
+          size="sm"
+          material="tinted"
           onClick={onCreate}
-          className="w-full sm:w-auto btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 text-[13px] font-medium shrink-0 cursor-pointer"
+          icon={<HugeiconsIcon icon={PlusSignIcon} />}
+          className="w-full sm:w-auto bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] font-medium shrink-0"
         >
-          <Plus className="w-4 h-4" />
           <span>Create Article</span>
-        </button>
+        </GlassButton>
       </div>
 
-      {/* Simple Search & Status Filter */}
+      {/* LiquidGlass Search & Status Filter (consistent 40px row height) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="relative flex-1 min-w-0">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <input
+        <div className="flex-1 min-w-0">
+          <GlassInput
             type="text"
+            size="md"
+            material="tinted"
+            clearable
+            clearLabel="Clear search"
+            start={<Search className="text-[var(--ink-muted)]" />}
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onValueChange={setSearchTerm}
             placeholder="Search articles by title or excerpt..."
-            className="w-full pl-9 pr-3 py-2 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
+            className="w-full rounded-[10px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+            inputClassName="text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)]"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          {(['all', 'published', 'draft'] as const).map((st) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                statusFilter === st
-                  ? 'bg-primary text-primary-foreground shadow-xs font-semibold'
-                  : 'border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground'
-              }`}
-            >
-              {st.charAt(0).toUpperCase() + st.slice(1)}
-            </button>
-          ))}
-        </div>
+        <GlassTabs
+          size="lg"
+          aria-label="Filter journal articles by status"
+          value={statusFilter}
+          onValueChange={setStatusFilter}
+          options={[
+            { value: 'all', label: 'All' },
+            { value: 'published', label: 'Published' },
+            { value: 'draft', label: 'Draft' },
+          ]}
+        />
       </div>
 
       {/* Simple Article List */}
@@ -160,38 +165,43 @@ export const JournalList: React.FC<JournalListProps> = ({
 
                 {/* Essential Actions: Edit, Publish/Unpublish, Delete */}
                 <div className="flex items-center gap-2 flex-wrap w-full md:w-auto md:shrink-0 md:self-center">
-                  <button
+                  <GlassButton
                     type="button"
+                    size="sm"
+                    material="tinted"
                     onClick={() => onEdit(art.slug)}
-                    className="btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer"
+                    icon={<Edit3 />}
+                    className="bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
                     aria-label={`Edit Article ${art.slug}`}
                   >
-                    <Edit3 className="w-3.5 h-3.5" />
                     <span>Edit</span>
-                  </button>
+                  </GlassButton>
 
-                  <button
+                  <GlassButton
                     type="button"
+                    size="sm"
+                    material="tinted"
                     onClick={() => onTogglePublish(art.slug)}
-                    className={`px-3 py-1.5 min-h-[36px] sm:min-h-0 text-xs font-medium rounded-lg border transition-colors shadow-xs cursor-pointer ${
+                    className={
                       isPub
-                        ? 'border-border bg-background hover:bg-secondary text-muted-foreground hover:text-foreground'
-                        : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20'
-                    }`}
+                        ? 'bg-[var(--bg-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] font-medium'
+                        : 'bg-[var(--status-success-bg)] text-[var(--status-success)] font-medium'
+                    }
                     aria-label={isPub ? 'Unpublish article' : 'Publish article'}
                   >
-                    {isPub ? 'Unpublish' : 'Publish'}
-                  </button>
+                    <span>{isPub ? 'Unpublish' : 'Publish'}</span>
+                  </GlassButton>
 
-                  <button
+                  <GlassButton
                     type="button"
+                    size="sm"
+                    material="tinted"
                     onClick={() => setDeleteConfirmSlug(art.slug)}
-                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-[8px] border border-destructive/20 bg-destructive/5 hover:bg-destructive/15 text-[12px] font-medium text-destructive transition-colors cursor-pointer"
+                    className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20 shrink-0"
                     aria-label={`Delete Article ${art.slug}`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Delete</span>
-                  </button>
+                    <HugeiconsIcon icon={Delete02Icon} />
+                  </GlassButton>
                 </div>
               </div>
             );

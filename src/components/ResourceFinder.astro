@@ -49,3 +49,49 @@ const {
   showIconPrefix={showIconPrefix}
   staticIndex={staticFinderIndex}
 />
+
+<script is:inline define:vars={{ staticFinderIndex }}>
+  (function () {
+    if (window.__finderFallbackReady) return;
+    window.__finderFallbackReady = true;
+    window.__finderPreHydration = window.__finderPreHydration || {};
+    document.addEventListener('input', function (e) {
+      var target = e.target;
+      if (!target || !target.matches || !target.matches('input[data-finder-input]')) return;
+      var form = target.closest('form[data-finder-form]');
+      if (!form || form.getAttribute('data-hydrated') === 'true') return;
+      if (target.id) {
+        window.__finderPreHydration[target.id] = target.value;
+      }
+    });
+    document.addEventListener('submit', function (e) {
+      var target = e.target;
+      var form = target && target.closest ? target.closest('form[data-finder-form]') : null;
+      if (!form || form.getAttribute('data-hydrated') === 'true') return;
+      e.preventDefault();
+      var input = form.querySelector('input[data-finder-input]');
+      var statusEl = form.querySelector('[data-finder-status]');
+      var raw = input ? String(input.value || '').trim() : '';
+      if (!raw || !/^\d{1,6}$/.test(raw) || parseInt(raw, 10) <= 0) {
+        if (statusEl) {
+          statusEl.textContent = 'Please enter a valid resource number (e.g. 001).';
+          statusEl.style.display = 'block';
+        }
+        if (input) input.focus();
+        return;
+      }
+      var formatted = raw.length < 3 ? raw.padStart(3, '0') : raw;
+      var targetInt = parseInt(raw, 10);
+      var match = (staticFinderIndex || []).find(function (item) {
+        var num = String(item.resourceNumber || '').trim();
+        return num === formatted || (/^\d+$/.test(num) && parseInt(num, 10) === targetInt);
+      });
+      if (match) {
+        window.location.href = '/resources/' + encodeURIComponent(match.id || match.resourceNumber);
+      } else if (statusEl) {
+        statusEl.textContent = 'No published resource found for NO. ' + formatted + '. Please check the number and try again.';
+        statusEl.style.display = 'block';
+      }
+    });
+  })();
+</script>

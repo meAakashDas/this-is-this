@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Delete02Icon, PlusSignIcon } from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
 import type { CmsWorkEntry } from '../../../types/cms/pages.ts';
 
 interface WorkEditorProps {
@@ -85,15 +87,16 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
               <span className="text-xs font-medium text-foreground truncate">
                 {item.name || `Work #${index + 1}`}
               </span>
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                material="tinted"
                 onClick={() => handleRemove(index)}
                 aria-label={`Delete work item ${index + 1}`}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-destructive/20 bg-destructive/5 text-destructive hover:bg-destructive/15 text-[11px] font-medium cursor-pointer shrink-0"
+                className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20 shrink-0"
               >
-                <Trash2 className="w-3 h-3" />
-                <span>Delete</span>
-              </button>
+                <HugeiconsIcon icon={Delete02Icon} />
+              </GlassButton>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -188,14 +191,16 @@ export const WorkEditor: React.FC<WorkEditorProps> = ({ workEntries, onChange })
             className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
         </div>
-        <button
+        <GlassButton
           type="submit"
+          size="sm"
+          material="tinted"
           disabled={!newTitle.trim() || !newDesc.trim()}
-          className="btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium disabled:opacity-40 cursor-pointer"
+          icon={<HugeiconsIcon icon={PlusSignIcon} />}
+          className="bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
         >
-          <Plus className="w-3.5 h-3.5" />
           <span>Add Initiative</span>
-        </button>
+        </GlassButton>
       </form>
     </div>
   );

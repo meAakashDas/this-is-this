@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
 import {
-  Plus,
-  Trash2,
-  ArrowUp,
-  ArrowDown,
   Eye,
   EyeOff,
   ExternalLink,
   Share2,
   AlertCircle,
 } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import {
+  ArrowUp01Icon,
+  ArrowDown01Icon,
+  Delete02Icon,
+  PlusSignIcon,
+} from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassButtonGroup, GlassButtonGroupItem } from '../../liquid-glass/glass-button-group';
 import type { CmsSocialLink, SocialPlatformIcon } from '../../../types/cms/siteSettings.ts';
 
 interface SocialLinksEditorProps {
@@ -159,48 +164,44 @@ export const SocialLinksEditor: React.FC<SocialLinksEditorProps> = ({
               </div>
 
               {/* Controls */}
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  title={link.featured ? 'Hide on website' : 'Show on website'}
-                  onClick={() => handleToggleVisibility(index)}
-                  className={`w-7 h-7 inline-flex items-center justify-center rounded-md border text-xs transition-colors cursor-pointer ${
-                    link.featured
-                      ? 'border-border bg-background hover:bg-secondary text-foreground'
-                      : 'border-border/60 bg-secondary text-muted-foreground'
-                  }`}
-                >
-                  {link.featured ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <GlassButtonGroup size="sm" material="tinted" aria-label={`Reorder and toggle ${link.platform}`}>
+                  <GlassButtonGroupItem
+                    title={link.featured ? 'Hide on website' : 'Show on website'}
+                    aria-label={link.featured ? `Hide ${link.platform}` : `Show ${link.platform}`}
+                    onClick={() => handleToggleVisibility(index)}
+                  >
+                    {link.featured ? <Eye /> : <EyeOff />}
+                  </GlassButtonGroupItem>
+                  <GlassButtonGroupItem
+                    title="Move link up"
+                    aria-label={`Move ${link.platform} up`}
+                    disabled={index === 0}
+                    onClick={() => handleMoveUp(index)}
+                  >
+                    <HugeiconsIcon icon={ArrowUp01Icon} />
+                  </GlassButtonGroupItem>
+                  <GlassButtonGroupItem
+                    title="Move link down"
+                    aria-label={`Move ${link.platform} down`}
+                    disabled={index === links.length - 1}
+                    onClick={() => handleMoveDown(index)}
+                  >
+                    <HugeiconsIcon icon={ArrowDown01Icon} />
+                  </GlassButtonGroupItem>
+                </GlassButtonGroup>
 
-                <button
+                <GlassButton
                   type="button"
-                  title="Move link up"
-                  disabled={index === 0}
-                  onClick={() => handleMoveUp(index)}
-                  className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-border bg-background hover:bg-secondary text-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
-                >
-                  <ArrowUp className="w-3.5 h-3.5" />
-                </button>
-
-                <button
-                  type="button"
-                  title="Move link down"
-                  disabled={index === links.length - 1}
-                  onClick={() => handleMoveDown(index)}
-                  className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-border bg-background hover:bg-secondary text-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
-                >
-                  <ArrowDown className="w-3.5 h-3.5" />
-                </button>
-
-                <button
-                  type="button"
+                  size="sm"
+                  material="tinted"
                   title="Delete social link"
+                  aria-label={`Delete ${link.platform}`}
                   onClick={() => handleRemove(index)}
-                  className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-destructive/20 bg-destructive/5 text-destructive hover:bg-destructive/15 transition-colors cursor-pointer ml-1"
+                  className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20 shrink-0"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                  <HugeiconsIcon icon={Delete02Icon} />
+                </GlassButton>
               </div>
             </div>
 
@@ -259,7 +260,7 @@ export const SocialLinksEditor: React.FC<SocialLinksEditorProps> = ({
       {/* Add New Channel Card */}
       <div className="rounded-xl border border-dashed border-border bg-secondary/20 p-4 space-y-3">
         <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-          <Plus className="w-3.5 h-3.5 text-primary" />
+          <HugeiconsIcon icon={PlusSignIcon} className="w-4 h-4 text-primary" />
           <span>Add Social Channel</span>
         </label>
 
@@ -335,14 +336,16 @@ export const SocialLinksEditor: React.FC<SocialLinksEditorProps> = ({
         </div>
 
         <div className="flex justify-end pt-1">
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            material="tinted"
             onClick={handleAdd}
-            className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
+            icon={<HugeiconsIcon icon={PlusSignIcon} />}
+            className="bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] font-medium"
           >
-            <Plus className="w-3.5 h-3.5" />
             <span>Add Social Link</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>

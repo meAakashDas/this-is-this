@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import {
+  ArrowUp01Icon,
+  ArrowDown01Icon,
+  Delete02Icon,
+  PlusSignIcon,
+} from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassButtonGroup, GlassButtonGroupItem } from '../../liquid-glass/glass-button-group';
 
 interface BiographyEditorProps {
   paragraphs: string[];
@@ -60,37 +68,38 @@ export const BiographyEditor: React.FC<BiographyEditorProps> = ({
                 Paragraph #{index + 1}
               </span>
 
-              <div className="flex items-center gap-1">
-                <button
+              <div className="flex items-center gap-2">
+                <GlassButtonGroup size="sm" material="tinted" aria-label={`Reorder paragraph ${index + 1}`}>
+                  <GlassButtonGroupItem
+                    title="Move up"
+                    aria-label={`Move paragraph ${index + 1} up`}
+                    disabled={index === 0}
+                    onClick={() => handleMoveUp(index)}
+                  >
+                    <HugeiconsIcon icon={ArrowUp01Icon} />
+                  </GlassButtonGroupItem>
+                  <GlassButtonGroupItem
+                    title="Move down"
+                    aria-label={`Move paragraph ${index + 1} down`}
+                    disabled={index === paragraphs.length - 1}
+                    onClick={() => handleMoveDown(index)}
+                  >
+                    <HugeiconsIcon icon={ArrowDown01Icon} />
+                  </GlassButtonGroupItem>
+                </GlassButtonGroup>
+
+                <GlassButton
                   type="button"
-                  title="Move up"
-                  aria-label={`Move paragraph ${index + 1} up`}
-                  disabled={index === 0}
-                  onClick={() => handleMoveUp(index)}
-                  className="w-7 h-7 inline-flex items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] disabled:opacity-30 cursor-pointer"
-                >
-                  <ArrowUp className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  title="Move down"
-                  aria-label={`Move paragraph ${index + 1} down`}
-                  disabled={index === paragraphs.length - 1}
-                  onClick={() => handleMoveDown(index)}
-                  className="w-7 h-7 inline-flex items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] disabled:opacity-30 cursor-pointer"
-                >
-                  <ArrowDown className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
+                  size="sm"
+                  material="tinted"
                   title="Delete paragraph"
                   aria-label={`Delete paragraph ${index + 1}`}
                   disabled={paragraphs.length <= 1}
                   onClick={() => handleRemoveParagraph(index)}
-                  className="w-7 h-7 inline-flex items-center justify-center rounded border border-destructive/20 bg-destructive/5 text-destructive hover:bg-destructive/15 disabled:opacity-30 cursor-pointer ml-0.5"
+                  className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                  <HugeiconsIcon icon={Delete02Icon} />
+                </GlassButton>
               </div>
             </div>
 
@@ -118,15 +127,17 @@ export const BiographyEditor: React.FC<BiographyEditorProps> = ({
           placeholder="Write a new biography paragraph..."
           className="w-full text-[13px] leading-relaxed rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] resize-y"
         />
-        <button
+        <GlassButton
           type="button"
+          size="sm"
+          material="tinted"
           disabled={!newParagraph.trim()}
           onClick={handleAddParagraph}
-          className="btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium disabled:opacity-40 cursor-pointer"
+          icon={<HugeiconsIcon icon={PlusSignIcon} />}
+          className="bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
         >
-          <Plus className="w-3.5 h-3.5" />
           <span>Add Paragraph</span>
-        </button>
+        </GlassButton>
       </div>
     </div>
   );

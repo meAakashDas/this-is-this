@@ -1,5 +1,6 @@
 import React from 'react';
-import { Eye, EyeOff, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import { Switch } from '../../liquid-glass/controls/Switch';
 
 export interface FeaturedJournalState {
   visible: boolean;
@@ -28,27 +29,18 @@ export const FeaturedJournalEditor: React.FC<FeaturedJournalEditorProps> = ({
   return (
     <div className="space-y-4">
       <div className="rounded-xl border border-border bg-card p-5 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h4 className="text-xs font-semibold text-foreground m-0">
             Preview Card Settings
           </h4>
-          <button
-            type="button"
-            onClick={() => handleChange('visible', !journalConfig.visible)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
-          >
-            {journalConfig.visible ? (
-              <>
-                <Eye className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Section Visible</span>
-              </>
-            ) : (
-              <>
-                <EyeOff className="w-3.5 h-3.5" />
-                <span>Section Hidden</span>
-              </>
-            )}
-          </button>
+          <Switch
+            size="sm"
+            color="#0071e3"
+            labelSide="left"
+            label={journalConfig.visible ? 'Section Visible' : 'Section Hidden'}
+            checked={journalConfig.visible}
+            onChange={(checked) => handleChange('visible', checked)}
+          />
         </div>
 
         <div className="space-y-3.5">

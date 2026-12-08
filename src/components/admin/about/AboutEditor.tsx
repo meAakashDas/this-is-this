@@ -5,9 +5,11 @@ import {
   AlertCircle,
   Loader2,
   Send,
-  Plus,
-  Trash2,
 } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Delete02Icon, PlusSignIcon } from '@hugeicons/core-free-icons';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import { GlassActionButton } from '../../liquid-glass/glass-action-button';
 import { WorkEditor } from './WorkEditor.tsx';
 import { EducationEditor } from './EducationEditor.tsx';
 import { MediaMentionsEditor } from './MediaMentionsEditor.tsx';
@@ -307,33 +309,32 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
         </h1>
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            material="tinted"
             onClick={() => handleSave(false)}
             disabled={isSaving || isPublishing}
-            className="flex-1 sm:flex-initial btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            icon={<Save />}
+            className="flex-1 sm:flex-initial bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
           >
-            {isSaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Save className="w-3.5 h-3.5" />
-            )}
             <span>Save Draft</span>
-          </button>
+          </GlassButton>
 
-          <button
-            type="button"
-            onClick={() => handleSave(true)}
+          <GlassActionButton
+            size="sm"
+            material="tinted"
+            onAction={() => handleSave(true)}
             disabled={isSaving || isPublishing}
-            className="flex-1 sm:flex-initial btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            pendingLabel="Publishing..."
+            successLabel="Published"
+            errorLabel="Retry"
+            resetAfter={1600}
+            icon={<Send />}
+            className="flex-1 sm:flex-initial bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] font-medium"
           >
-            {isPublishing ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Send className="w-3.5 h-3.5" />
-            )}
             <span>Publish / Update</span>
-          </button>
+          </GlassActionButton>
         </div>
       </div>
 
@@ -385,14 +386,16 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
         <div className="space-y-2.5 pt-2 border-t border-border/60">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-medium text-foreground">Biography Paragraphs</span>
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              material="tinted"
               onClick={handleAddParagraph}
-              className="btn-utility inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer"
+              icon={<HugeiconsIcon icon={PlusSignIcon} />}
+              className="bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium"
             >
-              <Plus className="w-3.5 h-3.5" />
               <span>Add Paragraph</span>
-            </button>
+            </GlassButton>
           </div>
 
           <div className="space-y-2.5">
@@ -406,15 +409,16 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({ isDevPreview = false }
                     Paragraph {String(idx + 1).padStart(2, '0')}
                   </span>
                   {introParagraphs.length > 1 && (
-                    <button
+                    <GlassButton
                       type="button"
+                      size="sm"
+                      material="tinted"
                       onClick={() => handleDeleteParagraph(idx)}
                       aria-label={`Delete paragraph ${idx + 1}`}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded border border-destructive/20 bg-destructive/5 text-destructive hover:bg-destructive/15 text-[11px] font-medium cursor-pointer"
+                      className="w-8 !px-0 bg-destructive/10 text-destructive hover:bg-destructive/20 shrink-0"
                     >
-                      <Trash2 className="w-3 h-3" />
-                      <span>Delete</span>
-                    </button>
+                      <HugeiconsIcon icon={Delete02Icon} />
+                    </GlassButton>
                   )}
                 </div>
 

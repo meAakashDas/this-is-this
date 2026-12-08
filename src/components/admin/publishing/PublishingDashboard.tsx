@@ -305,11 +305,12 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
           type="button"
           size="sm"
           material="tinted"
+          tempo="quick"
           onClick={() => setIsConfirmOpen(true)}
           disabled={deployPhase === 'running'}
+          icon={<RefreshCw className={deployPhase === 'running' ? 'animate-spin' : ''} />}
           className="bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] px-4 font-medium"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${deployPhase === 'running' ? 'animate-spin' : ''}`} />
           <span>{deployPhase === 'running' ? 'Deploying...' : 'Build & Deploy'}</span>
         </GlassButton>
       </div>

@@ -193,7 +193,7 @@ async function syncResourcesCatalog(db: any) {
   if (!liveResources) return;
 
   if (liveResources.length === 0) {
-    grid.className = 'resources-library-grid grid grid-cols-1 gap-5 max-w-xl mx-auto w-full';
+    grid.className = 'resources-library-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full';
     grid.innerHTML = `
       <div class="empty-resources-card surface-grouped p-12 text-center text-[var(--ink-muted)] type-body-md col-span-full">
         <p class="empty-resources-text m-0">No resources published yet.</p>

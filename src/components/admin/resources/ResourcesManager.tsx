@@ -17,6 +17,7 @@ import {
   archiveResource,
   getBaselineFallbackResources,
   getNextAvailableResourceNumber,
+  getResourceSequenceHighWaterMark,
 } from '../../../lib/cms/resources.repository.ts';
 import type { ResourceDocument } from '../../../types/cms/resource.ts';
 
@@ -25,14 +26,35 @@ interface ResourcesManagerProps {
 }
 
 const DEV_STORAGE_KEY = 'aakashdas_cms_resources_preview';
+const DEV_HWM_STORAGE_KEY = 'aakashdas_cms_resource_hwm';
 
-function calculateNextNumber(resources: ResourceDocument[]): string {
-  return getNextAvailableResourceNumber(resources);
+function readDevHwm(resources: ResourceDocument[]): number {
+  let maxNum = 0;
+  for (const r of resources) {
+    const p = parseInt(String(r.resourceNumber || ''), 10);
+    if (!Number.isNaN(p) && p > maxNum) maxNum = p;
+  }
+  if (typeof window !== 'undefined') {
+    const stored = parseInt(sessionStorage.getItem(DEV_HWM_STORAGE_KEY) || '0', 10);
+    if (!Number.isNaN(stored) && stored > maxNum) maxNum = stored;
+  }
+  return maxNum;
+}
+
+function advanceDevHwm(numStrOrInt: string | number) {
+  if (typeof window === 'undefined') return;
+  const parsed = parseInt(String(numStrOrInt || '0'), 10);
+  if (Number.isNaN(parsed) || parsed <= 0) return;
+  const current = parseInt(sessionStorage.getItem(DEV_HWM_STORAGE_KEY) || '0', 10) || 0;
+  if (parsed > current) {
+    sessionStorage.setItem(DEV_HWM_STORAGE_KEY, String(parsed));
+  }
 }
 
 export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview = false }) => {
   const [resources, setResources] = useState<ResourceDocument[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [sequenceHwm, setSequenceHwm] = useState<number>(0);
   const [isRecordLoading, setIsRecordLoading] = useState(false);
   const [recordNotFoundId, setRecordNotFoundId] = useState<string | null>(null);
   const [viewState, setViewState] = useState<'list' | 'editor' | 'preview'>('list');
@@ -86,11 +108,23 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
           }
         } else {
           // Live Firestore fetch
-          loadedResources = await getAllResourcesForAdmin();
+          const [liveList, liveHwm] = await Promise.all([
+            getAllResourcesForAdmin(),
+            getResourceSequenceHighWaterMark(),
+          ]);
+          loadedResources = liveList;
+          if (mounted) {
+            setSequenceHwm(liveHwm);
+          }
         }
 
         if (mounted) {
           setResources(loadedResources);
+          if (isDevPreview) {
+            const devMax = readDevHwm(loadedResources);
+            setSequenceHwm(devMax);
+            advanceDevHwm(devMax);
+          }
 
           // Check direct navigation URL search params: ?tab=resources&id=001 or create=true
           if (typeof window !== 'undefined') {
@@ -118,7 +152,8 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
                 setIsRecordLoading(false);
               }
             } else if (isCreate) {
-              const nextNum = calculateNextNumber(loadedResources);
+              const effectiveHwm = isDevPreview ? readDevHwm(loadedResources) : sequenceHwm;
+              const nextNum = getNextAvailableResourceNumber(loadedResources, effectiveHwm);
               const newDoc: Partial<ResourceDocument> = {
                 resourceNumber: nextNum,
                 title: `Resource #${nextNum}`,
@@ -165,7 +200,7 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
     };
   }, [isDevPreview]);
 
-  // Persist dev changes to sessionStorage
+  // Persist dev changes to sessionStorage (never decrements monotonic HWM on delete)
   const persistDevChanges = (updated: ResourceDocument[]) => {
     setResources(updated);
     if (isDevPreview && typeof window !== 'undefined') {
@@ -176,7 +211,8 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
   // Actions
   const handleCreate = () => {
     setStatusFeedback(null);
-    const nextNum = calculateNextNumber(resources);
+    const effectiveHwm = isDevPreview ? readDevHwm(resources) : sequenceHwm;
+    const nextNum = getNextAvailableResourceNumber(resources, effectiveHwm);
     const newDoc: Partial<ResourceDocument> = {
       resourceNumber: nextNum,
       title: `Resource #${nextNum}`,
@@ -247,7 +283,8 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
 
   const handleDuplicate = async (resource: ResourceDocument) => {
     setStatusFeedback(null);
-    const nextNum = calculateNextNumber(resources);
+    const effectiveHwm = isDevPreview ? readDevHwm(resources) : sequenceHwm;
+    const nextNum = getNextAvailableResourceNumber(resources, effectiveHwm);
     const baseSlug = `${resource.slug}-copy-${nextNum}`;
     const duplicated: ResourceDocument = {
       ...resource,
@@ -503,6 +540,8 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
       } else {
         const newDocId = `res-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
         savedDoc = { ...doc, id: newDocId };
+        advanceDevHwm(savedDoc.resourceNumber);
+        setSequenceHwm(readDevHwm([...resources, savedDoc]));
         updatedList = [...resources, savedDoc];
       }
 
@@ -530,8 +569,12 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
           )
         : await createResource(doc);
 
-      const refreshed = await getAllResourcesForAdmin();
+      const [refreshed, updatedHwm] = await Promise.all([
+        getAllResourcesForAdmin(),
+        getResourceSequenceHighWaterMark(),
+      ]);
       setResources(refreshed);
+      setSequenceHwm((prev) => Math.max(prev, updatedHwm, parseInt(savedDoc.resourceNumber, 10) || 0));
       setSelectedResource(savedDoc);
       updateUrlParam(savedDoc.id || savedDoc.resourceNumber);
       const msg = savedDoc.published
@@ -594,7 +637,10 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
           resourceNumber: r.resourceNumber,
           title: r.title,
         }))}
-        defaultAutoNumber={calculateNextNumber(resources)}
+        defaultAutoNumber={getNextAvailableResourceNumber(
+          resources,
+          isDevPreview ? readDevHwm(resources) : sequenceHwm
+        )}
         existingSlugs={resources.map((r) => ({ number: r.resourceNumber, slug: r.slug }))}
         onSave={handleSaveEditor}
         onCancel={handleCancelEditor}

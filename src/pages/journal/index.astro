@@ -5,6 +5,8 @@ import { getPublicSiteConfig, getPublicJournalArticles } from '../../lib/cms/con
 
 const siteConfig = getPublicSiteConfig();
 const articles = getPublicJournalArticles().map((a) => ({
+  id: a.id,
+  legacyId: a.id,
   slug: a.slug,
   title: a.title,
   excerpt: a.excerpt,

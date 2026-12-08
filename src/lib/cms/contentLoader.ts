@@ -19,6 +19,10 @@ import {
   getJournalArticleBySlug as defaultGetJournalArticleBySlug,
   type JournalEntry,
 } from '../../data/journal.ts';
+import {
+  formatResourceRouteSlug,
+  formatJournalRouteSlug,
+} from '../../utils/resourceSearch.ts';
 import type { Resource } from '../../types/index.ts';
 import type {
   HomePageDocument,
@@ -403,35 +407,83 @@ export function getPublicResources(): Resource[] {
   return defaultGetAllPublishedResources();
 }
 
+export function getPublicResourceCanonicalSlug(res: Pick<Resource, 'resourceNumber' | 'id'>): string {
+  return (
+    formatResourceRouteSlug(res.resourceNumber) ||
+    formatResourceRouteSlug(res.id) ||
+    '01'
+  );
+}
+
 /**
- * Resolves a published resource by canonical ID or display number (e.g. "001", "015", "res-...").
+ * Resolves a published resource by canonical slug, display number, legacy doc ID, or title slug
+ * (e.g. "01", "1", "001", "res-...").
  */
 export function getPublicResourceByNumber(numberOrId: string): Resource | undefined {
   if (snapshot.resources && snapshot.resources.length > 0) {
     const raw = String(numberOrId || '').trim();
-    const padded = /^\d+$/.test(raw) && raw.length < 3 ? raw.padStart(3, '0') : raw;
-    const found = snapshot.resources.find(
-      (r) =>
-        r.published &&
-        r.status !== 'draft' &&
-        r.status !== 'archived' &&
-        (r.id === raw || r.resourceNumber === raw || r.resourceNumber === padded)
-    );
+    const padded3 = /^\d+$/.test(raw) && raw.length < 3 ? raw.padStart(3, '0') : raw;
+    const slug2 = formatResourceRouteSlug(raw);
+    const numericTarget = /^\d+$/.test(raw) ? parseInt(raw, 10) : NaN;
+
+    const found = snapshot.resources.find((r) => {
+      if (!r.published || r.status === 'draft' || r.status === 'archived') return false;
+      if (r.id === raw || r.resourceNumber === raw || r.resourceNumber === padded3) return true;
+      if (slug2 && formatResourceRouteSlug(r.resourceNumber) === slug2) return true;
+      if (r.slug && r.slug.toLowerCase() === raw.toLowerCase()) return true;
+      if (!Number.isNaN(numericTarget)) {
+        const parsed = parseInt(String(r.resourceNumber || ''), 10);
+        if (!Number.isNaN(parsed) && parsed === numericTarget) return true;
+      }
+      return false;
+    });
     return found ? mapDocToResource(found) : undefined;
   }
   return defaultGetPublishedResourceByNumber(numberOrId);
 }
 
 /**
- * Returns list of published route identifiers (canonical IDs plus display numbers) for static paths.
+ * Returns canonical resource routes + legacy alias slugs (e.g. "001", "res-...") for static generation.
+ */
+export function getAllPublicResourceRouteEntries(): Array<{
+  routeId: string;
+  canonicalSlug: string;
+  isCanonical: boolean;
+}> {
+  const entries = new Map<string, { routeId: string; canonicalSlug: string; isCanonical: boolean }>();
+
+  for (const r of getPublicResources()) {
+    const canonicalSlug = getPublicResourceCanonicalSlug(r);
+    entries.set(canonicalSlug, {
+      routeId: canonicalSlug,
+      canonicalSlug,
+      isCanonical: true,
+    });
+
+    if (r.resourceNumber && r.resourceNumber !== canonicalSlug && !entries.has(r.resourceNumber)) {
+      entries.set(r.resourceNumber, {
+        routeId: r.resourceNumber,
+        canonicalSlug,
+        isCanonical: false,
+      });
+    }
+    if (r.id && r.id !== canonicalSlug && !entries.has(r.id)) {
+      entries.set(r.id, {
+        routeId: r.id,
+        canonicalSlug,
+        isCanonical: false,
+      });
+    }
+  }
+
+  return Array.from(entries.values());
+}
+
+/**
+ * Returns list of published canonical route slugs for sitemap & static path generation.
  */
 export function getAllPublicResourceNumbers(): string[] {
-  const routes = new Set<string>();
-  for (const r of getPublicResources()) {
-    if (r.id) routes.add(r.id);
-    if (r.resourceNumber) routes.add(r.resourceNumber);
-  }
-  return Array.from(routes);
+  return getPublicResources().map((r) => getPublicResourceCanonicalSlug(r));
 }
 
 /**
@@ -444,9 +496,18 @@ export function getAdjacentPublicResources(currentNumberOrId: string): {
   const published = getPublicResources();
   const raw = String(currentNumberOrId || '').trim();
   const padded = /^\d+$/.test(raw) && raw.length < 3 ? raw.padStart(3, '0') : raw;
-  const currentIndex = published.findIndex(
-    (r) => r.id === raw || r.resourceNumber === raw || r.resourceNumber === padded
-  );
+  const slug2 = formatResourceRouteSlug(raw);
+  const numericTarget = /^\d+$/.test(raw) ? parseInt(raw, 10) : NaN;
+
+  const currentIndex = published.findIndex((r) => {
+    if (r.id === raw || r.resourceNumber === raw || r.resourceNumber === padded) return true;
+    if (slug2 && formatResourceRouteSlug(r.resourceNumber) === slug2) return true;
+    if (!Number.isNaN(numericTarget)) {
+      const parsed = parseInt(String(r.resourceNumber || ''), 10);
+      if (!Number.isNaN(parsed) && parsed === numericTarget) return true;
+    }
+    return false;
+  });
 
   if (currentIndex === -1) {
     return { prev: undefined, next: undefined };
@@ -462,16 +523,22 @@ export function getAdjacentPublicResources(currentNumberOrId: string): {
 }
 
 /**
- * Maps CMS JournalDocument to public JournalEntry format.
+ * Maps CMS JournalDocument to public JournalEntry format with permanent sequential ID ("01", "02", ...).
  */
-function mapDocToJournalEntry(doc: JournalDocument): JournalEntry {
+function mapDocToJournalEntry(doc: JournalDocument, fallbackIndex?: number): JournalEntry {
   const hasRichEditorHtml =
     !(doc.content?.sections?.length) ||
     (doc.updatedBy === 'aakashdas.photo@gmail.com' &&
       Boolean(doc.blocknoteHtml || doc.contentHtml));
 
+  const resolvedNumber =
+    formatJournalRouteSlug(doc.legacyId) ||
+    (doc.order && doc.order > 0 ? formatJournalRouteSlug(doc.order) : '') ||
+    (fallbackIndex !== undefined ? formatJournalRouteSlug(fallbackIndex + 1) : '') ||
+    '01';
+
   return {
-    id: doc.id || doc.slug,
+    id: resolvedNumber,
     slug: doc.slug,
     title: doc.title,
     category: doc.category,
@@ -491,6 +558,10 @@ function mapDocToJournalEntry(doc: JournalDocument): JournalEntry {
   };
 }
 
+export function getPublicJournalCanonicalSlug(article: Pick<JournalEntry, 'id' | 'slug'>): string {
+  return formatJournalRouteSlug(article.id) || article.slug;
+}
+
 /**
  * Returns all published journal articles, sorted by order or publishedAt.
  */
@@ -499,40 +570,79 @@ export function getPublicJournalArticles(): JournalEntry[] {
     return snapshot.journals
       .filter((j) => j.published && j.status !== 'draft')
       .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
-      .map(mapDocToJournalEntry);
+      .map((doc, idx) => mapDocToJournalEntry(doc, idx));
   }
   return defaultGetAllJournalArticles();
 }
 
 /**
- * Resolves a published journal article by slug.
+ * Resolves a published journal article by canonical number ("01", "1"), legacyId, or slug.
  */
-export function getPublicJournalArticleBySlug(slug: string): JournalEntry | undefined {
-  if (snapshot.journals && snapshot.journals.length > 0) {
-    const found = snapshot.journals.find(
-      (j) => j.published && j.status !== 'draft' && j.slug === slug
-    );
-    return found ? mapDocToJournalEntry(found) : undefined;
-  }
-  return defaultGetJournalArticleBySlug(slug);
+export function getPublicJournalArticleBySlug(slugOrNumber: string): JournalEntry | undefined {
+  const raw = String(slugOrNumber || '').trim();
+  if (!raw) return undefined;
+  const numSlug = formatJournalRouteSlug(raw);
+  const articles = getPublicJournalArticles();
+  return (
+    articles.find(
+      (a) =>
+        (numSlug && a.id === numSlug) ||
+        a.id === raw ||
+        a.slug.toLowerCase() === raw.toLowerCase()
+    ) || defaultGetJournalArticleBySlug(raw)
+  );
 }
 
 /**
- * Returns list of published journal slugs for static path generation.
+ * Returns canonical journal routes ("01", "02", ...) + legacy slug redirects.
+ */
+export function getAllPublicJournalRouteEntries(): Array<{
+  routeId: string;
+  canonicalSlug: string;
+  isCanonical: boolean;
+}> {
+  const entries = new Map<string, { routeId: string; canonicalSlug: string; isCanonical: boolean }>();
+  for (const a of getPublicJournalArticles()) {
+    const canonicalSlug = getPublicJournalCanonicalSlug(a);
+    entries.set(canonicalSlug, {
+      routeId: canonicalSlug,
+      canonicalSlug,
+      isCanonical: true,
+    });
+    if (a.slug && a.slug !== canonicalSlug && !entries.has(a.slug)) {
+      entries.set(a.slug, {
+        routeId: a.slug,
+        canonicalSlug,
+        isCanonical: false,
+      });
+    }
+  }
+  return Array.from(entries.values());
+}
+
+/**
+ * Returns list of canonical journal route numbers ("01", "02", ...) for static path generation.
  */
 export function getAllPublicJournalSlugs(): string[] {
-  return getPublicJournalArticles().map((a) => a.slug);
+  return getPublicJournalArticles().map((a) => getPublicJournalCanonicalSlug(a));
 }
 
 /**
  * Returns adjacent published journal articles.
  */
-export function getAdjacentPublicJournalArticles(slug: string): {
+export function getAdjacentPublicJournalArticles(slugOrNumber: string): {
   prev?: JournalEntry;
   next?: JournalEntry;
 } {
   const articles = getPublicJournalArticles();
-  const index = articles.findIndex((a) => a.slug === slug);
+  const raw = String(slugOrNumber || '').trim();
+  const numSlug = formatJournalRouteSlug(raw);
+  const index = articles.findIndex(
+    (a) =>
+      (numSlug && a.id === numSlug) ||
+      a.id === raw ||
+      a.slug.toLowerCase() === raw.toLowerCase()
+  );
   if (index === -1) return { prev: undefined, next: undefined };
 
   return {

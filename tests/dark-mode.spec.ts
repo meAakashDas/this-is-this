@@ -28,7 +28,7 @@ test.describe('Premium Light Mode & WCAG AA Verification', () => {
     { name: 'Homepage', path: '/' },
     { name: 'About Page', path: '/about' },
     { name: 'Resources Library', path: '/resources' },
-    { name: 'Resource Detail 001', path: '/resources/001' },
+    { name: 'Resource Detail 01', path: '/resources/01' },
     { name: 'Journal', path: '/journal' },
     { name: '404 Error Page', path: '/404' },
   ];
@@ -89,7 +89,7 @@ test.describe('Premium Light Mode & WCAG AA Verification', () => {
   });
 
   test('4. Typography contrast meets WCAG 2.2 AA in Light Mode', async ({ page }) => {
-    await page.goto('/resources/001');
+    await page.goto('/resources/01');
 
     const textColors = await page.evaluate(() => {
       const bodyBg = window.getComputedStyle(document.body).backgroundColor;

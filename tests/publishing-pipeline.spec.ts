@@ -83,14 +83,14 @@ test.describe('Public Website CMS Integration & Publishing Pipeline QA', () => {
   test('4. Resource 001 renders attachments and downloads, while 004 renders not-available state', async ({
     page,
   }) => {
-    // 001: Published
-    await page.goto('/resources/001', { waitUntil: 'load' });
+    // 001: Published -> canonical /resources/01
+    await page.goto('/resources/01', { waitUntil: 'load' });
     await expect(page.locator('h1')).toContainText('Starter Personal Budget Framework');
     await expect(page.locator('a:has-text("Download PDF")')).toBeVisible();
 
-    // 004: Draft
-    await page.goto('/resources/004', { waitUntil: 'load' });
-    await expect(page.locator('h1')).toContainText('Resource #004 Not Available');
+    // 004: Draft -> /resources/04 renders Not Available cleanly
+    await page.goto('/resources/04', { waitUntil: 'load' });
+    await expect(page.locator('h1')).toContainText('Resource #04 Not Available');
     await expect(page.locator('a:has-text("Download PDF")')).toHaveCount(0);
   });
 
@@ -105,9 +105,9 @@ test.describe('Public Website CMS Integration & Publishing Pipeline QA', () => {
     await expect(entries.first()).toContainText('Why I Believe in Learning in Public');
 
     // Click first article
-    await entries.first().locator('a').click();
+    await entries.first().locator('a').first().click();
     await page.waitForLoadState('load');
-    await expect(page).toHaveURL(/\/journal\/why-i-believe-in-learning-in-public/);
+    await expect(page).toHaveURL(/\/journal\/01\/?$/);
     await expect(page.locator('h1')).toContainText('Why I Believe in Learning in Public');
   });
 

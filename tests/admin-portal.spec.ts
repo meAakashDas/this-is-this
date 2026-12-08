@@ -27,9 +27,9 @@ test.describe('Admin Authentication & Portal Security QA', () => {
       '/',
       '/about',
       '/resources',
-      '/resources/001',
+      '/resources/01',
       '/journal',
-      '/journal/why-i-believe-in-learning-in-public',
+      '/journal/01',
     ];
 
     for (const route of publicRoutes) {

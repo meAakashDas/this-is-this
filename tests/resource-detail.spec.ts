@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { SiteConfig } from '../src/types/index';
-import { getPublicResources, getPublicSiteConfig } from '../src/lib/cms/contentLoader';
+import { getPublicResources, getPublicSiteConfig, getPublicResourceCanonicalSlug } from '../src/lib/cms/contentLoader';
 import { siteConfig as defaultSiteConfig } from '../src/data/siteConfig';
 import { normalizeResourceDocument } from '../src/utils/documentExport';
 import { extractYouTubeVideosFromBlocks } from '../src/utils/youtube';
@@ -8,6 +8,7 @@ import { extractYouTubeVideosFromBlocks } from '../src/utils/youtube';
 const siteConfig = { ...defaultSiteConfig, ...getPublicSiteConfig() } as SiteConfig;
 const publishedResources = getPublicResources();
 const firstResource = publishedResources[0];
+const firstResourceSlug = getPublicResourceCanonicalSlug(firstResource);
 const firstDoc = normalizeResourceDocument(firstResource, siteConfig);
 
 function getExpectedVideoIds(resource: any): string[] {
@@ -39,7 +40,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
       }
     });
 
-    await page.goto(`/resources/${firstResource.resourceNumber}`);
+    await page.goto(`/resources/${firstResourceSlug}`);
 
     // Title and SEO metadata (Browser title strictly "Aakash Das")
     await expect(page).toHaveTitle('Aakash Das');
@@ -78,7 +79,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
     page,
     request,
   }) => {
-    await page.goto(`/resources/${firstResource.resourceNumber}`);
+    await page.goto(`/resources/${firstResourceSlug}`);
 
     // Verify About Resource and Read Me sections are removed from page chrome
     await expect(page.locator('.about-resource-section')).toHaveCount(0);
@@ -148,7 +149,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
     page,
     request,
   }) => {
-    await page.goto(`/resources/${firstResource.resourceNumber}`);
+    await page.goto(`/resources/${firstResourceSlug}`);
 
     // 1. Verify Top Action Buttons below Date
     const topActions = page.locator('.resource-top-actions');
@@ -222,7 +223,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
   test('4. Redundant bottom sections are completely eliminated', async ({
     page,
   }) => {
-    await page.goto(`/resources/${firstResource.resourceNumber}`);
+    await page.goto(`/resources/${firstResourceSlug}`);
 
     const pageContent = (await page.content()) || '';
 
@@ -240,7 +241,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
   test('5. Rich educational content renders cleanly without broken markup', async ({
     page,
   }) => {
-    await page.goto(`/resources/${firstResource.resourceNumber}`);
+    await page.goto(`/resources/${firstResourceSlug}`);
 
     const mainContent = page.locator('.main-educational-content');
     await expect(mainContent).toBeVisible();
@@ -281,7 +282,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
 
     for (const res of resourcesWithVideo) {
       const expectedIds = getExpectedVideoIds(res);
-      await page.goto(`/resources/${res.resourceNumber}`);
+      await page.goto(`/resources/${getPublicResourceCanonicalSlug(res)}`);
 
       const facades = page.locator(
         '.written-content-section [data-youtube-facade], .video-section [data-youtube-facade]'
@@ -313,7 +314,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
   test('7. Next / Previous resource navigation is minimal and hides boundary links', async ({
     page,
   }) => {
-    await page.goto(`/resources/${firstResource.resourceNumber}`);
+    await page.goto(`/resources/${firstResourceSlug}`);
     const navFirst = page.locator('.resource-adjacent-nav');
     await expect(navFirst.locator('.adjacent-prev')).toHaveCount(0);
 
@@ -333,7 +334,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
 
       await nextLink.click();
       await page.waitForURL(
-        new RegExp(`/resources/(?:${nextRes.resourceNumber}|${nextRes.id || nextRes.resourceNumber})`)
+        new RegExp(`/resources/${getPublicResourceCanonicalSlug(nextRes)}(?:$|\\?)`)
       );
 
       const navNext = page.locator('.resource-adjacent-nav');
@@ -368,7 +369,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
     await page.setViewportSize({ width: 375, height: 667 });
 
     for (const res of publishedResources) {
-      await page.goto(`/resources/${res.resourceNumber}`);
+      await page.goto(`/resources/${getPublicResourceCanonicalSlug(res)}`);
 
       const scrollWidth = await page.evaluate(
         () => document.documentElement.scrollWidth

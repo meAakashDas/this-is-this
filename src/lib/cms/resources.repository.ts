@@ -8,6 +8,7 @@ import {
   query,
   where,
   orderBy,
+  runTransaction,
 } from 'firebase/firestore';
 import { getFirebaseFirestore, tryGetFirebaseFirestore } from '../firebase/index.ts';
 import { validateResource, validateResourceNumber } from './validation.ts';
@@ -33,6 +34,8 @@ import {
 } from '../../utils/blockNoteMigration.ts';
 
 const COLLECTION = 'resources';
+const COUNTERS_COLLECTION = 'siteSettings';
+const COUNTERS_DOC_ID = 'counters';
 
 /**
  * Schema-aware sanitizer for Firestore Resource documents.
@@ -338,11 +341,33 @@ function generateImmutableResourceDocId(): string {
 }
 
 /**
- * Computes the next sequential positive integer resource number padded to at least 3 digits.
+ * Reads the persisted monotonic resource sequence high-water mark from Firestore.
  */
-export function getNextAvailableResourceNumber(resources: ResourceDocument[]): string {
+export async function getResourceSequenceHighWaterMark(): Promise<number> {
+  const db = tryGetFirebaseFirestore();
+  if (!db) return 0;
+  try {
+    const snap = await getDoc(doc(db, COUNTERS_COLLECTION, COUNTERS_DOC_ID));
+    if (snap.exists()) {
+      const val = Number(snap.data()?.lastResourceNumber || 0);
+      return Number.isFinite(val) && val > 0 ? val : 0;
+    }
+  } catch {
+    // Non-fatal fallback to scanning existing records
+  }
+  return 0;
+}
+
+/**
+ * Computes the next sequential positive integer resource number padded to at least 3 digits.
+ * Never reuses numbers below the monotonic high-water mark even after deletion.
+ */
+export function getNextAvailableResourceNumber(
+  resources: ResourceDocument[],
+  minHighWaterMark: number = 0
+): string {
   const used = new Set<number>();
-  let maxNum = 0;
+  let maxNum = Number.isFinite(minHighWaterMark) && minHighWaterMark > 0 ? minHighWaterMark : 0;
   for (const r of resources) {
     const parsed = parseInt(String(r.resourceNumber || ''), 10);
     if (!Number.isNaN(parsed) && parsed > 0) {
@@ -362,10 +387,11 @@ export function getNextAvailableResourceNumber(resources: ResourceDocument[]): s
  */
 async function assertUniqueResourceNumber(
   targetNumber: string,
-  excludeDocId?: string
+  excludeDocId?: string,
+  preloadedPool?: ResourceDocument[]
 ): Promise<void> {
   const targetInt = parseInt(targetNumber, 10);
-  const all = await getAllResourcesForAdmin();
+  const all = preloadedPool || (await getAllResourcesForAdmin());
   const conflict = all.find((r) => {
     const rDocId = r.id || r.resourceNumber;
     if (excludeDocId && rDocId === excludeDocId) return false;
@@ -379,9 +405,9 @@ async function assertUniqueResourceNumber(
 }
 
 /**
- * Creates a brand new resource document.
- * Generates an immutable Firestore document ID (never using the editable display number),
- * auto-assigns the next sequential resource number when omitted, and prevents duplicates.
+ * Creates a brand new resource document atomically using a Firestore transaction.
+ * Uses a monotonic sequence counter (`siteSettings/counters.lastResourceNumber`) so
+ * deleted resource numbers are never reused and concurrent creations serialize cleanly.
  */
 export async function createResource(
   data: Omit<ResourceDocument, 'id' | 'createdAt' | 'updatedAt'> & { id?: string },
@@ -389,12 +415,11 @@ export async function createResource(
 ): Promise<ResourceDocument> {
   const db = getFirebaseFirestore();
 
-  let resourceNumber: string;
+  const existingAll = await getAllResourcesForAdmin();
   const rawInput = data.resourceNumber ? String(data.resourceNumber).trim() : '';
-  if (!rawInput) {
-    const existingAll = await getAllResourcesForAdmin();
-    resourceNumber = getNextAvailableResourceNumber(existingAll);
-  } else {
+  let explicitNumber: string | null = null;
+
+  if (rawInput) {
     const numValidation = validateResourceNumber(rawInput);
     if (!numValidation.valid || !numValidation.value) {
       throw new CmsError(
@@ -402,49 +427,90 @@ export async function createResource(
         'VALIDATION_ERROR'
       );
     }
-    resourceNumber = numValidation.value;
+    explicitNumber = numValidation.value;
+    await assertUniqueResourceNumber(explicitNumber, undefined, existingAll);
   }
 
-  await assertUniqueResourceNumber(resourceNumber);
+  let maxExistingInt = 0;
+  const usedNumbers = new Set<number>();
+  for (const r of existingAll) {
+    const parsed = parseInt(String(r.resourceNumber || ''), 10);
+    if (!Number.isNaN(parsed) && parsed > 0) {
+      usedNumbers.add(parsed);
+      if (parsed > maxExistingInt) maxExistingInt = parsed;
+    }
+  }
 
-  // Never use the numeric display number as the Firestore document ID
+  // Never use the numeric display number as the immutable Firestore doc ID
   const explicitId = data.id && String(data.id).trim();
   const immutableDocId =
     explicitId && !/^\d+$/.test(explicitId) ? explicitId : generateImmutableResourceDocId();
 
-  // Ensure slug is unique across resources to prevent canonical collisions
-  const existingAllForSlug = await getAllResourcesForAdmin();
-  const baseSlug = (data.slug || `resource-${resourceNumber}`).trim().toLowerCase();
-  const slugConflict = existingAllForSlug.some(
-    (r) => (r.slug || '').toLowerCase() === baseSlug && (r.id || r.resourceNumber) !== immutableDocId
-  );
-  const resolvedSlug = slugConflict ? `${baseSlug}-${resourceNumber}` : baseSlug;
-
-  const now = new Date().toISOString();
-  const fullDoc: ResourceDocument = {
-    ...data,
-    id: immutableDocId,
-    resourceNumber,
-    slug: resolvedSlug,
-    coverImage: sanitizeAssetUrl(data.coverImage, '') || undefined,
-    downloadUrl: sanitizeAssetUrl(data.downloadUrl, '') || undefined,
-    pdfPreviewUrl: sanitizeAssetUrl(data.pdfPreviewUrl, '') || undefined,
-    docxUrl: sanitizeAssetUrl(data.docxUrl, '') || undefined,
-    attachments: (data.attachments || []).filter((a) => !a.url?.trim().toLowerCase().startsWith('blob:')),
-    createdAt: now,
-    updatedAt: now,
-    updatedBy: adminEmail,
-  };
-
-  const validated = validateResource(fullDoc);
+  const countersRef = doc(db, COUNTERS_COLLECTION, COUNTERS_DOC_ID);
+  const docRef = doc(db, COLLECTION, immutableDocId);
 
   try {
-    const docRef = doc(db, COLLECTION, immutableDocId);
-    await setDoc(docRef, sanitizeForFirestore(validated, immutableDocId));
+    const createdDoc = await runTransaction(db, async (tx) => {
+      const counterSnap = await tx.get(countersRef);
+      const currentHwm = counterSnap.exists()
+        ? Math.max(0, Number(counterSnap.data()?.lastResourceNumber || 0))
+        : 0;
+      const baseHwm = Math.max(currentHwm, maxExistingInt);
 
-    // Post-write concurrent creation guard: if two tabs raced on the same resourceNumber,
-    // deterministically keep the earliest record and roll back the loser.
-    const dupQuery = query(collection(db, COLLECTION), where('resourceNumber', '==', resourceNumber));
+      let assignedInt: number;
+      if (explicitNumber) {
+        assignedInt = parseInt(explicitNumber, 10);
+      } else {
+        assignedInt = baseHwm + 1;
+        while (usedNumbers.has(assignedInt)) {
+          assignedInt += 1;
+        }
+      }
+
+      const assignedNumber =
+        String(assignedInt).length < 3 ? String(assignedInt).padStart(3, '0') : String(assignedInt);
+      const nextHwm = Math.max(baseHwm, assignedInt);
+
+      const baseSlug = (data.slug || `resource-${assignedNumber}`).trim().toLowerCase();
+      const slugConflict = existingAll.some(
+        (r) => (r.slug || '').toLowerCase() === baseSlug && (r.id || r.resourceNumber) !== immutableDocId
+      );
+      const resolvedSlug = slugConflict ? `${baseSlug}-${assignedNumber}` : baseSlug;
+
+      const now = new Date().toISOString();
+      const fullDoc: ResourceDocument = {
+        ...data,
+        id: immutableDocId,
+        resourceNumber: assignedNumber,
+        slug: resolvedSlug,
+        coverImage: sanitizeAssetUrl(data.coverImage, '') || undefined,
+        downloadUrl: sanitizeAssetUrl(data.downloadUrl, '') || undefined,
+        pdfPreviewUrl: sanitizeAssetUrl(data.pdfPreviewUrl, '') || undefined,
+        docxUrl: sanitizeAssetUrl(data.docxUrl, '') || undefined,
+        attachments: (data.attachments || []).filter((a) => !a.url?.trim().toLowerCase().startsWith('blob:')),
+        createdAt: now,
+        updatedAt: now,
+        updatedBy: adminEmail,
+      };
+
+      const validated = validateResource(fullDoc);
+      tx.set(docRef, sanitizeForFirestore(validated, immutableDocId));
+      tx.set(
+        countersRef,
+        {
+          lastResourceNumber: nextHwm,
+          updatedAt: now,
+        },
+        { merge: true }
+      );
+      return validated;
+    });
+
+    // Post-write concurrent duplicate guard for explicit manual numbers across clients
+    const dupQuery = query(
+      collection(db, COLLECTION),
+      where('resourceNumber', '==', createdDoc.resourceNumber)
+    );
     const dupSnap = await getDocs(dupQuery);
     if (dupSnap.size > 1) {
       const sorted = [...dupSnap.docs].sort((a, b) => {
@@ -456,17 +522,17 @@ export async function createResource(
       if (sorted[0]?.id !== immutableDocId) {
         await deleteDoc(docRef).catch(() => {});
         throw new CmsConflictError(
-          `Resource number NO. ${resourceNumber} was claimed concurrently by another session. Please try again.`
+          `Resource number NO. ${createdDoc.resourceNumber} was claimed concurrently by another session. Please try again.`
         );
       }
     }
 
     clearLiveSyncCache('resources');
-    return validated;
+    return createdDoc;
   } catch (error) {
-    if (error instanceof CmsConflictError) throw error;
+    if (error instanceof CmsConflictError || error instanceof CmsError) throw error;
     const msg = error instanceof Error ? error.message : String(error);
-    throw new CmsError(`Failed to create resource #${resourceNumber}: ${msg}`, 'WRITE_FAILED');
+    throw new CmsError(`Failed to create resource: ${msg}`, 'WRITE_FAILED');
   }
 }
 
@@ -508,24 +574,8 @@ export async function updateResource(
   // Canonical document ID stays immutable forever (preserves URLs & bookmarks)
   const canonicalDocId = existing.id || existing.resourceNumber || trimmedId;
 
-  // Validate new display resourceNumber if provided
-  let targetResourceNumber = existing.resourceNumber;
-  const numberChanged =
-    'resourceNumber' in data &&
-    data.resourceNumber !== undefined &&
-    data.resourceNumber !== existing.resourceNumber;
-
-  if ('resourceNumber' in data && data.resourceNumber !== undefined) {
-    const numValidation = validateResourceNumber(String(data.resourceNumber));
-    if (!numValidation.valid || !numValidation.value) {
-      throw new CmsError(
-        numValidation.error || 'Resource number must be a positive integer.',
-        'VALIDATION_ERROR'
-      );
-    }
-    targetResourceNumber = numValidation.value;
-    await assertUniqueResourceNumber(targetResourceNumber, canonicalDocId);
-  }
+  // Permanent sequence number remains immutable once created so public URLs never break on edit
+  const targetResourceNumber = existing.resourceNumber;
 
   const now = new Date().toISOString();
   const rawAttachments = data.attachments !== undefined ? data.attachments : (existing.attachments || []);
@@ -567,21 +617,6 @@ export async function updateResource(
     // Write full sanitized document (since `merged` already preserves `existing` fields)
     // so removed fields like cleared pdfPreviewUrl/docxUrl are actually deleted in Firestore.
     await setDoc(docRef, sanitizeForFirestore(validated, canonicalDocId));
-
-    // Post-write duplicate number verification on number rename
-    if (numberChanged) {
-      const dupQuery = query(collection(db, COLLECTION), where('resourceNumber', '==', targetResourceNumber));
-      const dupSnap = await getDocs(dupQuery);
-      if (dupSnap.size > 1) {
-        const sorted = [...dupSnap.docs].sort((a, b) => a.id.localeCompare(b.id));
-        if (sorted[0]?.id !== canonicalDocId) {
-          await setDoc(docRef, sanitizeForFirestore(existing, canonicalDocId)).catch(() => {});
-          throw new CmsConflictError(
-            `Resource number NO. ${targetResourceNumber} was claimed concurrently by another resource.`
-          );
-        }
-      }
-    }
 
     clearLiveSyncCache('resources');
     return validated;

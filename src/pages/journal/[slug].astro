@@ -6,24 +6,42 @@ import JournalPaginationGlass from '../../components/glass/JournalPaginationGlas
 import {
   getPublicSiteConfig,
   getPublicJournalArticleBySlug,
-  getAllPublicJournalSlugs,
+  getAllPublicJournalRouteEntries,
   getAdjacentPublicJournalArticles,
 } from '../../lib/cms/contentLoader';
+import { getJournalPublicUrl } from '../../utils/resourceSearch';
 
 export function getStaticPaths() {
-  const slugs = getAllPublicJournalSlugs();
-  return slugs.map((slug) => ({
-    params: { slug },
+  const entries = getAllPublicJournalRouteEntries();
+  return entries.map((entry) => ({
+    params: { slug: entry.routeId },
+    props: {
+      canonicalSlug: entry.canonicalSlug,
+      isCanonicalRoute: entry.isCanonical,
+    },
   }));
 }
 
 const siteConfig = getPublicSiteConfig();
 const { slug } = Astro.params;
+const { canonicalSlug = slug || '01', isCanonicalRoute = true } = Astro.props as {
+  canonicalSlug?: string;
+  isCanonicalRoute?: boolean;
+};
+
 const article = slug ? getPublicJournalArticleBySlug(slug) : undefined;
 
 if (!article) {
   return Astro.redirect('/journal');
 }
+
+const canonicalRelativeUrl = getJournalPublicUrl({
+  id: article.id,
+  legacyId: article.id,
+  slug: article.slug,
+});
+const permanentUrl = `${siteConfig.url.replace(/\/+$/, '')}${canonicalRelativeUrl}`;
+const isLegacyRedirect = !isCanonicalRoute;
 
 const { prev, next } = slug
   ? getAdjacentPublicJournalArticles(slug)
@@ -32,69 +50,93 @@ const pageTitle = `${article.title} — Journal — ${siteConfig.name}`;
 const pageDesc = article.excerpt;
 ---
 
-<BaseLayout title={pageTitle} description={pageDesc} currentPath="/journal">
-  <article class="page-container journal-article-page max-w-[780px] mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 flex flex-col gap-10" data-journal-slug={slug}>
-    <!-- Back Navigation + Share Action -->
-    <nav class="article-nav-crumb flex items-center justify-between gap-3 flex-wrap" aria-label="Journal Navigation">
-      <GlassLinkButton
-        client:load
-        href="/journal"
-        label="Back to Journal"
-        size="md"
-        variant="secondary"
-        icon="arrow-left"
-        iconPosition="start"
-        linkClassName="journal-back-link"
-      />
-      <JournalShareGlass client:load title={article.title} />
-    </nav>
+{isLegacyRedirect ? (
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <title>{siteConfig.title || 'Aakash Das'}</title>
+      <link rel="canonical" href={permanentUrl} />
+      <meta name="robots" content="noindex" />
+      <meta http-equiv="refresh" content={`0;url=${canonicalRelativeUrl}`} />
+      <script is:inline define:vars={{ targetUrl: canonicalRelativeUrl }}>
+        window.location.replace(targetUrl);
+      </script>
+    </head>
+    <body>
+      <p>
+        Redirecting to <a href={canonicalRelativeUrl}>{canonicalRelativeUrl}</a>…
+      </p>
+    </body>
+  </html>
+) : (
+  <BaseLayout title={pageTitle} description={pageDesc} currentPath="/journal">
+    <article
+      class="page-container journal-article-page max-w-[780px] mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 flex flex-col gap-10"
+      data-journal-slug={article.slug}
+      data-journal-id={article.id || canonicalSlug}
+    >
+      <!-- Back Navigation + Share Action -->
+      <nav class="article-nav-crumb flex items-center justify-between gap-3 flex-wrap" aria-label="Journal Navigation">
+        <GlassLinkButton
+          client:load
+          href="/journal"
+          label="Back to Journal"
+          size="md"
+          variant="secondary"
+          icon="arrow-left"
+          iconPosition="start"
+          linkClassName="journal-back-link"
+        />
+        <JournalShareGlass client:load title={article.title} />
+      </nav>
 
-    <!-- Open Editorial Reading Column -->
-    <div class="flex flex-col">
-      <header class="article-header mb-8 sm:mb-10">
-        <h1 class="article-title type-h1 text-[var(--ink-primary)] m-0 text-balance leading-tight">
-          {article.title}
-        </h1>
-      </header>
+      <!-- Open Editorial Reading Column -->
+      <div class="flex flex-col">
+        <header class="article-header mb-8 sm:mb-10">
+          <h1 class="article-title type-h1 text-[var(--ink-primary)] m-0 text-balance leading-tight">
+            {article.title}
+          </h1>
+        </header>
 
-      <div class="article-content space-y-6">
-        {article.contentHtml ? (
-          <div class="journal-document-content editorial-prose" set:html={article.contentHtml} />
-        ) : (
-          <>
-            <p class="article-lead type-body-lg text-[var(--ink-primary)] leading-relaxed font-normal m-0 mb-6">
-              {article.content.lead}
-            </p>
+        <div class="article-content space-y-6">
+          {article.contentHtml ? (
+            <div class="journal-document-content editorial-prose" set:html={article.contentHtml} />
+          ) : (
+            <>
+              <p class="article-lead type-body-lg text-[var(--ink-primary)] leading-relaxed font-normal m-0 mb-6">
+                {article.content.lead}
+              </p>
 
-            {article.content.sections.map((section) => (
-              <section class="article-section flex flex-col gap-4 my-7 sm:my-8">
-                {section.heading && (
-                  <h2 class="section-heading type-h2 text-[var(--ink-primary)] m-0 pt-2">
-                    {section.heading}
-                  </h2>
-                )}
-                {section.paragraphs.map((para) => (
-                  <p class="article-paragraph type-body-md text-[var(--ink-secondary)] leading-relaxed m-0">
-                    {para}
-                  </p>
-                ))}
-                {section.quote && (
-                  <blockquote class="article-quote border-l-2 border-[var(--border-strong)] pl-5 py-1 my-5 text-[var(--ink-secondary)] font-normal type-body-md">
-                    "{section.quote}"
-                  </blockquote>
-                )}
-              </section>
-            ))}
-          </>
-        )}
+              {article.content.sections.map((section) => (
+                <section class="article-section flex flex-col gap-4 my-7 sm:my-8">
+                  {section.heading && (
+                    <h2 class="section-heading type-h2 text-[var(--ink-primary)] m-0 pt-2">
+                      {section.heading}
+                    </h2>
+                  )}
+                  {section.paragraphs.map((para) => (
+                    <p class="article-paragraph type-body-md text-[var(--ink-secondary)] leading-relaxed m-0">
+                      {para}
+                    </p>
+                  ))}
+                  {section.quote && (
+                    <blockquote class="article-quote border-l-2 border-[var(--border-strong)] pl-5 py-1 my-5 text-[var(--ink-secondary)] font-normal type-body-md">
+                      "{section.quote}"
+                    </blockquote>
+                  )}
+                </section>
+              ))}
+            </>
+          )}
+        </div>
       </div>
-    </div>
 
-    <!-- Adjacent Article Navigation (Prev / Next) -->
-    <JournalPaginationGlass
-      client:visible
-      prev={prev ? { slug: prev.slug, title: prev.title } : undefined}
-      next={next ? { slug: next.slug, title: next.title } : undefined}
-    />
-  </article>
-</BaseLayout>
+      <!-- Adjacent Article Navigation (Prev / Next) -->
+      <JournalPaginationGlass
+        client:visible
+        prev={prev ? { id: prev.id, legacyId: prev.id, slug: prev.slug, title: prev.title } : undefined}
+        next={next ? { id: next.id, legacyId: next.id, slug: next.slug, title: next.title } : undefined}
+      />
+    </article>
+  </BaseLayout>
+)}

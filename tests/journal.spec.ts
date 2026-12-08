@@ -84,7 +84,7 @@ test.describe('AakashDas.live — Editorial Journal QA', () => {
   test('3. Individual journal entry page renders with full content and back navigation', async ({
     page,
   }) => {
-    await page.goto('/journal/why-i-believe-in-learning-in-public');
+    await page.goto('/journal/01');
 
     // Check title
     const title = page.locator('h1.article-title');
@@ -180,7 +180,7 @@ test.describe('AakashDas.live — Editorial Journal QA', () => {
     await expect(h1).toBeVisible();
 
     // Check entry detail page responsiveness on mobile too
-    await page.goto('/journal/why-i-believe-in-learning-in-public');
+    await page.goto('/journal/01');
     const articleScrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     const articleClientWidth = await page.evaluate(() => document.documentElement.clientWidth);
     expect(articleScrollWidth).toBeLessThanOrEqual(articleClientWidth + 1);

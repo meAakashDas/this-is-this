@@ -9,7 +9,7 @@ const viewports = [
   { name: 'Small Mobile 360', width: 360, height: 780 },
 ];
 
-const routes = ['/', '/about', '/resources', '/resources/001', '/journal', '/journal/why-i-believe-in-learning-in-public', '/404'];
+const routes = ['/', '/about', '/resources', '/resources/01', '/journal', '/journal/01', '/404'];
 
 test.describe('Apple Editorial Minimal — Responsive Viewports & Dark Mode Audit', () => {
   test.setTimeout(30000);

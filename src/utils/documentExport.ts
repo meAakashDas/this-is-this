@@ -1,6 +1,7 @@
 import type { Resource, ContentBlock, SiteConfig } from '../types';
 import { htmlToContentBlocks } from './contentConverter.ts';
 import { blockNoteToContentBlocks, blockNoteToHtml } from './blockNoteMigration.ts';
+import { getResourcePublicUrl } from './resourceSearch.ts';
 import {
   extractVideoBlockInfo,
   extractYouTubeVideosFromBlocks,
@@ -103,7 +104,7 @@ export function normalizeResourceDocument(
 ): NormalizedResourceDocument {
   const baseUrl = siteConfig.url.replace(/\/+$/, '');
   const slug = getResourceSlug(resource.title);
-  const canonicalUrl = `${baseUrl}/resources/${resource.resourceNumber}`;
+  const canonicalUrl = `${baseUrl}${getResourcePublicUrl({ resourceNumber: resource.resourceNumber, id: resource.id })}`;
   const pdfFilename = getResourceExportFilename(resource.resourceNumber, resource.title, 'pdf');
   const docxFilename = getResourceExportFilename(resource.resourceNumber, resource.title, 'docx');
 
@@ -227,7 +228,7 @@ export function normalizeResourceDocument(
       website: baseUrl,
       socialLinks,
     },
-    canonicalUrl: `${baseUrl}/resources/${resource.resourceNumber}`,
+    canonicalUrl: `${baseUrl}${getResourcePublicUrl({ resourceNumber: resource.resourceNumber, id: resource.id })}`,
     slug,
     pdfFilename,
     docxFilename,

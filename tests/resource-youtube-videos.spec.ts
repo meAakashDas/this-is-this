@@ -277,8 +277,8 @@ test.describe('Resources Pipeline — End-to-End YouTube Video Verification', ()
     });
     page.on('pageerror', (err) => consoleErrors.push(err.message));
 
-    // Verify public Resource #001 (static snapshot or live Firestore) loads cleanly with zero errors
-    const response = await page.goto('/resources/001', { waitUntil: 'load' });
+    // Verify public Resource #01 (static snapshot or live Firestore) loads cleanly with zero errors
+    const response = await page.goto('/resources/01', { waitUntil: 'load' });
     expect(response?.status()).toBe(200);
 
     // Wait for inline or fallback YouTube facade in DOM, then verify click-to-load embed

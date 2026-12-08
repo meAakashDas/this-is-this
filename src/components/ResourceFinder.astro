@@ -87,7 +87,11 @@ const {
         return num === formatted || (/^\d+$/.test(num) && parseInt(num, 10) === targetInt);
       });
       if (match) {
-        window.location.href = '/resources/' + encodeURIComponent(match.id || match.resourceNumber);
+        var matchedInt = parseInt(String(match.resourceNumber || targetInt), 10);
+        var twoDigitSlug = isFinite(matchedInt) && matchedInt > 0
+          ? String(matchedInt).padStart(2, '0')
+          : formatted;
+        window.location.href = '/resources/' + encodeURIComponent(twoDigitSlug);
       } else if (statusEl) {
         statusEl.textContent = 'No published resource found for NO. ' + formatted + '. Please check the number and try again.';
         statusEl.style.display = 'block';

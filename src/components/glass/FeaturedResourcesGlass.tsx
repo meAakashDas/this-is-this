@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { getResponsiveGridClass } from '@/utils/gridLayout';
+import { getResourcePublicUrl } from '@/utils/resourceSearch';
 import { GlassSurfaceCard } from './GlassSurfaceCard';
 import { GlassLinkButton } from './GlassLinkButton';
 
@@ -17,14 +18,31 @@ interface FeaturedResourcesGlassProps {
 export const FeaturedResourcesGlass: React.FC<FeaturedResourcesGlassProps> = ({
   resources,
 }) => {
+  const [items, setItems] = useState<FeaturedResourceItem[]>(resources);
+
+  useEffect(() => {
+    setItems(resources);
+  }, [resources]);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<FeaturedResourceItem[]>).detail;
+      if (Array.isArray(detail)) {
+        setItems(detail);
+      }
+    };
+    window.addEventListener('risepaisa:featured-resources-updated', handler);
+    return () => window.removeEventListener('risepaisa:featured-resources-updated', handler);
+  }, []);
+
   return (
     <>
       <div
-        className={`featured-list ${getResponsiveGridClass(resources.length, 3)}`}
+        className={`featured-list ${getResponsiveGridClass(items.length, 3)}`}
         role="list"
       >
-        {resources.map((res) => {
-          const href = `/resources/${res.id || res.resourceNumber}`;
+        {items.map((res) => {
+          const href = getResourcePublicUrl({ id: res.id, resourceNumber: res.resourceNumber });
           return (
             <GlassSurfaceCard
               key={res.id || res.resourceNumber}

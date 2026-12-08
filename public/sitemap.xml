@@ -16,17 +16,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aakashdas.live/resources/001</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aakashdas.live/resources/002</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aakashdas.live/resources/003</loc>
+    <loc>https://aakashdas.live/resources/01</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -36,22 +26,22 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aakashdas.live/journal/why-i-believe-in-learning-in-public</loc>
+    <loc>https://aakashdas.live/journal/01</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aakashdas.live/journal/building-something-that-matters</loc>
+    <loc>https://aakashdas.live/journal/02</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aakashdas.live/journal/where-finance-meets-technology</loc>
+    <loc>https://aakashdas.live/journal/03</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aakashdas.live/journal/the-value-of-being-a-beginner</loc>
+    <loc>https://aakashdas.live/journal/04</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

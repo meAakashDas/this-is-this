@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { getPublicResources, getPublicJournalArticles } from '../src/lib/cms/contentLoader';
+import {
+  getPublicResources,
+  getPublicJournalArticles,
+  getPublicResourceCanonicalSlug,
+  getPublicJournalCanonicalSlug,
+} from '../src/lib/cms/contentLoader';
 
 /**
  * Production Verification Suite:
@@ -12,15 +17,15 @@ import { getPublicResources, getPublicJournalArticles } from '../src/lib/cms/con
 
 const publishedResources = getPublicResources();
 const publishedArticles = getPublicJournalArticles();
-const primaryResourceNumber = publishedResources[0]?.resourceNumber || '001';
+const primaryResourceSlug = publishedResources[0] ? getPublicResourceCanonicalSlug(publishedResources[0]) : '01';
 
 const PUBLIC_ROUTES = [
   '/',
   '/about',
   '/resources',
-  ...publishedResources.map((r) => `/resources/${r.resourceNumber}`),
+  ...publishedResources.map((r) => `/resources/${getPublicResourceCanonicalSlug(r)}`),
   '/journal',
-  ...(publishedArticles[0]?.slug ? [`/journal/${publishedArticles[0].slug}`] : []),
+  ...(publishedArticles[0] ? [`/journal/${getPublicJournalCanonicalSlug(publishedArticles[0])}`] : []),
 ];
 
 test.describe('RisePaisa Production Integrity & Synchronization QA', () => {
@@ -67,8 +72,8 @@ test.describe('RisePaisa Production Integrity & Synchronization QA', () => {
     expect(publishedResources.length).toBeGreaterThanOrEqual(1);
 
     for (const res of publishedResources) {
-      const id = res.resourceNumber;
-      await page.goto(`/resources/${id}`, { waitUntil: 'load' });
+      const slug = getPublicResourceCanonicalSlug(res);
+      await page.goto(`/resources/${slug}`, { waitUntil: 'load' });
       await page.waitForTimeout(1200);
 
       const assetUrls = await page.evaluate(() => {
@@ -87,7 +92,7 @@ test.describe('RisePaisa Production Integrity & Synchronization QA', () => {
         return Array.from(urls);
       });
 
-      expect(assetUrls.length, `Resource #${id} downloadable URLs`).toBeGreaterThanOrEqual(2);
+      expect(assetUrls.length, `Resource #${slug} downloadable URLs`).toBeGreaterThanOrEqual(2);
 
       for (const url of assetUrls) {
         const resAsset = await page.request.get(url);
@@ -119,7 +124,7 @@ test.describe('RisePaisa Production Integrity & Synchronization QA', () => {
   test('4. Client-side live sync updates DOM dynamically when Firestore resource response changes', async ({
     page,
   }) => {
-    await page.goto(`/resources/${primaryResourceNumber}`, { waitUntil: 'load' });
+    await page.goto(`/resources/${primaryResourceSlug}`, { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     const titleText = await page.locator('.resource-title').textContent();
     expect(titleText?.trim().length).toBeGreaterThan(5);

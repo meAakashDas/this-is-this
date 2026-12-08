@@ -336,25 +336,32 @@ test.describe('Simplified 2-Section Resource Editor QA', () => {
     await page.locator('aside button:has-text("Resources")').click();
     await expect(page.locator(`[data-resource-id="${customDocId}"]`)).toContainText('NO. 015');
 
-    // 4. Edit existing resource number (015 -> 20) while preserving immutable ID
+    // 4. Verify resource number is permanently locked on edit (URL stability across edits)
     await page.locator(`[data-resource-id="${customDocId}"] button:has-text("Edit")`).click();
     await expect(numInput).toHaveValue('015');
-    await numInput.fill('20');
-    await expect(page.locator('text=NO. 020').first()).toBeVisible();
+    await expect(numInput).toHaveAttribute('readonly', '');
+    await page.locator('#resource-heading-field').fill('Custom Fifteen Resource Edited');
     await page.locator('button:has-text("Save Draft")').click();
     await expect(
       page.locator('[role="status"]:has-text("saved as draft")').first()
     ).toBeVisible();
 
-    // Immutable doc ID stays identical across number edit
+    // Immutable doc ID stays identical across content edits
     expect(new URL(page.url()).searchParams.get('id')).toBe(customDocId);
 
-    // Reload editor directly, confirm NO. 020 persists, then return to list and confirm ResourceList
+    // Reload editor directly, confirm NO. 015 stays permanent, then test monotonic non-reuse after deletion
     await page.reload({ waitUntil: 'load' });
-    await expect(page.locator('#resource-number-field')).toHaveValue('020');
+    await expect(page.locator('#resource-number-field')).toHaveValue('015');
     await page.locator('button[title="Back to Resources"]').click();
-    await expect(page.locator(`[data-resource-id="${customDocId}"]`)).toContainText('NO. 020');
-    await expect(page.locator('text=NO. 015')).toHaveCount(0);
+    await expect(page.locator(`[data-resource-id="${customDocId}"]`)).toContainText('NO. 015');
+
+    // Delete NO. 015 and verify the next auto-assigned number advances monotonically (NO. 016, never reuses 015)
+    await page.locator(`button[aria-label="Delete Resource 015"]`).click();
+    await page.locator('button:has-text("Confirm Delete")').click();
+    await expect(page.locator(`[data-resource-id="${customDocId}"]`)).toHaveCount(0);
+    await page.locator('button:has-text("Create Resource")').click();
+    await expect(page.locator('#resource-number-field')).toHaveAttribute('placeholder', /Auto \(016\)/);
+    await page.locator('button:has-text("Cancel")').click();
   });
 
   test('9. Auto-generates real PDF and DOCX on save, updates contentVersion on Resource #003 edits, and preserves Resource #001 manual downloads alongside Download Resource Document', async ({
@@ -583,7 +590,7 @@ test.describe('Simplified 2-Section Resource Editor QA', () => {
     expect(pdfLatin).toContain('Resource #006');
     expect(pdfLatin).toContain('Downloadable Resources');
     expect(pdfLatin).toMatch(/IMG[- ]20260813[- ]WA0011/i);
-    expect(pdfLatin).toContain('https://aakashdas.live/resources/006#downloadable-resources');
+    expect(pdfLatin).toContain('https://aakashdas.live/resources/06#downloadable-resources');
     expect(pdfLatin).not.toContain('aakashdas.live/data:');
 
     const docxBuf = Buffer.from(created006.generatedDocx.url.split(',')[1], 'base64');
@@ -738,7 +745,7 @@ test.describe('Simplified 2-Section Resource Editor QA', () => {
       page.locator('[role="status"]:has-text("saved as draft")').first()
     ).toBeVisible({ timeout: 15000 });
 
-    // Verify Find Resources resolves published 007 & 015 by immutable doc ID, rejects draft 008 & 999, and opens 1 -> /resources/001
+    // Verify Find Resources resolves published 007 -> /resources/07, 015 -> /resources/15, rejects draft 008 & 999, and opens 1 -> /resources/01
     await page.goto('/resources', { waitUntil: 'load' });
     const searchInput = page.locator('.resources-search-wrap input[data-finder-input]');
     const findBtn = page.locator('.resources-search-wrap button[type="submit"]');
@@ -754,16 +761,16 @@ test.describe('Simplified 2-Section Resource Editor QA', () => {
 
     await searchInput.fill('7');
     await findBtn.click();
-    await page.waitForURL(new RegExp(`/resources/${created007.id}`), { timeout: 6000 });
+    await page.waitForURL(/\/resources\/07\/?$/, { timeout: 6000 });
 
     await page.goto('/resources', { waitUntil: 'load' });
     await page.locator('.resources-search-wrap input[data-finder-input]').fill('015');
     await page.locator('.resources-search-wrap button[type="submit"]').click();
-    await page.waitForURL(new RegExp(`/resources/${custom015.id}`), { timeout: 6000 });
+    await page.waitForURL(/\/resources\/15\/?$/, { timeout: 6000 });
 
     await page.goto('/resources', { waitUntil: 'load' });
     await page.locator('.resources-search-wrap input[data-finder-input]').fill('1');
     await page.locator('.resources-search-wrap button[type="submit"]').click();
-    await page.waitForURL(/\/resources\/001/, { timeout: 6000 });
+    await page.waitForURL(/\/resources\/01\/?$/, { timeout: 6000 });
   });
 });

@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { getPublicResources } from '../src/lib/cms/contentLoader';
+import { getPublicResources, getPublicResourceCanonicalSlug } from '../src/lib/cms/contentLoader';
 
 const publishedResources = getPublicResources();
 const primaryResource = publishedResources[0];
+const primarySlug = getPublicResourceCanonicalSlug(primaryResource);
 const lookupTarget = publishedResources[Math.min(1, publishedResources.length - 1)] || primaryResource;
 const lastResource = publishedResources[publishedResources.length - 1] || primaryResource;
 
@@ -11,9 +12,8 @@ function escapeRegex(str: string): string {
 }
 
 function resourceUrlRegex(res: { resourceNumber: string; id?: string }): RegExp {
-  const num = escapeRegex(res.resourceNumber);
-  const id = escapeRegex(res.id || res.resourceNumber);
-  return new RegExp(`/resources/(?:${num}|${id})`);
+  const slug = escapeRegex(getPublicResourceCanonicalSlug({ resourceNumber: res.resourceNumber, id: res.id || '' }));
+  return new RegExp(`/resources/${slug}/?$`);
 }
 
 test.describe('AakashDas.live — Simplified Resources Page QA', () => {
@@ -151,7 +151,7 @@ test.describe('AakashDas.live — Simplified Resources Page QA', () => {
   test('5. Primary resource route renders direct downloads and clean document preview without login', async ({
     page,
   }) => {
-    await page.goto(`/resources/${primaryResource.resourceNumber}`);
+    await page.goto(`/resources/${primarySlug}`);
 
     // Breadcrumb
     const breadcrumb = page.locator('.resource-nav-crumb');
@@ -230,7 +230,7 @@ test.describe('AakashDas.live — Simplified Resources Page QA', () => {
     );
     expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
 
-    await page.goto(`/resources/${primaryResource.resourceNumber}`);
+    await page.goto(`/resources/${primarySlug}`);
     scrollWidth = await page.evaluate(
       () => document.documentElement.scrollWidth
     );

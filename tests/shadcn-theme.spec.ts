@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Official shadcn/ui Theme & Dark Mode Verification', () => {
-  const routes = ['/', '/about', '/resources', '/resources/001', '/journal', '/journal/why-i-believe-in-learning-in-public', '/404'];
+  const routes = ['/', '/about', '/resources', '/resources/01', '/journal', '/journal/01', '/404'];
 
   test('Theme toggle button is present on desktop and toggles dark mode', async ({ page }) => {
     await page.goto('/');

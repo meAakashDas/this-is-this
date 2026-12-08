@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import { getResponsiveGridClass } from '@/utils/gridLayout';
+import { getResourcePublicUrl } from '@/utils/resourceSearch';
 import { GlassSurfaceCard } from './GlassSurfaceCard';
 import { GlassLinkButton } from './GlassLinkButton';
 
@@ -19,23 +20,40 @@ interface ResourcesLibraryGlassProps {
 export const ResourcesLibraryGlass: React.FC<ResourcesLibraryGlassProps> = ({
   resources,
 }) => {
+  const [items, setItems] = useState<ResourceCatalogItem[]>(resources);
+
+  useEffect(() => {
+    setItems(resources);
+  }, [resources]);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<ResourceCatalogItem[]>).detail;
+      if (Array.isArray(detail)) {
+        setItems(detail);
+      }
+    };
+    window.addEventListener('risepaisa:resources-updated', handler);
+    return () => window.removeEventListener('risepaisa:resources-updated', handler);
+  }, []);
+
   const categories = useMemo(() => {
     const unique = Array.from(
       new Set(
-        resources
+        items
           .map((r) => r.category?.trim())
           .filter((c): c is string => Boolean(c))
       )
     );
     return unique;
-  }, [resources]);
+  }, [items]);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const filtered = useMemo(() => {
-    if (selectedCategory === 'all' || categories.length <= 1) return resources;
-    return resources.filter((r) => r.category?.trim() === selectedCategory);
-  }, [resources, selectedCategory, categories.length]);
+    if (selectedCategory === 'all' || categories.length <= 1) return items;
+    return items.filter((r) => r.category?.trim() === selectedCategory);
+  }, [items, selectedCategory, categories.length]);
 
   const tabOptions = useMemo(
     () => [
@@ -45,7 +63,7 @@ export const ResourcesLibraryGlass: React.FC<ResourcesLibraryGlassProps> = ({
     [categories]
   );
 
-  if (resources.length === 0) {
+  if (items.length === 0) {
     return (
       <GlassSurfaceCard className="empty-resources-card p-12 text-center text-[var(--ink-muted)] type-body-md">
         <p className="empty-resources-text m-0">No resources published yet.</p>
@@ -72,7 +90,7 @@ export const ResourcesLibraryGlass: React.FC<ResourcesLibraryGlassProps> = ({
         role="list"
       >
         {filtered.map((res) => {
-          const href = `/resources/${res.id || res.resourceNumber}`;
+          const href = getResourcePublicUrl({ id: res.id, resourceNumber: res.resourceNumber });
           return (
             <GlassSurfaceCard
               key={res.id || res.resourceNumber}

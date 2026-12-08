@@ -8,6 +8,7 @@ import {
   query,
   where,
   orderBy,
+  runTransaction,
 } from 'firebase/firestore';
 import { getFirebaseFirestore, tryGetFirebaseFirestore } from '../firebase/index.ts';
 import { validateJournal, validateSlug } from './validation.ts';
@@ -28,6 +29,8 @@ import {
 } from '../../utils/blockNoteMigration.ts';
 
 const COLLECTION = 'journals';
+const COUNTERS_COLLECTION = 'siteSettings';
+const COUNTERS_DOC_ID = 'counters';
 
 /**
  * Sanitizes journal document data for Firestore by converting nested arrays
@@ -322,7 +325,7 @@ export async function getJournalById(id: string): Promise<JournalDocument | null
 }
 
 /**
- * Creates a new journal article document in Firestore.
+ * Creates a new journal article document in Firestore atomically with a monotonic 2-digit legacyId ("01", "02"...).
  */
 export async function createJournal(
   data: Omit<JournalDocument, 'id' | 'createdAt' | 'updatedAt'>,
@@ -336,30 +339,67 @@ export async function createJournal(
   }
   const slug = slugValidation.value;
 
-  const existing = await getJournalBySlug(slug);
-  if (existing) {
+  const existingAll = await getAllJournalsForAdmin();
+  if (existingAll.some((j) => j.slug === slug || j.id === slug)) {
     throw new CmsConflictError(`Journal article with slug "${slug}" already exists.`);
   }
 
-  const now = new Date().toISOString();
-  const fullDoc: JournalDocument = {
-    ...data,
-    id: slug,
-    slug,
-    coverImage: sanitizeAssetUrl(data.coverImage, '') || undefined,
-    createdAt: now,
-    updatedAt: now,
-    updatedBy: adminEmail,
-  };
+  let maxExistingNum = 0;
+  const usedNums = new Set<number>();
+  for (const j of existingAll) {
+    const parsed = parseInt(String(j.legacyId || j.order || ''), 10);
+    if (!Number.isNaN(parsed) && parsed > 0) {
+      usedNums.add(parsed);
+      if (parsed > maxExistingNum) maxExistingNum = parsed;
+    }
+  }
 
-  const validated = validateJournal(fullDoc);
+  const countersRef = doc(db, COUNTERS_COLLECTION, COUNTERS_DOC_ID);
+  const docRef = doc(db, COLLECTION, slug);
 
   try {
-    const docRef = doc(db, COLLECTION, slug);
-    await setDoc(docRef, sanitizeForFirestore(validated));
+    const validated = await runTransaction(db, async (tx) => {
+      const counterSnap = await tx.get(countersRef);
+      const currentHwm = counterSnap.exists()
+        ? Math.max(0, Number(counterSnap.data()?.lastJournalNumber || 0))
+        : 0;
+      const baseHwm = Math.max(currentHwm, maxExistingNum);
+
+      let assignedInt = baseHwm + 1;
+      while (usedNums.has(assignedInt)) {
+        assignedInt += 1;
+      }
+      const assignedLegacyId = String(assignedInt).padStart(2, '0');
+      const now = new Date().toISOString();
+
+      const fullDoc: JournalDocument = {
+        ...data,
+        id: slug,
+        slug,
+        legacyId: data.legacyId || assignedLegacyId,
+        coverImage: sanitizeAssetUrl(data.coverImage, '') || undefined,
+        createdAt: now,
+        updatedAt: now,
+        updatedBy: adminEmail,
+      };
+
+      const validDoc = validateJournal(fullDoc);
+      tx.set(docRef, sanitizeForFirestore(validDoc));
+      tx.set(
+        countersRef,
+        {
+          lastJournalNumber: Math.max(baseHwm, parseInt(String(validDoc.legacyId || assignedInt), 10) || assignedInt),
+          updatedAt: now,
+        },
+        { merge: true }
+      );
+      return validDoc;
+    });
+
     clearLiveSyncCache('journals');
     return validated;
   } catch (error) {
+    if (error instanceof CmsConflictError || error instanceof CmsError) throw error;
     const msg = error instanceof Error ? error.message : String(error);
     throw new CmsError(`Failed to create journal article "${slug}": ${msg}`, 'WRITE_FAILED');
   }
@@ -416,6 +456,7 @@ export async function updateJournal(
     ...data,
     id: finalDocId,
     slug: targetSlug,
+    legacyId: existing.legacyId || data.legacyId,
     coverImage: sanitizeAssetUrl(
       'coverImage' in data ? data.coverImage : existing.coverImage,
       ''

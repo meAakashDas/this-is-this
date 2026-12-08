@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { getPublicResources, getPublicHomePage } from '../src/lib/cms/contentLoader';
+import { getPublicResources, getPublicHomePage, getPublicResourceCanonicalSlug } from '../src/lib/cms/contentLoader';
 
 const publishedResources = getPublicResources();
 const homePage = getPublicHomePage();
@@ -168,9 +168,9 @@ test.describe('AakashDas.live — Simplified Homepage QA', () => {
 
     // Enter valid primary resource number and submit
     const primaryNum = primaryResource?.resourceNumber || '001';
-    const primaryId = primaryResource?.id || primaryNum;
+    const canonicalSlug = primaryResource ? getPublicResourceCanonicalSlug(primaryResource) : '01';
     const expectedUrlRegex = new RegExp(
-      `/resources/(?:${escapeRegex(primaryNum)}|${escapeRegex(primaryId)})`
+      `/resources/${escapeRegex(canonicalSlug)}/?$`
     );
     await input.fill(primaryNum);
     await submitBtn.click();

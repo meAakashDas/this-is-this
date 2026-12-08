@@ -19,6 +19,7 @@ import {
 import { sanitizeAssetUrl } from '../../../lib/cms/sanitize.ts';
 import { isMeaningfulDescription } from '../../../utils/documentExport.ts';
 import { validateAndFormatResourceNumber } from '../../../utils/resourceValidation.ts';
+import { getResourcePublicUrl } from '../../../utils/resourceSearch.ts';
 
 const BlockNoteEditor = lazy(() =>
   import('./BlockNoteEditor.tsx').then((m) => ({ default: m.BlockNoteEditor }))
@@ -361,6 +362,9 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
       const persisted =
         (await onSave(doc, { expectedUpdatedAt: lastKnownUpdatedAtRef.current })) || doc;
       lastKnownUpdatedAtRef.current = persisted.updatedAt;
+      if (persisted.resourceNumber && persisted.resourceNumber !== resolvedNumber) {
+        resolvedNumber = persisted.resourceNumber;
+      }
 
       if (saveSequenceRef.current !== currentSeq) return;
 
@@ -538,6 +542,9 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
             <span className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-text)] shrink-0">
               NO. {resourceNumber}
             </span>
+            <span className="hidden sm:inline-flex text-[11px] font-mono text-[var(--ink-muted)] px-2 py-0.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-hairline)] shrink-0">
+              {getResourcePublicUrl({ resourceNumber })}
+            </span>
             <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)] m-0 truncate">
               {displayTitle}
             </h2>
@@ -564,7 +571,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
               htmlFor="resource-number-field"
               className="text-xs font-medium text-muted-foreground whitespace-nowrap"
             >
-              Resource Number
+              {isNewRecord ? 'Resource Number' : 'Permanent Number'}
             </label>
             <input
               id="resource-number-field"
@@ -573,8 +580,11 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
               max={999999}
               step={1}
               inputMode="numeric"
+              readOnly={!isNewRecord}
+              disabled={!isNewRecord}
               value={numberInput}
               onChange={(e) => {
+                if (!isNewRecord) return;
                 setNumberInput(e.target.value);
                 setIsDirty(true);
                 setErrorMsg(null);
@@ -582,7 +592,16 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
               }}
               placeholder={isNewRecord ? `Auto (${fallbackAutoNumber})` : 'Number'}
               aria-label="Resource Number"
-              className="w-28 sm:w-24 px-2.5 py-1.5 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
+              title={
+                isNewRecord
+                  ? 'Leave empty to auto-assign next sequential number'
+                  : `Permanent resource number locked (${getResourcePublicUrl({ resourceNumber })})`
+              }
+              className={`w-28 sm:w-24 px-2.5 py-1.5 text-[13px] rounded-[8px] border border-[var(--border-input)] text-[var(--ink-primary)] ${
+                isNewRecord
+                  ? 'bg-[var(--bg-elevated)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]'
+                  : 'bg-[var(--bg-surface)] text-[var(--ink-muted)] cursor-not-allowed opacity-85'
+              }`}
             />
           </div>
 

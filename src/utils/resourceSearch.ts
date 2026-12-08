@@ -82,9 +82,71 @@ export function isPublishedResourceEntry(entry: SearchableResourceEntry | null |
   );
 }
 
+/**
+ * Formats a resource identifier into a clean, canonical 2-digit+ sequence slug.
+ * Examples:
+ *   1 / '01' / '001'   -> '01'
+ *   2 / '02' / '002'   -> '02'
+ *   10 / '010'         -> '10'
+ *   25 / '025'         -> '25'
+ *   100                -> '100'
+ */
+export function formatResourceRouteSlug(raw: unknown): string {
+  if (raw === null || raw === undefined) return '';
+  const trimmed = String(raw).trim();
+  if (!trimmed) return '';
+  if (/^\d+$/.test(trimmed)) {
+    const num = parseInt(trimmed, 10);
+    if (Number.isFinite(num) && num > 0) {
+      return String(num).padStart(2, '0');
+    }
+  }
+  return trimmed.toLowerCase();
+}
+
 export function getResourcePublicUrl(entry: SearchableResourceEntry): string {
-  const routeId = String(entry.id || normalizeResourceNumberString(entry.resourceNumber)).trim();
+  const numericSlug = formatResourceRouteSlug(entry.resourceNumber);
+  if (numericSlug && /^\d+$/.test(numericSlug)) {
+    return `/resources/${numericSlug}`;
+  }
+  const fallbackId = entry.id ? String(entry.id).trim() : '';
+  if (/^\d+$/.test(fallbackId)) {
+    return `/resources/${formatResourceRouteSlug(fallbackId)}`;
+  }
+  const routeId = (numericSlug || fallbackId || '01').toLowerCase();
   return `/resources/${encodeURIComponent(routeId)}`;
+}
+
+export interface SearchableJournalEntry {
+  id?: string;
+  legacyId?: string | number | null;
+  slug?: string;
+  order?: number;
+}
+
+export function formatJournalRouteSlug(raw: unknown): string {
+  if (raw === null || raw === undefined) return '';
+  const trimmed = String(raw).trim();
+  if (!trimmed) return '';
+  if (/^\d+$/.test(trimmed)) {
+    const num = parseInt(trimmed, 10);
+    if (Number.isFinite(num) && num > 0) {
+      return String(num).padStart(2, '0');
+    }
+  }
+  return '';
+}
+
+export function getJournalPublicUrl(entry: SearchableJournalEntry): string {
+  const numSlug =
+    formatJournalRouteSlug(entry.legacyId) ||
+    formatJournalRouteSlug(entry.id) ||
+    (entry.order && entry.order > 0 ? formatJournalRouteSlug(entry.order) : '');
+  if (numSlug) {
+    return `/journal/${numSlug}`;
+  }
+  const slug = String(entry.slug || entry.id || '').trim().toLowerCase();
+  return slug ? `/journal/${encodeURIComponent(slug)}` : '/journal';
 }
 
 export function findPublishedResourceByNumber<T extends SearchableResourceEntry>(

@@ -7,6 +7,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { GlassTabs } from '../../liquid-glass/glass-tabs';
+import { getJournalPublicUrl } from '../../../utils/resourceSearch.ts';
 import type { JournalDocument } from '../../../types/cms/journal.ts';
 
 interface JournalPreviewProps {
@@ -18,7 +19,13 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
   const [viewMode, setViewMode] = useState<'detail' | 'card'>('detail');
 
   const title = article.title || 'Untitled Journal Article';
-  const slug = article.slug || 'untitled-article';
+  const publicPath = getJournalPublicUrl({
+    id: article.id,
+    legacyId: article.legacyId,
+    slug: article.slug || '01',
+    order: article.order,
+  });
+  const slug = publicPath.replace(/^\/journal\//, '');
   const excerpt =
     article.excerpt ||
     'A thoughtful exploration of personal finance, systems, and practical execution...';

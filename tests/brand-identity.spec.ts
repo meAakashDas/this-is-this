@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { getPublicResources, getPublicJournalArticles } from '../src/lib/cms/contentLoader';
+import {
+  getPublicResources,
+  getPublicJournalArticles,
+  getPublicResourceCanonicalSlug,
+  getPublicJournalCanonicalSlug,
+} from '../src/lib/cms/contentLoader';
 
 const publishedResources = getPublicResources();
 const publishedArticles = getPublicJournalArticles();
@@ -9,18 +14,13 @@ test.describe('Brand Identity — Favicon, Browser Title & URL Architecture', ()
     { path: '/', name: 'Homepage' },
     { path: '/about', name: 'About' },
     { path: '/resources', name: 'Resources' },
-    ...publishedResources.flatMap((res) => {
-      const entries = [
-        { path: `/resources/${res.resourceNumber}`, name: `Resource Detail ${res.resourceNumber}` },
-      ];
-      if (res.id && res.id !== res.resourceNumber) {
-        entries.push({ path: `/resources/${res.id}`, name: `Resource Canonical ${res.id}` });
-      }
-      return entries;
-    }),
+    ...publishedResources.map((res) => ({
+      path: `/resources/${getPublicResourceCanonicalSlug(res)}`,
+      name: `Resource Detail ${getPublicResourceCanonicalSlug(res)}`,
+    })),
     { path: '/journal', name: 'Journal' },
-    ...(publishedArticles[0]?.slug
-      ? [{ path: `/journal/${publishedArticles[0].slug}`, name: 'Journal Article' }]
+    ...(publishedArticles[0]
+      ? [{ path: `/journal/${getPublicJournalCanonicalSlug(publishedArticles[0])}`, name: 'Journal Article' }]
       : []),
     { path: '/404', name: '404 Page' },
   ];
@@ -96,6 +96,29 @@ test.describe('Brand Identity — Favicon, Browser Title & URL Architecture', ()
       expect(res.status(), `Asset ${asset} should return HTTP 200`).toBe(200);
       const body = await res.body();
       expect(body.length).toBeGreaterThan(0);
+    }
+  });
+
+  test('Legacy resource & journal URLs redirect cleanly to short canonical paths and zero res-* links appear publicly', async ({
+    page,
+  }) => {
+    await page.goto('/resources/001', { waitUntil: 'load' });
+    await page.waitForURL(/\/resources\/01\/?$/, { timeout: 8000 });
+
+    await page.goto('/resources/res-mwz5o5gj-7i0gn', { waitUntil: 'load' });
+    await page.waitForURL(/\/resources\/01\/?$/, { timeout: 8000 });
+
+    await page.goto('/journal/why-i-believe-in-learning-in-public', { waitUntil: 'load' });
+    await page.waitForURL(/\/journal\/01\/?$/, { timeout: 8000 });
+
+    for (const checkRoute of ['/', '/resources', '/resources/01', '/journal', '/journal/01']) {
+      await page.goto(checkRoute, { waitUntil: 'load' });
+      const badLinks = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('a[href]'))
+          .map((a) => a.getAttribute('href') || '')
+          .filter((href) => /\/resources\/res-/i.test(href))
+      );
+      expect(badLinks, `Public route ${checkRoute} must never expose random DB IDs in links`).toEqual([]);
     }
   });
 });

@@ -11,6 +11,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { GlassTabs } from '../../liquid-glass/glass-tabs';
+import { getResourcePublicUrl } from '../../../utils/resourceSearch.ts';
 import type { ResourceDocument } from '../../../types/cms/resource.ts';
 
 interface ResourcePreviewProps {
@@ -84,7 +85,7 @@ export const ResourcePreview: React.FC<ResourcePreviewProps> = ({ resource }) =>
             </div>
             <div className="text-[11px] font-mono text-[var(--ink-muted)] bg-[var(--bg-elevated)] px-4 py-0.5 rounded-md border border-[var(--border-hairline)]">
               {viewMode === 'detail'
-                ? `aakashdas.live/resources/${num}`
+                ? `aakashdas.live${getResourcePublicUrl({ resourceNumber: num, id: resource.id })}`
                 : `aakashdas.live/resources`}
             </div>
             <div className="w-10"></div>

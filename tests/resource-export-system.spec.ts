@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import type { SiteConfig } from '../src/types/index';
-import { getPublicResources, getPublicSiteConfig } from '../src/lib/cms/contentLoader';
+import { getPublicResources, getPublicSiteConfig, getPublicResourceCanonicalSlug } from '../src/lib/cms/contentLoader';
 import { siteConfig as defaultSiteConfig } from '../src/data/siteConfig';
 import { normalizeResourceDocument } from '../src/utils/documentExport';
 import { extractYouTubeVideosFromBlocks } from '../src/utils/youtube';
@@ -37,11 +37,12 @@ test.describe('Resource Detail Page Export System — Complete Technical Verific
 
   for (const resource of publishedResources) {
     const doc = normalizeResourceDocument(resource, siteConfig);
+    const slug = getPublicResourceCanonicalSlug(resource);
     const expectedVideos = collectExpectedYouTubeVideos(resource, doc);
 
     test.describe(`Resource #${doc.resourceNumber}: "${doc.title}"`, () => {
       test('1. Detail page renders action buttons with dynamic, standard filenames', async ({ page }) => {
-        await page.goto(`/resources/${doc.resourceNumber}`);
+        await page.goto(`/resources/${slug}`);
 
         const topActions = page.locator('.resource-top-actions');
         await expect(topActions).toBeVisible();
@@ -65,7 +66,7 @@ test.describe('Resource Detail Page Export System — Complete Technical Verific
       });
 
       test('2. View as PDF embedded viewer renders the complete document', async ({ page }) => {
-        await page.goto(`/resources/${doc.resourceNumber}`);
+        await page.goto(`/resources/${slug}`);
 
         const previewSection = page.locator('#view-as-pdf');
         await expect(previewSection).toBeVisible();
@@ -171,7 +172,7 @@ test.describe('Resource Detail Page Export System — Complete Technical Verific
     for (const res of videoResources) {
       const doc = normalizeResourceDocument(res, siteConfig);
       const expectedVideos = collectExpectedYouTubeVideos(res, doc);
-      await page.goto(`/resources/${res.resourceNumber}`);
+      await page.goto(`/resources/${getPublicResourceCanonicalSlug(res)}`);
 
       const facades = page.locator(
         '.written-content-section [data-youtube-facade], .video-section [data-youtube-facade]'

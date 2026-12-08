@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useMemo, useCallback } from 'react';
 import {
   ArrowLeft,
   Save,
@@ -12,8 +12,11 @@ import type {
   JournalDocument,
   JournalStatus,
 } from '../../../types/cms/journal.ts';
-import { BlockNoteEditor } from '../resources/BlockNoteEditor.tsx';
 import { JournalPreview } from './JournalPreview.tsx';
+
+const BlockNoteEditor = lazy(() =>
+  import('../resources/BlockNoteEditor.tsx').then((m) => ({ default: m.BlockNoteEditor }))
+);
 import {
   calculateWordCount,
   calculateReadingTime,
@@ -373,13 +376,21 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
             className="w-full text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight bg-transparent text-foreground placeholder:text-muted-foreground/35 border-0 outline-none px-1 focus:ring-0 leading-tight"
           />
 
-          <BlockNoteEditor
-            initialBlocks={blocknoteJson}
-            onChange={handleBlockNoteChange}
-            resourceNumber={stableSlug}
-            uploadPrefix={`uploads/journal/${stableSlug}`}
-            isDevPreview={isDevPreview}
-          />
+          <Suspense
+            fallback={
+              <div className="min-h-[260px] rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-center text-xs text-[var(--ink-muted)]">
+                Loading article editor...
+              </div>
+            }
+          >
+            <BlockNoteEditor
+              initialBlocks={blocknoteJson}
+              onChange={handleBlockNoteChange}
+              resourceNumber={stableSlug}
+              uploadPrefix={`uploads/journal/${stableSlug}`}
+              isDevPreview={isDevPreview}
+            />
+          </Suspense>
         </section>
       )}
     </div>

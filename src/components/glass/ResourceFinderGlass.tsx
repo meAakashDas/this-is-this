@@ -1,7 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore, collection, getDocs, query, where } from 'firebase/firestore';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { GlassBadge } from '@/components/liquid-glass/glass-badge';
@@ -50,6 +48,8 @@ async function fetchLivePublishedIndex(): Promise<SearchableResourceEntry[] | nu
 
   inflightFetch = (async () => {
     try {
+      const [{ initializeApp, getApps, getApp }, { getFirestore, collection, getDocs, query, where }] =
+        await Promise.all([import('firebase/app'), import('firebase/firestore')]);
       const config = getFirebaseConfig();
       const app = getApps().length > 0 ? getApp() : initializeApp(config);
       const db = getFirestore(app);
@@ -112,9 +112,11 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
   const [feedback, setFeedback] = useState<{ message: string; type: 'error' | 'info' } | null>(null);
   const inputWrapperRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    void fetchLivePublishedIndex();
-  }, []);
+  const warmLiveIndex = () => {
+    if (!readLiveCachedResources()) {
+      void fetchLivePublishedIndex();
+    }
+  };
 
   const focusInput = () => {
     const el = document.getElementById(inputId) as HTMLInputElement | null;
@@ -218,6 +220,7 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
             shake
             value={value}
             onValueChange={(val) => handleInputChange(val)}
+            onFocus={warmLiveIndex}
             placeholder={placeholder}
             autoComplete="off"
             inputMode="numeric"

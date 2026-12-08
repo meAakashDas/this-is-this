@@ -6,10 +6,6 @@ import { ResourceEditor } from './ResourceEditor.tsx';
 import { ResourcePreview } from './ResourcePreview.tsx';
 import { cleanupObsoleteAttachmentBinary } from './AttachmentManager.tsx';
 import {
-  computeResourceContentVersion,
-  generateAndStoreResourceExports,
-} from '../../../utils/clientDocumentExport.ts';
-import {
   getAllResourcesForAdmin,
   getResourceByNumber,
   getResourceById,
@@ -303,6 +299,9 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
           updatedAt: new Date().toISOString(),
         };
         if (willPublish) {
+          const { computeResourceContentVersion, generateAndStoreResourceExports } = await import(
+            '../../../utils/clientDocumentExport.ts'
+          );
           const v = await computeResourceContentVersion(updatedResource);
           if (
             !updatedResource.generatedPdf?.url ||
@@ -326,6 +325,9 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
         );
       } else {
         if (willPublish) {
+          const { computeResourceContentVersion, generateAndStoreResourceExports } = await import(
+            '../../../utils/clientDocumentExport.ts'
+          );
           const fresh = (await getResourceById(targetId)) || resource;
           const v = await computeResourceContentVersion(fresh);
           const needsGen =

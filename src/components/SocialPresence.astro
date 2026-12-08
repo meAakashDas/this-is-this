@@ -28,7 +28,7 @@ const getDisplayName = (platform: string) => {
         </p>
       </div>
       {showEmail && (
-        <ContactCtaGlass client:load email={siteConfig.email} />
+        <ContactCtaGlass client:idle email={siteConfig.email} />
       )}
     </div>
 

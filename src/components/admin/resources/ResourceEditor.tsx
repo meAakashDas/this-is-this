@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from 'react';
+import React, { Suspense, lazy, useState, useCallback, useRef } from 'react';
 import {
   ArrowLeft,
   Save,
@@ -10,19 +10,18 @@ import {
   Loader2,
 } from 'lucide-react';
 import { AttachmentManager, cleanupObsoleteAttachmentBinary } from './AttachmentManager.tsx';
-import { BlockNoteEditor } from './BlockNoteEditor.tsx';
 import {
   legacyBlocksToBlockNote,
   blockNoteToHtml,
   blockNoteToContentBlocks,
 } from '../../../utils/blockNoteMigration.ts';
-import {
-  computeResourceContentVersion,
-  generateAndStoreResourceExports,
-} from '../../../utils/clientDocumentExport.ts';
 import { sanitizeAssetUrl } from '../../../lib/cms/sanitize.ts';
 import { isMeaningfulDescription } from '../../../utils/documentExport.ts';
 import { validateAndFormatResourceNumber } from '../../../utils/resourceValidation.ts';
+
+const BlockNoteEditor = lazy(() =>
+  import('./BlockNoteEditor.tsx').then((m) => ({ default: m.BlockNoteEditor }))
+);
 import type {
   ResourceDocument,
   CmsAttachment,
@@ -355,6 +354,9 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
       const deferPublishUntilExportsReady = targetStatus === 'published' && !wasAlreadyPublished;
       const initialSaveStatus: ResourceStatus = deferPublishUntilExportsReady ? 'draft' : targetStatus;
 
+      const { computeResourceContentVersion, generateAndStoreResourceExports } = await import(
+        '../../../utils/clientDocumentExport.ts'
+      );
       const doc = buildDocument(initialSaveStatus, resolvedNumber);
       const nextContentVersion = await computeResourceContentVersion(doc);
       doc.contentVersion = nextContentVersion;
@@ -744,12 +746,20 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
           </h3>
         </div>
 
-        <BlockNoteEditor
-          initialBlocks={blocknoteJson}
-          onChange={handleBlockNoteChange}
-          resourceNumber={resourceNumber}
-          isDevPreview={isDevPreview}
-        />
+        <Suspense
+          fallback={
+            <div className="min-h-[260px] rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-center text-xs text-[var(--ink-muted)]">
+              Loading document editor...
+            </div>
+          }
+        >
+          <BlockNoteEditor
+            initialBlocks={blocknoteJson}
+            onChange={handleBlockNoteChange}
+            resourceNumber={resourceNumber}
+            isDevPreview={isDevPreview}
+          />
+        </Suspense>
       </section>
     </div>
   );

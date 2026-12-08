@@ -139,8 +139,14 @@ const { currentPath = '/' } = Astro.props;
 
 <script>
   function setupHeader() {
+    const syncToggleLabel = (btn: HTMLButtonElement) => {
+      const isDark = document.documentElement.classList.contains('dark');
+      btn.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+    };
+
     const toggleBtns = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
     toggleBtns.forEach((btn) => {
+      syncToggleLabel(btn);
       if (btn.dataset.bound === 'true') return;
       btn.dataset.bound = 'true';
       btn.addEventListener('click', () => {
@@ -150,7 +156,7 @@ const { currentPath = '/' } = Astro.props;
         if (themeMeta) {
           themeMeta.setAttribute('content', isDark ? '#000000' : '#ffffff');
         }
-        btn.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+        syncToggleLabel(btn);
       });
     });
 

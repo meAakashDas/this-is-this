@@ -1,17 +1,41 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { useAdminAuth } from '../../lib/auth/useAdminAuth.ts';
 import { AdminLoginCard } from './AdminLoginCard.tsx';
 import { AdminHeader } from './AdminHeader.tsx';
 import { AdminSidebar, type AdminTab } from './AdminSidebar.tsx';
-import { ProfileEditor } from './profile/ProfileEditor.tsx';
-import { HomepageEditor } from './homepage/HomepageEditor.tsx';
-import { AboutEditor } from './about/AboutEditor.tsx';
-import { ResourcesManager } from './resources/ResourcesManager.tsx';
-import { JournalManager } from './journal/JournalManager.tsx';
-import { PublishingDashboard } from './publishing/PublishingDashboard.tsx';
-import { WebsiteSettingsEditor } from './settings/WebsiteSettingsEditor.tsx';
 import { GlassToaster } from '../liquid-glass/glass-toast';
 import { Loader2, Info } from 'lucide-react';
+
+const ProfileEditor = lazy(() =>
+  import('./profile/ProfileEditor.tsx').then((m) => ({ default: m.ProfileEditor }))
+);
+const HomepageEditor = lazy(() =>
+  import('./homepage/HomepageEditor.tsx').then((m) => ({ default: m.HomepageEditor }))
+);
+const AboutEditor = lazy(() =>
+  import('./about/AboutEditor.tsx').then((m) => ({ default: m.AboutEditor }))
+);
+const ResourcesManager = lazy(() =>
+  import('./resources/ResourcesManager.tsx').then((m) => ({ default: m.ResourcesManager }))
+);
+const JournalManager = lazy(() =>
+  import('./journal/JournalManager.tsx').then((m) => ({ default: m.JournalManager }))
+);
+const PublishingDashboard = lazy(() =>
+  import('./publishing/PublishingDashboard.tsx').then((m) => ({ default: m.PublishingDashboard }))
+);
+const WebsiteSettingsEditor = lazy(() =>
+  import('./settings/WebsiteSettingsEditor.tsx').then((m) => ({ default: m.WebsiteSettingsEditor }))
+);
+
+const AdminTabFallback = () => (
+  <div className="min-h-[320px] flex items-center justify-center text-[var(--ink-muted)]">
+    <div className="inline-flex items-center gap-2.5 text-[13px] font-medium">
+      <Loader2 className="w-4 h-4 animate-spin text-[var(--accent-text)]" />
+      <span>Loading workspace...</span>
+    </div>
+  </div>
+);
 
 const VALID_TABS: AdminTab[] = [
   'profile',
@@ -131,21 +155,23 @@ export const AdminPortal: React.FC = () => {
           />
 
           <section className="flex-1 w-full min-w-0" aria-label="Admin Content Pane">
-            {activeTab === 'homepage' ? (
-              <HomepageEditor isDevPreview={isDevPreview} />
-            ) : activeTab === 'about' ? (
-              <AboutEditor isDevPreview={isDevPreview} />
-            ) : activeTab === 'resources' ? (
-              <ResourcesManager isDevPreview={isDevPreview} />
-            ) : activeTab === 'journal' ? (
-              <JournalManager isDevPreview={isDevPreview} />
-            ) : activeTab === 'publishing' ? (
-              <PublishingDashboard isDevPreview={isDevPreview} />
-            ) : activeTab === 'settings' ? (
-              <WebsiteSettingsEditor isDevPreview={isDevPreview} />
-            ) : (
-              <ProfileEditor isDevPreview={isDevPreview} />
-            )}
+            <Suspense fallback={<AdminTabFallback />}>
+              {activeTab === 'homepage' ? (
+                <HomepageEditor isDevPreview={isDevPreview} />
+              ) : activeTab === 'about' ? (
+                <AboutEditor isDevPreview={isDevPreview} />
+              ) : activeTab === 'resources' ? (
+                <ResourcesManager isDevPreview={isDevPreview} />
+              ) : activeTab === 'journal' ? (
+                <JournalManager isDevPreview={isDevPreview} />
+              ) : activeTab === 'publishing' ? (
+                <PublishingDashboard isDevPreview={isDevPreview} />
+              ) : activeTab === 'settings' ? (
+                <WebsiteSettingsEditor isDevPreview={isDevPreview} />
+              ) : (
+                <ProfileEditor isDevPreview={isDevPreview} />
+              )}
+            </Suspense>
           </section>
         </div>
       </main>

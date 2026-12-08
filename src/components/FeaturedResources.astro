@@ -17,77 +17,59 @@ if (customIds && customIds.length > 0) {
   }
 }
 const displayedResources = allPublished.slice(0, customCount);
-
-const STICKER_ACCENTS = [
-  '#62aef0', // Sticker Sky
-  '#d6b6f6', // Sticker Purple
-  '#2a9d99', // Sticker Teal
-  '#ff64c8', // Sticker Pink
-  '#dd5b00', // Sticker Orange
-  '#1aae39', // Sticker Green
-];
 ---
 
 <section class="featured-resources-section" aria-labelledby="featured-resources-heading">
-  <div class="section-header mb-6 sm:mb-7">
-    <div class="header-split flex items-center justify-between gap-4 flex-wrap">
-      <div>
-        <h2 id="featured-resources-heading" class="section-title type-h1 text-foreground m-0">
-          {featuredHeading}
-        </h2>
-      </div>
+  <div class="section-header mb-7 sm:mb-8">
+    <div class="header-split flex items-baseline justify-between gap-4 flex-wrap">
+      <h2 id="featured-resources-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
+        {featuredHeading}
+      </h2>
       <a
         href="/resources"
-        class="view-all-link notion-btn-utility no-underline group"
+        class="view-all-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent-text)] hover:underline underline-offset-4 py-1 no-underline group"
       >
         <span>View all</span>
-        <Icon name="arrow-right" size={14} class="view-all-arrow text-[var(--notion-ink-muted)] transition-transform group-hover:translate-x-0.5" />
+        <Icon name="arrow-right" size={14} class="view-all-arrow transition-transform group-hover:translate-x-0.5" />
       </a>
     </div>
   </div>
 
-  <div class="featured-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
-    {displayedResources.map((res, idx) => {
-      const stickerColor = STICKER_ACCENTS[idx % STICKER_ACCENTS.length];
-      return (
-        <article
-          class="featured-card notion-feature-card-elevated group relative flex flex-col h-full overflow-hidden"
-          role="listitem"
-          data-featured-resource-number={res.resourceNumber}
-          data-featured-resource-id={res.id || res.resourceNumber}
+  <div class="featured-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" role="list">
+    {displayedResources.map((res) => (
+      <article
+        class="featured-card surface-card group relative flex flex-col h-full p-6"
+        role="listitem"
+        data-featured-resource-number={res.resourceNumber}
+        data-featured-resource-id={res.id || res.resourceNumber}
+      >
+        <a
+          href={`/resources/${res.id || res.resourceNumber}`}
+          class="featured-card-link flex flex-col flex-1 no-underline text-inherit"
+          aria-label={`Resource ${res.resourceNumber}: ${res.title}`}
         >
-          <!-- Decorative-only Notion sticker accent strip -->
-          <div class="h-1 w-12 rounded-full mb-4" style={`background-color: ${stickerColor};`} aria-hidden="true"></div>
+          <div class="card-meta-row flex items-center justify-between gap-2 mb-3.5">
+            <span class="res-num-badge badge-pill">
+              NO. {res.resourceNumber}
+            </span>
+          </div>
 
-          <a
-            href={`/resources/${res.id || res.resourceNumber}`}
-            class="featured-card-link flex flex-col flex-1 no-underline text-inherit"
-            aria-label={`Resource ${res.resourceNumber}: ${res.title}`}
-          >
-            <div class="card-meta-row flex items-center justify-between gap-2 mb-3">
-              <span class="res-num-badge notion-badge-pill bg-[var(--notion-canvas-soft)]">
-                NO. {res.resourceNumber}
-              </span>
-              <span class="notion-sticker-dot" style={`background-color: ${stickerColor};`} aria-hidden="true"></span>
-            </div>
+          <h3 class="card-title type-h3 text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2">
+            {res.title}
+          </h3>
 
-            <h3 class="card-title type-h3 text-foreground m-0 mb-2.5">
-              {res.title}
-            </h3>
+          <p class="card-desc type-body-sm text-[var(--ink-muted)] line-clamp-3 mb-6 flex-1 m-0 leading-relaxed">
+            {res.description}
+          </p>
 
-            <p class="card-desc type-body-md text-[var(--notion-ink-muted)] line-clamp-3 mb-5 flex-1 m-0">
-              {res.description}
-            </p>
-
-            <div class="card-footer flex items-center justify-end pt-3.5 mt-auto border-t border-border">
-              <span class="card-action inline-flex items-center gap-1.5 font-medium text-[#0075de] dark:text-[#5ca8f5] text-[15px] group-hover:translate-x-0.5 transition-transform">
-                <span>Open</span>
-                <Icon name="arrow-right" size={14} class="action-arrow" />
-              </span>
-            </div>
-          </a>
-        </article>
-      );
-    })}
+          <div class="card-footer flex items-center justify-end pt-4 mt-auto border-t border-[var(--border-hairline)]">
+            <span class="card-action inline-flex items-center gap-1.5 font-medium text-[var(--accent-text)] text-[14px] group-hover:translate-x-0.5 transition-transform">
+              <span>Open</span>
+              <Icon name="arrow-right" size={14} class="action-arrow" />
+            </span>
+          </div>
+        </a>
+      </article>
+    ))}
   </div>
 </section>

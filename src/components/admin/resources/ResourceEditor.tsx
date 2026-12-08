@@ -515,7 +515,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
   return (
     <div className="resource-editor-container space-y-6 max-w-5xl mx-auto">
       {isDevPreview && (
-        <div className="p-3.5 rounded-[12px] border border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] text-[13px] flex items-center justify-between">
+        <div className="p-3.5 rounded-[12px] border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)] text-[13px] flex items-center justify-between">
           <span>
             <strong>Development Preview Mode:</strong> Changes are stored locally in session preview until Google Sign-In.
           </span>
@@ -528,30 +528,30 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="p-2 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)] hover:text-[var(--notion-ink)] transition-colors shadow-[var(--shadow-notion-flat)] shrink-0 cursor-pointer"
+            className="p-2 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors shrink-0 cursor-pointer"
             title="Back to Resources"
             aria-label="Back to Resources"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div className="min-w-0 flex items-center gap-2.5 flex-wrap">
-            <span className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)] shrink-0">
+            <span className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-text)] shrink-0">
               NO. {resourceNumber}
             </span>
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground m-0 truncate">
+            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)] m-0 truncate">
               {displayTitle}
             </h2>
             <span
-              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+              className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
                 status === 'published'
-                  ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
-                  : 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
+                  ? 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)]'
+                  : 'border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]'
               }`}
             >
-              {status.toUpperCase()}
+              {status.charAt(0).toUpperCase() + status.slice(1)}
             </span>
             {isDirty && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] border border-[#dd5b00]/25">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--status-warning-bg)] text-[var(--status-warning)] border border-[var(--status-warning-border)]">
                 Unsaved changes
               </span>
             )}
@@ -582,7 +582,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
               }}
               placeholder={isNewRecord ? `Auto (${fallbackAutoNumber})` : 'Number'}
               aria-label="Resource Number"
-              className="w-28 sm:w-24 px-2.5 py-1.5 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-28 sm:w-24 px-2.5 py-1.5 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -590,7 +590,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
             type="button"
             disabled={isSaving || isAttachmentUploading}
             onClick={onCancel}
-            className="flex-1 sm:flex-initial notion-btn-utility justify-center px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50"
+            className="flex-1 sm:flex-initial btn-utility justify-center px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50"
           >
             Cancel
           </button>
@@ -599,7 +599,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
             type="button"
             disabled={isSaving || isAttachmentUploading}
             onClick={() => handleSave('draft')}
-            className="flex-1 sm:flex-initial notion-btn-utility inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="flex-1 sm:flex-initial btn-utility inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -613,7 +613,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
             type="button"
             disabled={isSaving || isAttachmentUploading}
             onClick={() => handleSave('published')}
-            className="flex-1 sm:flex-initial notion-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="flex-1 sm:flex-initial btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -627,7 +627,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
 
       {/* Save Feedback Banners */}
       {isSaving && savingStage && (
-        <div role="status" className="p-3 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink-muted)] text-[13px] flex items-center gap-2">
+        <div role="status" className="p-3 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)] text-[13px] flex items-center gap-2">
           <Loader2 className="w-3.5 h-3.5 animate-spin text-primary shrink-0" />
           <span>{savingStage}</span>
         </div>
@@ -639,14 +639,14 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
         </div>
       )}
       {successMsg && (
-        <div role="status" className="p-3.5 rounded-[12px] border border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80] text-[13px] flex items-center gap-2">
+        <div role="status" className="p-3.5 rounded-[12px] border border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)] text-[13px] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {/* Simple Resource Heading & Short Description (kept outside Section 1/2 structure) */}
-      <div className="resource-basic-fields grid grid-cols-1 gap-3.5 p-5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)]">
+      <div className="resource-basic-fields grid grid-cols-1 gap-3.5 p-5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)]">
         <div className="space-y-1.5">
           <label
             htmlFor="resource-heading-field"
@@ -666,7 +666,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
             }}
             placeholder={`e.g. Complete Guide to Personal Budgeting in Nepal (default: Resource #${resourceNumber})`}
             aria-label="Resource Heading"
-            className="w-full px-3 py-2 text-[15px] font-medium rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] placeholder:text-[var(--notion-ink-faint)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+            className="w-full px-3 py-2 text-[15px] font-medium rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
         </div>
 
@@ -689,7 +689,7 @@ export const ResourceEditor: React.FC<ResourceEditorProps> = ({
             }}
             placeholder="e.g. A practical guide to managing monthly income, expenses, savings and emergency funds in Nepal."
             aria-label="Short Description"
-            className="w-full px-3 py-2 text-[13px] sm:text-[14px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] placeholder:text-[var(--notion-ink-faint)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y"
+            className="w-full px-3 py-2 text-[13px] sm:text-[14px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] resize-y"
           />
         </div>
       </div>

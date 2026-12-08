@@ -1,0 +1,321 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Search } from 'lucide-react';
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { getFirestore, collection, getDocs, query, where } from 'firebase/firestore';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassInput } from '@/components/liquid-glass/glass-input';
+import { GlassBadge } from '@/components/liquid-glass/glass-badge';
+import { getFirebaseConfig } from '../../lib/firebase/config';
+import {
+  normalizeSearchNumber,
+  findPublishedResourceByNumber,
+  type SearchableResourceEntry,
+} from '../../utils/resourceSearch';
+
+interface ResourceFinderGlassProps {
+  idPrefix?: string;
+  badgeText?: string;
+  title?: string;
+  description?: string;
+  showSamples?: boolean;
+  minimal?: boolean;
+  placeholder?: string;
+  buttonLabel?: string;
+  showIconPrefix?: boolean;
+  staticIndex: SearchableResourceEntry[];
+}
+
+const FINDER_CACHE_KEY = 'risepaisa_live_resources';
+const FINDER_CACHE_TIME_KEY = 'risepaisa_live_timestamp';
+const FINDER_CACHE_TTL_MS = 10 * 1000;
+
+let inflightFetch: Promise<SearchableResourceEntry[] | null> | null = null;
+
+function readLiveCachedResources(): SearchableResourceEntry[] | null {
+  try {
+    const ts = sessionStorage.getItem(FINDER_CACHE_TIME_KEY);
+    if (!ts || Date.now() - parseInt(ts, 10) > FINDER_CACHE_TTL_MS) return null;
+    const raw = sessionStorage.getItem(FINDER_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLivePublishedIndex(): Promise<SearchableResourceEntry[] | null> {
+  const cached = readLiveCachedResources();
+  if (cached) return cached;
+  if (inflightFetch) return inflightFetch;
+
+  inflightFetch = (async () => {
+    try {
+      const config = getFirebaseConfig();
+      const app = getApps().length > 0 ? getApp() : initializeApp(config);
+      const db = getFirestore(app);
+      const q = query(collection(db, 'resources'), where('published', '==', true));
+      const timeoutPromise = new Promise<null>((resolve) =>
+        window.setTimeout(() => resolve(null), 3200)
+      );
+      const snap = await Promise.race([getDocs(q), timeoutPromise]);
+      if (!snap) return null;
+
+      const list: SearchableResourceEntry[] = snap.docs
+        .map((d) => {
+          const data = d.data() as Record<string, any>;
+          return {
+            id: d.id,
+            resourceNumber: data.resourceNumber,
+            title: data.title,
+            slug: data.slug,
+            published: data.published === true,
+            status: data.status,
+          };
+        })
+        .filter((r) => r.published === true && r.status !== 'draft' && r.status !== 'archived');
+
+      try {
+        sessionStorage.setItem(FINDER_CACHE_KEY, JSON.stringify(list));
+        sessionStorage.setItem(FINDER_CACHE_TIME_KEY, Date.now().toString());
+      } catch {
+        // ignore storage quota errors
+      }
+      return list;
+    } catch {
+      return null;
+    } finally {
+      inflightFetch = null;
+    }
+  })();
+
+  return inflightFetch;
+}
+
+export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
+  idPrefix = 'finder',
+  badgeText = 'Guide',
+  title = 'Find a resource by number',
+  description = 'Every study guide, spreadsheet, and note is assigned a permanent 3-digit identifier (e.g. 001). Enter a number below for direct access without an account or login.',
+  showSamples = true,
+  minimal = false,
+  placeholder = 'Enter resource number (e.g. 001)',
+  buttonLabel = 'Find Resource',
+  showIconPrefix = true,
+  staticIndex,
+}) => {
+  const formId = idPrefix === 'finder' ? 'resource-finder-form' : `${idPrefix}-form`;
+  const inputId = idPrefix === 'finder' ? 'resource-number-input' : `${idPrefix}-input`;
+  const submitBtnId = idPrefix === 'finder' ? 'finder-submit-btn' : `${idPrefix}-submit-btn`;
+  const statusId = idPrefix === 'finder' ? 'finder-status' : `${idPrefix}-status`;
+
+  const [value, setValue] = useState('');
+  const [feedback, setFeedback] = useState<{ message: string; type: 'error' | 'info' } | null>(null);
+  const inputWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    void fetchLivePublishedIndex();
+  }, []);
+
+  const focusInput = () => {
+    const el = document.getElementById(inputId) as HTMLInputElement | null;
+    el?.focus();
+  };
+
+  const resolveResourceMatch = async (rawInput: string) => {
+    const isDevPreview = (() => {
+      try {
+        return sessionStorage.getItem('aakashdas_dev_preview_active') === 'true';
+      } catch {
+        return false;
+      }
+    })();
+
+    if (isDevPreview) {
+      try {
+        const previewRaw = sessionStorage.getItem('aakashdas_cms_resources_preview');
+        if (previewRaw) {
+          const previewList = JSON.parse(previewRaw);
+          if (Array.isArray(previewList)) {
+            return findPublishedResourceByNumber(previewList, rawInput);
+          }
+        }
+      } catch {
+        // fall through
+      }
+    }
+
+    const liveList = await fetchLivePublishedIndex();
+    if (liveList !== null) {
+      return findPublishedResourceByNumber(liveList, rawInput);
+    }
+
+    return findPublishedResourceByNumber(staticIndex, rawInput);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setFeedback(null);
+
+    const domInput = document.getElementById(inputId) as HTMLInputElement | null;
+    const rawVal = domInput ? domInput.value : value;
+    const normalized = normalizeSearchNumber(rawVal);
+
+    if (!normalized.valid || !normalized.formatted) {
+      setFeedback({
+        message: normalized.error || 'Please enter a valid resource number (e.g. 001).',
+        type: 'error',
+      });
+      focusInput();
+      return;
+    }
+
+    const formatted = normalized.formatted;
+    setValue(formatted);
+    setFeedback({ message: `Looking up NO. ${formatted}...`, type: 'info' });
+
+    const match = await resolveResourceMatch(rawVal);
+    if (!match) {
+      setFeedback({
+        message: `No published resource found for NO. ${formatted}. Please check the number and try again.`,
+        type: 'error',
+      });
+      focusInput();
+      return;
+    }
+
+    setFeedback({ message: `Opening resource NO. ${match.formattedNumber}...`, type: 'info' });
+    window.location.href = match.url;
+  };
+
+  const handleInputChange = (nextVal: string) => {
+    setFeedback(null);
+    const sanitized = nextVal.replace(/[^0-9]/g, '');
+    setValue(sanitized);
+  };
+
+  const formContent = (
+    <form
+      id={formId}
+      className={minimal ? 'finder-minimal-form w-full' : 'finder-form flex flex-col gap-3'}
+      noValidate
+      data-finder-form
+      onSubmit={handleSubmit}
+    >
+      <div className="finder-search-box flex items-center gap-2.5 w-full">
+        <div ref={inputWrapperRef} className="relative flex-1 min-w-0">
+          <label htmlFor={inputId} className="sr-only">
+            Resource Number
+          </label>
+          <GlassInput
+            id={inputId}
+            name="resourceNumber"
+            type="text"
+            size="lg"
+            material="tinted"
+            start={showIconPrefix ? <Search aria-hidden="true" className="text-[var(--ink-muted)]" /> : undefined}
+            clearable
+            clearLabel="Clear resource number"
+            shake
+            value={value}
+            onValueChange={(val) => handleInputChange(val)}
+            placeholder={placeholder}
+            autoComplete="off"
+            inputMode="numeric"
+            maxLength={6}
+            pattern="[0-9]*"
+            aria-describedby={statusId}
+            required
+            className="w-full rounded-[12px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+            inputClassName="finder-search-input text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)]"
+            data-finder-input
+          />
+        </div>
+
+        <GlassButton
+          type="submit"
+          id={submitBtnId}
+          material="tinted"
+          size="lg"
+          aria-label={buttonLabel}
+          className="finder-search-btn btn btn-primary bg-[#0071e3] text-white hover:bg-[#0077ed] active:bg-[#005bb5] font-medium shrink-0"
+          icon={<ArrowRight aria-hidden="true" className="btn-arrow" />}
+          iconPosition="end"
+        >
+          <span>{buttonLabel}</span>
+        </GlassButton>
+      </div>
+
+      {showSamples && (
+        <div className="finder-quick-pills-row flex items-center gap-2 mt-3">
+          <span className="pills-label text-[13px] text-[var(--ink-muted)]">Quick samples:</span>
+          <div className="pills-list flex items-center gap-1.5">
+            {['001', '002', '003'].map((num) => (
+              <button
+                key={num}
+                type="button"
+                className="quick-pill badge-pill cursor-pointer"
+                data-number={num}
+                aria-label={`Load resource ${num}`}
+                onClick={() => {
+                  setValue(num);
+                  setFeedback(null);
+                  focusInput();
+                }}
+              >
+                {num}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div
+        id={statusId}
+        className={`finder-status-box mt-3 text-[14px] py-2.5 px-3.5 rounded-[10px] w-full text-center border transition-all ${
+          feedback?.type === 'error'
+            ? 'border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]'
+            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+        }`}
+        role="status"
+        aria-live="polite"
+        style={{ display: feedback ? 'block' : 'none' }}
+        data-finder-status
+      >
+        {feedback?.message || ''}
+      </div>
+    </form>
+  );
+
+  if (minimal) {
+    return (
+      <section id="resource-finder" className="finder-minimal-section w-full" aria-label="Resource Search">
+        {formContent}
+      </section>
+    );
+  }
+
+  return (
+    <section
+      id="resource-finder"
+      className="finder-card-section py-6 w-full"
+      aria-labelledby={`${idPrefix}-heading`}
+    >
+      <div className="finder-card surface-card p-6 sm:p-8 max-w-2xl mx-auto">
+        <div className="finder-header flex flex-col items-start gap-2 mb-6">
+          <GlassBadge className="bg-[var(--bg-surface)] text-[var(--ink-secondary)]">
+            {badgeText.slice(0, 6)}
+          </GlassBadge>
+          <h2 id={`${idPrefix}-heading`} className="finder-title type-h2 text-[var(--ink-primary)] m-0">
+            {title}
+          </h2>
+          <p className="finder-description type-body-sm text-[var(--ink-muted)] m-0">
+            {description}
+          </p>
+        </div>
+        {formContent}
+      </div>
+    </section>
+  );
+};
+
+export default ResourceFinderGlass;

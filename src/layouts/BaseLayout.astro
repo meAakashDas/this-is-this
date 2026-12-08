@@ -41,8 +41,8 @@ const ogImageURL = resolvePublicOgImageUrl(
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f6f5f4" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Canonical URL -->
@@ -50,14 +50,14 @@ const ogImageURL = resolvePublicOgImageUrl(
 
     <!-- Browser Tab Title -->
     <title>{siteConfig.title || 'Aakash Das'}</title>
-    <meta name="title" content={title || "Aakash Das"} />
+    <meta name="title" content={title || 'Aakash Das'} />
     <meta name="description" content={description} />
     <meta name="author" content={siteConfig.name} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={title || "Aakash Das"} />
+    <meta property="og:title" content={title || 'Aakash Das'} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:site_name" content={siteConfig.name} />
@@ -65,7 +65,7 @@ const ogImageURL = resolvePublicOgImageUrl(
     <!-- Twitter / X -->
     <meta property="twitter:card" content="summary" />
     <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title || "Aakash Das"} />
+    <meta property="twitter:title" content={title || 'Aakash Das'} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImageURL} />
     <meta name="twitter:image" content={ogImageURL} />
@@ -81,7 +81,7 @@ const ogImageURL = resolvePublicOgImageUrl(
     <!-- Performance Preloads & DNS Prefetch -->
     <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
     <link rel="preload" href="/fonts/inter-v12-latin-regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-v12-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-v12-latin-600.woff2" as="font" type="font/woff2" crossorigin />
     {cleanPath === '/' && (
       <link rel="preload" as="image" href="/images/aakash-das.webp" type="image/webp" fetchpriority="high" />
     )}
@@ -91,16 +91,22 @@ const ogImageURL = resolvePublicOgImageUrl(
       (function () {
         try {
           const stored = localStorage.getItem('theme');
-          if (stored === 'dark') {
+          const prefersDark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          const themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (prefersDark) {
             document.documentElement.classList.add('dark');
-          } else if (stored === 'light') {
+            if (themeMeta) themeMeta.setAttribute('content', '#000000');
+          } else {
             document.documentElement.classList.remove('dark');
+            if (themeMeta) themeMeta.setAttribute('content', '#ffffff');
           }
         } catch (_) {}
       })();
     </script>
   </head>
-  <body class="min-h-screen bg-background text-foreground antialiased selection:bg-[#0075de]/15 selection:text-foreground">
+  <body class="min-h-screen bg-background text-foreground antialiased selection:bg-[var(--accent-tint)] selection:text-foreground">
     <a href="#main-content" class="skip-link">
       Skip to main content
     </a>

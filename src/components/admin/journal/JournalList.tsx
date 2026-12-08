@@ -7,6 +7,15 @@ import {
   Trash2,
   AlertCircle,
 } from 'lucide-react';
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogIcon,
+  GlassDialogTitle,
+} from '../../liquid-glass/glass-dialog';
 import type { JournalDocument, JournalStatus } from '../../../types/cms/journal.ts';
 
 interface JournalListProps {
@@ -51,7 +60,7 @@ export const JournalList: React.FC<JournalListProps> = ({
   return (
     <div className="space-y-6">
       {isDevPreview && (
-        <div className="p-3.5 rounded-[12px] border border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] text-[13px]">
+        <div className="p-3.5 rounded-[12px] border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)] text-[13px]">
           <strong>Development Preview Mode:</strong> Changes are preserved locally until Google Sign-In.
         </div>
       )}
@@ -66,7 +75,7 @@ export const JournalList: React.FC<JournalListProps> = ({
         <button
           type="button"
           onClick={onCreate}
-          className="w-full sm:w-auto notion-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 text-[13px] font-medium shrink-0 cursor-pointer"
+          className="w-full sm:w-auto btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 text-[13px] font-medium shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Create Article</span>
@@ -82,7 +91,7 @@ export const JournalList: React.FC<JournalListProps> = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search articles by title or excerpt..."
-            className="w-full pl-9 pr-3 py-2 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+            className="w-full pl-9 pr-3 py-2 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
         </div>
 
@@ -107,7 +116,7 @@ export const JournalList: React.FC<JournalListProps> = ({
       {/* Simple Article List */}
       <div className="space-y-3">
         {filteredArticles.length === 0 ? (
-          <div className="p-10 text-center border border-dashed border-[var(--notion-hairline)] rounded-[16px] bg-[var(--notion-surface)] text-[var(--notion-ink-muted)]">
+          <div className="p-10 text-center border border-dashed border-[var(--border-hairline)] rounded-[16px] bg-[var(--bg-elevated)] text-[var(--ink-muted)]">
             <FileText className="w-9 h-9 mx-auto mb-2 opacity-30" />
             <p className="text-sm font-medium text-foreground m-0">No articles found</p>
             <p className="text-xs text-muted-foreground mt-1 m-0">
@@ -123,7 +132,7 @@ export const JournalList: React.FC<JournalListProps> = ({
             return (
               <div
                 key={art.slug}
-                className="article-card p-4 sm:p-5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="article-card p-4 sm:p-5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:shadow-[var(--shadow-subtle)] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
                 data-article-slug={art.slug}
               >
                 <div className="space-y-1.5 min-w-0 flex-1">
@@ -154,7 +163,7 @@ export const JournalList: React.FC<JournalListProps> = ({
                   <button
                     type="button"
                     onClick={() => onEdit(art.slug)}
-                    className="notion-btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer"
+                    className="btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer"
                     aria-label={`Edit Article ${art.slug}`}
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -191,42 +200,41 @@ export const JournalList: React.FC<JournalListProps> = ({
       </div>
 
       {/* Delete Confirmation Modal */}
-      {deleteConfirmSlug && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-xs">
-          <div className="w-full max-w-md p-6 rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-elevated)] space-y-4">
-            <div className="flex items-center gap-3 text-destructive">
-              <div className="p-2.5 rounded-full bg-destructive/10">
-                <AlertCircle className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-foreground m-0">Delete Article</h3>
-            </div>
-
-            <p className="text-xs text-muted-foreground m-0 leading-relaxed">
-              Delete article <strong>/journal/{deleteConfirmSlug}</strong>? This permanently removes it from the website and database.
-            </p>
-
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setDeleteConfirmSlug(null)}
-                className="notion-btn-utility px-4 py-2 text-[13px] font-medium cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => {
+      <GlassDialog
+        alert
+        open={Boolean(deleteConfirmSlug)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteConfirmSlug(null);
+        }}
+      >
+        <GlassDialogContent className="text-[var(--ink-primary)]">
+          <GlassDialogIcon className="text-destructive">
+            <AlertCircle className="w-6 h-6" />
+          </GlassDialogIcon>
+          <GlassDialogTitle>Delete Article</GlassDialogTitle>
+          <GlassDialogDescription>
+            {deleteConfirmSlug
+              ? `Delete article /journal/${deleteConfirmSlug}? This permanently removes it from the website and database.`
+              : ''}
+          </GlassDialogDescription>
+          <GlassDialogFooter>
+            <GlassDialogClose variant="quiet" onClick={() => setDeleteConfirmSlug(null)}>
+              Cancel
+            </GlassDialogClose>
+            <GlassDialogClose
+              variant="destructive"
+              onClick={() => {
+                if (deleteConfirmSlug) {
                   onDelete(deleteConfirmSlug);
                   setDeleteConfirmSlug(null);
-                }}
-                className="px-4 py-2 text-[13px] font-medium rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors shadow-[var(--shadow-notion-soft)] cursor-pointer"
-              >
-                Delete Article
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+                }
+              }}
+            >
+              Delete Article
+            </GlassDialogClose>
+          </GlassDialogFooter>
+        </GlassDialogContent>
+      </GlassDialog>
     </div>
   );
 };

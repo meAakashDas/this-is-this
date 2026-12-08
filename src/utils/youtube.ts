@@ -261,18 +261,18 @@ export function renderVideoBlockToHtml(
 
     const titleAttr = video.title || 'Embedded YouTube Video';
     return `<figure class="video-responsive-wrapper inline-video-embed w-full my-6 m-0" style="content-visibility: auto; contain-intrinsic-size: 720px 405px;">
-  ${video.title ? `<div class="video-block-title text-[15px] font-semibold tracking-tight text-[var(--notion-ink)] mb-2">${escapeHtml(video.title)}</div>` : ''}
-  <div class="video-player-box relative w-full aspect-video rounded-[12px] border border-[var(--notion-hairline)] bg-black overflow-hidden shadow-[var(--shadow-notion-soft)]" style="position:relative;width:100%;aspect-ratio:16/9;">
-    <iframe src="${escapeHtml(video.embedUrl)}" title="${escapeHtml(titleAttr)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="absolute inset-0 w-full h-full border-0" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+  ${video.title ? `<div class="video-block-title text-[15px] font-semibold tracking-tight text-[var(--ink-primary)] mb-2">${escapeHtml(video.title)}</div>` : ''}
+  <div class="video-player-box relative w-full aspect-video rounded-[12px] border border-[var(--border-hairline)] bg-black overflow-hidden" style="position:relative;width:100%;aspect-ratio:16/9;">
+    <iframe src="${escapeHtml(video.embedUrl)}" title="${escapeHtml(titleAttr)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="absolute inset-0 w-full h-full border-0" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
   </div>
-  ${video.caption ? `<figcaption class="video-caption type-caption text-[var(--notion-ink-muted)] text-center mt-2">${escapeHtml(video.caption)}</figcaption>` : ''}
+  ${video.caption ? `<figcaption class="video-caption type-caption text-[var(--ink-muted)] text-center mt-2">${escapeHtml(video.caption)}</figcaption>` : ''}
 </figure>`;
   }
 
   // Graceful fallback for supported external HTTP(S) video links without empty black iframe containers
-  return `<div class="inline-video-card video-external-fallback my-5 p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] flex flex-col gap-1.5">
-  ${video.title ? `<div class="text-[15px] font-semibold text-[var(--notion-ink)]">${escapeHtml(video.title)}</div>` : ''}
-  ${video.caption ? `<div class="text-[13px] text-[var(--notion-ink-muted)]">${escapeHtml(video.caption)}</div>` : ''}
-  <a href="${escapeHtml(video.originalUrl)}" target="_blank" rel="noopener noreferrer" class="text-[13px] font-medium text-[var(--notion-link)] hover:underline break-all">Watch Video &rarr; (${escapeHtml(video.originalUrl)})</a>
+  return `<div class="inline-video-card video-external-fallback my-5 p-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] flex flex-col gap-1.5">
+  ${video.title ? `<div class="text-[15px] font-semibold text-[var(--ink-primary)]">${escapeHtml(video.title)}</div>` : ''}
+  ${video.caption ? `<div class="text-[13px] text-[var(--ink-muted)]">${escapeHtml(video.caption)}</div>` : ''}
+  <a href="${escapeHtml(video.originalUrl)}" target="_blank" rel="noopener noreferrer" class="text-[13px] font-medium text-[var(--accent-text)] hover:underline break-all">Watch Video &rarr; (${escapeHtml(video.originalUrl)})</a>
 </div>`;
 }

@@ -413,8 +413,8 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
         onClick={() => fileInputRef.current?.click()}
         className={`p-5 sm:p-7 rounded-[16px] border-2 border-dashed transition-all cursor-pointer text-center ${
           isDragging
-            ? 'border-[#0075de] bg-[#0075de]/5 scale-[0.99]'
-            : 'border-[var(--notion-hairline)] hover:border-[var(--border-strong)] bg-[var(--notion-surface)]'
+            ? 'border-[var(--accent-solid)] bg-[var(--accent-tint)] scale-[0.99]'
+            : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)]'
         }`}
       >
         <div className="flex flex-col items-center justify-center space-y-2">
@@ -434,7 +434,7 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
 
       {/* Actual Upload Progress Bar */}
       {uploadProgress !== null && (
-        <div className="space-y-1.5 p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)]">
+        <div className="space-y-1.5 p-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)]">
           <div className="flex justify-between text-xs font-mono text-muted-foreground">
             <span className="flex items-center gap-1.5 truncate">
               <Loader2 className="w-3.5 h-3.5 animate-spin text-primary shrink-0" />
@@ -455,7 +455,7 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
       {uploadSuccess && (
         <div
           role="status"
-          className="p-3.5 rounded-[12px] border border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80] text-[13px] flex items-start gap-2"
+          className="p-3.5 rounded-[12px] border border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)] text-[13px] flex items-start gap-2"
         >
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
           <span className="leading-relaxed">{uploadSuccess}</span>
@@ -476,7 +476,7 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
       {/* Uploaded Files List */}
       <div className="space-y-2.5">
         {attachments.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-[var(--notion-hairline)] rounded-[12px] bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)]">
+          <div className="p-8 text-center border border-dashed border-[var(--border-hairline)] rounded-[12px] bg-[var(--bg-surface)] text-[var(--ink-muted)]">
             <FileText className="w-7 h-7 mx-auto mb-1.5 opacity-40" />
             <p className="text-xs m-0">No downloadable files attached yet.</p>
           </div>
@@ -485,7 +485,7 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
             <div
               key={att.id || index}
               data-attachment-id={att.id}
-              className="attachment-item p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-3"
+              className="attachment-item p-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -494,7 +494,7 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap min-w-0">
-                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)] shrink-0">
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-text)] shrink-0">
                         {(att.fileExtension || 'FILE').toUpperCase()}
                       </span>
                       <span className="text-xs text-muted-foreground font-mono truncate max-w-full">
@@ -506,11 +506,11 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
                         </span>
                       )}
                       {stagedIds?.has(att.id) ? (
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-[#dd5b00]/25 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] shrink-0">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)] shrink-0">
                           Staged (unsaved)
                         </span>
                       ) : (
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-[#1aae39]/25 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80] shrink-0">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)] shrink-0">
                           Saved
                         </span>
                       )}
@@ -524,7 +524,7 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
                     download={att.fileName || att.name}
                     target={att.url.startsWith('http') ? '_blank' : undefined}
                     rel={att.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="notion-btn-utility inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium no-underline"
+                    className="btn-utility inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium no-underline"
                     aria-label={`Download ${att.fileName || att.name}`}
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -537,7 +537,7 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
                       setReplacingIndex(index);
                       replaceInputRef.current?.click();
                     }}
-                    className="notion-btn-utility inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer disabled:opacity-50"
+                    className="btn-utility inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer disabled:opacity-50"
                     aria-label={`Replace ${att.fileName || att.name}`}
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -565,7 +565,7 @@ export const AttachmentManager: React.FC<AttachmentManagerProps> = ({
                   type="text"
                   value={att.name}
                   onChange={(e) => handleRename(index, e.target.value)}
-                  className="w-full px-3 py-1.5 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                  className="w-full px-3 py-1.5 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                   placeholder="Enter file display name"
                 />
               </div>

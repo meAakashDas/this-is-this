@@ -58,7 +58,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
   return (
     <div className="space-y-4">
       {/* Hero Photograph Card */}
-      <div className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 space-y-4">
+      <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 space-y-4">
         <div>
           <h4 className="text-xs font-semibold text-foreground m-0">
             Profile Photograph
@@ -113,13 +113,13 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
             value={hero.heroPhotoAlt}
             onChange={(e) => handleChange('heroPhotoAlt', e.target.value)}
             placeholder="Aakash Das portrait"
-            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+            className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
         </div>
       </div>
 
       {/* Typography & Headline Inputs */}
-      <div className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 space-y-4">
+      <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 space-y-4">
         <h4 className="text-xs font-semibold text-foreground m-0">
           Hero Copy & Typography
         </h4>
@@ -134,7 +134,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
               value={hero.heroHeadline}
               onChange={(e) => handleChange('heroHeadline', e.target.value)}
               placeholder="I'm Aakash Das."
-              className="w-full text-[15px] font-semibold rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[15px] font-semibold rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -147,7 +147,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
               value={hero.heroRolePrefix}
               onChange={(e) => handleChange('heroRolePrefix', e.target.value)}
               placeholder="Founder of"
-              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -160,7 +160,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
               value={hero.heroRoleBrand}
               onChange={(e) => handleChange('heroRoleBrand', e.target.value)}
               placeholder="RisePaisa"
-              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -174,7 +174,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
                 value={hero.heroRoleUrl}
                 onChange={(e) => handleChange('heroRoleUrl', e.target.value)}
                 placeholder="https://risepaisa.com"
-                className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
               />
               {hero.heroRoleUrl && (
                 <a
@@ -198,21 +198,21 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
               value={hero.heroTagline}
               onChange={(e) => handleChange('heroTagline', e.target.value)}
               placeholder="I love learning, building, and sharing."
-              className="w-full text-[13px] leading-relaxed rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y"
+              className="w-full text-[13px] leading-relaxed rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] resize-y"
             />
           </div>
         </div>
       </div>
 
       {/* Call to Action Buttons */}
-      <div className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 space-y-4">
+      <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 space-y-4">
         <h4 className="text-xs font-semibold text-foreground m-0">
           Call to Action Buttons
         </h4>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Primary CTA */}
-          <div className="rounded-[8px] border border-[var(--notion-hairline)] p-4 space-y-3 bg-[var(--notion-canvas-soft)]">
+          <div className="rounded-[8px] border border-[var(--border-hairline)] p-4 space-y-3 bg-[var(--bg-surface)]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-foreground">
                 Primary Button
@@ -226,7 +226,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
               >
                 {hero.primaryCta.visible ? (
                   <>
-                    <Eye className="w-3 h-3 text-[#1aae39]" />
+                    <Eye className="w-3 h-3 text-[var(--status-success)]" />
                     <span>Visible</span>
                   </>
                 ) : (
@@ -249,7 +249,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
                   handleCtaChange('primaryCta', 'text', e.target.value)
                 }
                 placeholder="Explore free resources"
-                className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-2.5 py-1.5 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
               />
             </div>
 
@@ -264,13 +264,13 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
                   handleCtaChange('primaryCta', 'url', e.target.value)
                 }
                 placeholder="/resources"
-                className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-2.5 py-1.5 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
               />
             </div>
           </div>
 
           {/* Secondary CTA */}
-          <div className="rounded-[8px] border border-[var(--notion-hairline)] p-4 space-y-3 bg-[var(--notion-canvas-soft)]">
+          <div className="rounded-[8px] border border-[var(--border-hairline)] p-4 space-y-3 bg-[var(--bg-surface)]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-foreground">
                 Secondary Button
@@ -288,7 +288,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
               >
                 {hero.secondaryCta.visible ? (
                   <>
-                    <Eye className="w-3 h-3 text-[#1aae39]" />
+                    <Eye className="w-3 h-3 text-[var(--status-success)]" />
                     <span>Visible</span>
                   </>
                 ) : (
@@ -311,7 +311,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
                   handleCtaChange('secondaryCta', 'text', e.target.value)
                 }
                 placeholder="About me"
-                className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-2.5 py-1.5 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
               />
             </div>
 
@@ -326,7 +326,7 @@ export const HeroEditor: React.FC<HeroEditorProps> = ({
                   handleCtaChange('secondaryCta', 'url', e.target.value)
                 }
                 placeholder="/about"
-                className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-2.5 py-1.5 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
               />
             </div>
           </div>

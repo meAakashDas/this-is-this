@@ -361,7 +361,7 @@ export const HomepageEditor: React.FC<HomepageEditorProps> = ({ isDevPreview = f
           role="alert"
           className={`rounded-[12px] border px-4 py-3 text-[13px] flex items-center justify-between gap-3 ${
             saveStatus.type === 'success'
-              ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
+              ? 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)]'
               : 'border-destructive/30 bg-destructive/10 text-destructive'
           }`}
         >
@@ -392,8 +392,8 @@ export const HomepageEditor: React.FC<HomepageEditorProps> = ({ isDevPreview = f
             onClick={() => setSubTab(tab.id)}
             className={`px-3.5 py-1.5 text-[13px] font-medium rounded-full cursor-pointer transition-colors ${
               subTab === tab.id
-                ? 'bg-[#0075de] text-white'
-                : 'border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink-muted)] hover:bg-[var(--notion-canvas-soft)] hover:text-[var(--notion-ink)]'
+                ? 'bg-[var(--accent-solid)] text-white'
+                : 'border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
             }`}
           >
             {tab.label}

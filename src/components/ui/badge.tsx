@@ -4,23 +4,23 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const badgeVariants = cva(
-  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2.5 py-1 text-[12px] leading-[1.33] tracking-[0.125px] font-semibold whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2.5 py-0.5 text-[12px] leading-[1.35] font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-[var(--accent-tint)] [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--notion-surface)] text-[#0075de] dark:text-[#5ca8f5] border-border",
+          "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]",
         primary:
-          "bg-[#0075de] text-white",
+          "bg-[var(--accent-solid)] text-white",
         secondary:
-          "bg-[var(--notion-canvas-soft)] text-foreground border-border",
+          "bg-[var(--bg-surface)] text-[var(--ink-primary)] border-[var(--border-hairline)]",
         destructive:
-          "bg-destructive/10 text-destructive border-destructive/20",
+          "bg-[var(--status-destructive-bg)] text-[var(--status-destructive)] border-[var(--status-destructive-border)]",
         outline:
-          "border-border bg-[var(--notion-surface)] text-foreground",
+          "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]",
         ghost:
-          "hover:bg-muted hover:text-muted-foreground",
-        link: "text-[#0075de] dark:text-[#5ca8f5] underline-offset-4 hover:underline",
+          "hover:bg-[var(--bg-surface)] hover:text-[var(--ink-muted)]",
+        link: "text-[var(--accent-text)] underline-offset-4 hover:underline",
       },
     },
     defaultVariants: {

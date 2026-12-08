@@ -13,6 +13,7 @@ import {
   Building2,
   Mail,
 } from 'lucide-react';
+import { Switch } from '../../liquid-glass/controls/Switch';
 import type { AboutPageDocument } from '../../../types/cms/pages.ts';
 
 interface AboutSectionsEditorProps {
@@ -144,7 +145,7 @@ export const AboutSectionsEditor: React.FC<AboutSectionsEditorProps> = ({
         <button
           type="button"
           onClick={handleReset}
-          className="notion-btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium"
+          className="btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium"
           title="Reset to default sequence"
         >
           <RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />
@@ -169,16 +170,16 @@ export const AboutSectionsEditor: React.FC<AboutSectionsEditorProps> = ({
               key={sectionId}
               className={`p-4 rounded-[12px] border transition-all ${
                 isVisible
-                  ? 'border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)]'
-                  : 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] opacity-60'
+                  ? 'border-[var(--border-hairline)] bg-[var(--bg-elevated)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] opacity-60'
               }`}
             >
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-7 h-7 rounded-full bg-[var(--notion-canvas-soft)] border border-[var(--notion-hairline)] flex items-center justify-center text-[12px] font-semibold text-[var(--notion-ink-muted)] shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] flex items-center justify-center text-[12px] font-semibold text-[var(--ink-muted)] shrink-0">
                     {String(index + 1).padStart(2, '0')}
                   </div>
-                  <div className="w-8 h-8 rounded-[8px] bg-[#0075de]/10 text-[#0075de] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-[8px] bg-[var(--accent-tint)] text-[var(--accent-text)] flex items-center justify-center shrink-0">
                     <IconComponent className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -233,29 +234,27 @@ export const AboutSectionsEditor: React.FC<AboutSectionsEditorProps> = ({
 
               {/* Sub-controls for Contact */}
               {sectionId === 'contact' && isVisible && (
-                <div className="mt-3 pt-3 border-t border-border/60 flex items-center gap-6 pl-12 text-xs">
-                  <label className="flex items-center gap-2 cursor-pointer text-muted-foreground hover:text-foreground">
-                    <input
-                      type="checkbox"
-                      checked={contact.showEmail}
-                      onChange={(e) =>
-                        onChangeContact({ ...contact, showEmail: e.target.checked })
-                      }
-                      className="rounded-sm border-input text-primary focus:ring-primary/20"
-                    />
-                    <span>Show Direct Email Action</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer text-muted-foreground hover:text-foreground">
-                    <input
-                      type="checkbox"
-                      checked={contact.showSocial}
-                      onChange={(e) =>
-                        onChangeContact({ ...contact, showSocial: e.target.checked })
-                      }
-                      className="rounded-sm border-input text-primary focus:ring-primary/20"
-                    />
-                    <span>Show Social Media Pills</span>
-                  </label>
+                <div className="mt-3 pt-3 border-t border-border/60 flex flex-wrap items-center gap-6 pl-12 text-xs">
+                  <Switch
+                    size="sm"
+                    color="#0071e3"
+                    labelSide="right"
+                    label="Show Direct Email Action"
+                    checked={contact.showEmail}
+                    onChange={(checked) =>
+                      onChangeContact({ ...contact, showEmail: checked })
+                    }
+                  />
+                  <Switch
+                    size="sm"
+                    color="#0071e3"
+                    labelSide="right"
+                    label="Show Social Media Pills"
+                    checked={contact.showSocial}
+                    onChange={(checked) =>
+                      onChangeContact({ ...contact, showSocial: checked })
+                    }
+                  />
                 </div>
               )}
             </div>

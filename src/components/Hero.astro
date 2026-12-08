@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import HeroActionsGlass from './glass/HeroActionsGlass.tsx';
 import { getPublicHomePage } from '../lib/cms/contentLoader';
 
 interface Props {
@@ -38,113 +38,55 @@ const {
 ---
 
 <section
-  class="hero-section notion-hero-band relative w-full overflow-hidden py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8"
+  class="hero-section relative w-full bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] py-16 sm:py-20 lg:py-24 px-5 sm:px-6 lg:px-8"
   aria-labelledby="hero-title"
 >
-  <!-- Decorative-Only Notion Sticker Constellation Field -->
-  <div class="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <!-- Subtle ambient night-band depth radial -->
-    <div
-      class="absolute inset-0 opacity-60"
-      style="background: radial-gradient(circle at 20% 25%, rgba(98, 174, 240, 0.22), transparent 46%), radial-gradient(circle at 82% 22%, rgba(214, 182, 246, 0.18), transparent 42%), radial-gradient(circle at 75% 82%, rgba(42, 157, 153, 0.14), transparent 45%);"
-    ></div>
-
-    <!-- Starfield dots & decorative Notion stickers (desktop/tablet perimeter only) -->
-    <span class="hidden sm:block absolute top-10 left-[8%] w-2.5 h-2.5 rounded-full bg-[#62aef0]/80"></span>
-    <span class="hidden md:block absolute top-24 left-[15%] w-6 h-6 rounded-[6px] bg-[#d6b6f6]/25 border border-[#d6b6f6]/45 rotate-12"></span>
-    <span class="hidden lg:block absolute bottom-16 left-[11%] w-9 h-9 rounded-[10px] bg-[#ff64c8]/20 border border-[#ff64c8]/40 -rotate-6 flex items-center justify-center">
-      <span class="w-2.5 h-2.5 rounded-full bg-[#ff64c8]"></span>
-    </span>
-    <span class="hidden sm:block absolute bottom-10 left-[22%] w-2 h-2 rounded-full bg-[#1aae39]/80"></span>
-
-    <span class="hidden sm:block absolute top-12 right-[10%] w-3 h-3 rounded-full bg-[#ff64c8]/80"></span>
-    <span class="hidden md:block absolute top-28 right-[16%] w-8 h-8 rounded-[9px] bg-[#2a9d99]/25 border border-[#2a9d99]/45 rotate-6 flex items-center justify-center">
-      <span class="w-2.5 h-2.5 rounded-[2px] bg-[#2a9d99]"></span>
-    </span>
-    <span class="hidden lg:block absolute bottom-14 right-[12%] w-7 h-7 rounded-full bg-[#dd5b00]/25 border border-[#dd5b00]/45"></span>
-    <span class="hidden sm:block absolute bottom-9 right-[23%] w-2 h-2 rounded-full bg-[#62aef0]/75"></span>
-
-    <!-- Subtle geometric constellation lines -->
-    <svg class="hidden lg:block absolute top-14 left-[7%] w-28 h-28 opacity-25 text-[#62aef0]" viewBox="0 0 120 120" fill="none">
-      <path d="M18 32L58 54L92 22" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" />
-      <circle cx="18" cy="32" r="2.5" fill="#62aef0" />
-      <circle cx="58" cy="54" r="2.5" fill="#d6b6f6" />
-      <circle cx="92" cy="22" r="2.5" fill="#ffffff" />
-    </svg>
-    <svg class="hidden lg:block absolute bottom-12 right-[7%] w-28 h-28 opacity-25 text-[#d6b6f6]" viewBox="0 0 120 120" fill="none">
-      <path d="M24 88L66 64L98 86" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4" />
-      <circle cx="24" cy="88" r="2.5" fill="#1aae39" />
-      <circle cx="66" cy="64" r="2.5" fill="#ff64c8" />
-      <circle cx="98" cy="86" r="2.5" fill="#62aef0" />
-    </svg>
-  </div>
-
-  <!-- Centered Hero Foreground Content -->
-  <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
-    <!-- Photograph: positioned ABOVE heading for mobile & desktop consistency -->
-    <div class="hero-portrait-wrap flex justify-center mb-5 sm:mb-6">
-      <div class="relative w-28 h-28 sm:w-32 sm:h-32 md:w-[136px] md:h-[136px] rounded-full p-1 bg-white/15 border border-white/30 shadow-[var(--shadow-notion-elevated)]">
-        <div class="w-full h-full rounded-full overflow-hidden bg-[#19245e]">
-          <img
-            src={photoUrl}
-            alt={photoAlt}
-            class="hero-portrait-img w-full h-full object-cover object-[center_20%] transition-transform duration-300 block"
-            width="760"
-            height="760"
-            fetchpriority="high"
-            decoding="async"
-            onerror="this.onerror=null;this.src='/images/aakash-das.webp';"
-          />
-        </div>
+  <div class="max-w-3xl mx-auto flex flex-col items-center justify-center text-center">
+    <!-- Portrait positioned cleanly above headline -->
+    <div class="hero-portrait-wrap flex justify-center mb-7 sm:mb-8">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
+        <img
+          src={photoUrl}
+          alt={photoAlt}
+          class="hero-portrait-img w-full h-full object-cover object-[center_20%] block"
+          width="760"
+          height="760"
+          fetchpriority="high"
+          decoding="async"
+          onerror="this.onerror=null;this.src='/images/aakash-das.webp';"
+        />
       </div>
     </div>
 
-    <div class="hero-content flex flex-col items-center text-center gap-3 sm:gap-4 max-w-3xl">
-      <!-- Main Display Headline (Notion display-1: 64px / 700 / -2.125px) -->
-      <h1 id="hero-title" class="hero-title type-display-1 text-white text-balance text-center m-0">
+    <div class="hero-content flex flex-col items-center text-center gap-3.5 sm:gap-4 max-w-2xl">
+      <h1 id="hero-title" class="hero-title type-display-1 text-[var(--ink-primary)] text-balance text-center m-0">
         {headline}
       </h1>
 
-      <!-- Role -->
-      <p class="hero-role text-[18px] sm:text-[20px] md:text-[22px] tracking-[-0.25px] text-center m-0 leading-snug text-white/90">
-        <span class="font-normal text-white/80">{rolePrefix}</span>{' '}
+      <p class="hero-role text-[18px] sm:text-[20px] tracking-[-0.01em] text-center m-0 leading-snug text-[var(--ink-muted)]">
+        <span class="font-normal text-[var(--ink-muted)]">{rolePrefix}</span>{' '}
         <a
           href={roleUrl}
           target={roleUrl.startsWith('http') ? '_blank' : undefined}
           rel={roleUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
-          class="hero-brand-link font-semibold text-white underline decoration-[#62aef0] decoration-2 underline-offset-4 hover:text-[#62aef0] transition-colors"
+          class="hero-brand-link inline-link font-medium text-[var(--accent-text)]"
           aria-label={`${roleBrand} (opens in a new tab)`}
-        >{roleBrand}</a><span class="text-white/75">.</span>
+        >{roleBrand}</a><span class="text-[var(--ink-muted)]">.</span>
       </p>
 
-      <!-- Personal Statement -->
-      <p class="hero-tagline text-[16px] sm:text-[18px] text-white/80 max-w-xl text-center font-normal leading-relaxed m-0">
+      <p class="hero-tagline text-[16px] sm:text-[17px] text-[var(--ink-secondary)] max-w-lg text-center font-normal leading-relaxed m-0">
         {tagline}
       </p>
 
-      <!-- Action Buttons (Pill CTAs: button-primary + button-secondary) -->
-      {(primaryCtaVisible || secondaryCtaVisible) && (
-        <div class="hero-actions pt-3 sm:pt-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 w-full sm:w-auto">
-          {primaryCtaVisible && (
-            <a
-              href={primaryCtaUrl}
-              class="btn btn-primary hero-btn hero-btn-primary notion-btn-primary ring-1 ring-white/20 shadow-[var(--shadow-notion-soft)] no-underline group w-full sm:w-auto"
-            >
-              <span>{primaryCtaText}</span>
-              <Icon name="arrow-right" size={15} class="hero-btn-arrow transition-transform group-hover:translate-x-0.5" />
-            </a>
-          )}
-          {secondaryCtaVisible && (
-            <a
-              href={secondaryCtaUrl}
-              class="btn btn-secondary hero-btn hero-btn-secondary notion-btn-secondary !bg-white !text-black !border-transparent hover:!bg-[#f6f5f4] shadow-[var(--shadow-notion-elevated)] no-underline group w-full sm:w-auto"
-            >
-              <span>{secondaryCtaText}</span>
-              <Icon name="arrow-right" size={15} class="hero-btn-arrow text-[#615d59] transition-transform group-hover:translate-x-0.5" />
-            </a>
-          )}
-        </div>
-      )}
+      <HeroActionsGlass
+        client:load
+        primaryCtaText={primaryCtaText}
+        primaryCtaUrl={primaryCtaUrl}
+        primaryCtaVisible={primaryCtaVisible}
+        secondaryCtaText={secondaryCtaText}
+        secondaryCtaUrl={secondaryCtaUrl}
+        secondaryCtaVisible={secondaryCtaVisible}
+      />
     </div>
   </div>
 </section>

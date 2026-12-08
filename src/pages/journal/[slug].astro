@@ -31,57 +31,51 @@ const pageDesc = article.excerpt;
 ---
 
 <BaseLayout title={pageTitle} description={pageDesc} currentPath="/journal">
-  <article class="page-container journal-article-page max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 flex flex-col gap-8" data-journal-slug={slug}>
+  <article class="page-container journal-article-page max-w-[780px] mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 flex flex-col gap-10" data-journal-slug={slug}>
     <!-- Back Navigation -->
     <nav class="article-nav-crumb" aria-label="Journal Navigation">
       <a
         href="/journal"
-        class="journal-back-link notion-btn-utility inline-flex items-center gap-1.5 no-underline group"
+        class="journal-back-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors no-underline group py-1"
       >
         <Icon name="arrow-right" size={14} class="rotate-180 transition-transform group-hover:-translate-x-0.5" />
         <span>Back to Journal</span>
       </a>
     </nav>
 
-    <!-- Document Paper Sheet -->
-    <div class="rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-6 sm:p-10 md:p-12">
-      <!-- Article Header -->
-      <header class="article-header max-w-[760px]">
-        <div class="inline-flex items-center gap-1.5 mb-3" aria-hidden="true">
-          <span class="w-2.5 h-2.5 rounded-full bg-[var(--notion-accent-purple)]"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-[var(--notion-accent-sky)]"></span>
-        </div>
-        <h1 class="article-title type-h1 text-[var(--notion-ink)] m-0 text-balance leading-tight">
+    <!-- Open Editorial Reading Column -->
+    <div class="flex flex-col">
+      <header class="article-header">
+        <h1 class="article-title type-h1 text-[var(--ink-primary)] m-0 text-balance leading-tight">
           {article.title}
         </h1>
       </header>
 
-      <div class="h-px bg-[var(--notion-hairline)] w-full my-6 sm:my-8" role="separator"></div>
+      <div class="h-px bg-[var(--border-hairline)] w-full my-7 sm:my-8" role="separator"></div>
 
-      <!-- Article Body -->
-      <div class="article-content space-y-6 max-w-[760px]">
+      <div class="article-content space-y-6">
         {article.contentHtml ? (
-          <div class="journal-document-content notion-prose" set:html={article.contentHtml} />
+          <div class="journal-document-content editorial-prose" set:html={article.contentHtml} />
         ) : (
           <>
-            <p class="article-lead type-body-lg text-[var(--notion-ink)] leading-relaxed font-normal m-0 mb-6">
+            <p class="article-lead type-body-lg text-[var(--ink-primary)] leading-relaxed font-normal m-0 mb-6">
               {article.content.lead}
             </p>
 
             {article.content.sections.map((section) => (
-              <section class="article-section flex flex-col gap-3.5 my-6 sm:my-8">
+              <section class="article-section flex flex-col gap-4 my-7 sm:my-8">
                 {section.heading && (
-                  <h2 class="section-heading type-h2 text-[var(--notion-ink)] m-0 pt-2">
+                  <h2 class="section-heading type-h2 text-[var(--ink-primary)] m-0 pt-2">
                     {section.heading}
                   </h2>
                 )}
                 {section.paragraphs.map((para) => (
-                  <p class="article-paragraph type-body-md text-[var(--notion-ink-secondary)] leading-relaxed m-0">
+                  <p class="article-paragraph type-body-md text-[var(--ink-secondary)] leading-relaxed m-0">
                     {para}
                   </p>
                 ))}
                 {section.quote && (
-                  <blockquote class="article-quote border-l-[3px] border-[#0075de] bg-[var(--notion-canvas-soft)] pl-4 pr-4 py-3 rounded-r-[8px] my-5 italic text-[var(--notion-ink-secondary)] font-normal type-body-md">
+                  <blockquote class="article-quote border-l-2 border-[var(--border-strong)] pl-5 py-1 my-5 text-[var(--ink-secondary)] font-normal type-body-md">
                     "{section.quote}"
                   </blockquote>
                 )}
@@ -93,17 +87,17 @@ const pageDesc = article.excerpt;
     </div>
 
     <!-- Adjacent Article Navigation (Prev / Next) -->
-    <nav class="article-pagination grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5" aria-label="Adjacent Articles">
+    <nav class="article-pagination grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-[var(--border-hairline)]" aria-label="Adjacent Articles">
       {prev ? (
         <a
           href={`/journal/${prev.slug}`}
-          class="pagination-link group flex flex-col p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:border-[var(--border-strong)] transition-all no-underline text-inherit"
+          class="pagination-link surface-card group flex flex-col p-5 sm:p-6 no-underline text-inherit"
         >
-          <span class="pagination-direction type-eyebrow text-[var(--notion-ink-muted)] flex items-center gap-1.5 mb-2 uppercase">
+          <span class="pagination-direction type-caption text-[var(--ink-muted)] flex items-center gap-1.5 mb-2">
             <Icon name="arrow-right" size={12} class="rotate-180 transition-transform group-hover:-translate-x-0.5" />
             <span>Previous Entry</span>
           </span>
-          <span class="pagination-title type-title text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors line-clamp-1">
+          <span class="pagination-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-1">
             {prev.title}
           </span>
         </a>
@@ -112,13 +106,13 @@ const pageDesc = article.excerpt;
       {next ? (
         <a
           href={`/journal/${next.slug}`}
-          class="pagination-link group flex flex-col p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:border-[var(--border-strong)] transition-all no-underline text-inherit sm:text-right"
+          class="pagination-link surface-card group flex flex-col p-5 sm:p-6 no-underline text-inherit sm:text-right"
         >
-          <span class="pagination-direction type-eyebrow text-[var(--notion-ink-muted)] flex items-center sm:justify-end gap-1.5 mb-2 uppercase">
+          <span class="pagination-direction type-caption text-[var(--ink-muted)] flex items-center sm:justify-end gap-1.5 mb-2">
             <span>Next Entry</span>
             <Icon name="arrow-right" size={12} class="transition-transform group-hover:translate-x-0.5" />
           </span>
-          <span class="pagination-title type-title text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors line-clamp-1">
+          <span class="pagination-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-1">
             {next.title}
           </span>
         </a>

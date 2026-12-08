@@ -194,7 +194,7 @@ async function syncResourcesCatalog(db: any) {
 
   if (liveResources.length === 0) {
     grid.innerHTML = `
-      <div class="empty-resources-card rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-12 text-center text-[var(--notion-ink-muted)] type-body-md shadow-[var(--shadow-notion-soft)] col-span-full">
+      <div class="empty-resources-card surface-grouped p-12 text-center text-[var(--ink-muted)] type-body-md col-span-full">
         <p class="empty-resources-text m-0">No resources published yet.</p>
       </div>
     `;
@@ -247,27 +247,27 @@ async function syncResourcesCatalog(db: any) {
     } else {
       card = document.createElement('article');
       card.className =
-        'resource-row-card group rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:-translate-y-0.5 transition-all duration-150 flex flex-col h-full p-6';
+        'resource-row-card surface-card group flex flex-col h-full p-6';
       card.setAttribute('role', 'listitem');
       card.setAttribute('data-resource-id', docIdStr);
       card.setAttribute('data-resource-number', numStr);
       card.innerHTML = `
         <a href="${escapeHtml(targetHref)}" class="resource-card-link flex flex-col flex-1 no-underline text-inherit" aria-label="Open Resource ${escapeHtml(numStr)}: ${escapeHtml(res.title)}">
-          <div class="resource-card-header flex items-center justify-between gap-2 mb-4">
-            <span class="resource-num inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] leading-[1.33] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+          <div class="resource-card-header flex items-center justify-between gap-2 mb-3.5">
+            <span class="resource-num badge-pill">
               NO. ${escapeHtml(numStr)}
             </span>
           </div>
-          <div class="resource-card-body flex-1 flex flex-col mb-4">
-            <h3 class="resource-title type-title text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors m-0 mb-2">
+          <div class="resource-card-body flex-1 flex flex-col mb-5">
+            <h3 class="resource-title type-title text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2">
               ${escapeHtml(res.title)}
             </h3>
-            <p class="resource-desc type-body-sm text-[var(--notion-ink-muted)] leading-relaxed m-0 flex-1">
+            <p class="resource-desc type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">
               ${escapeHtml(getDisplayShortDescription(res))}
             </p>
           </div>
-          <div class="resource-card-footer flex items-center justify-end pt-3.5 mt-auto border-t border-[var(--notion-hairline)] text-[14px]">
-            <span class="resource-open-action inline-flex items-center gap-1.5 font-medium text-[var(--notion-link)] group-hover:translate-x-0.5 transition-transform">
+          <div class="resource-card-footer flex items-center justify-end pt-4 mt-auto border-t border-[var(--border-hairline)] text-[14px]">
+            <span class="resource-open-action inline-flex items-center gap-1.5 font-medium text-[var(--accent-text)] group-hover:translate-x-0.5 transition-transform">
               <span>${escapeHtml(labelText)}</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="open-arrow"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </span>
@@ -396,7 +396,7 @@ function hydratePdfPreviewElement(pdfSection: HTMLElement, pdfUrl: string) {
           const notice = document.createElement('div');
           notice.className =
             'pdf-preview-error-fallback p-6 text-center text-sm text-muted-foreground space-y-2';
-          notice.innerHTML = `<p class="m-0">Unable to display inline PDF preview in this browser.</p><a href="${escapeHtml(pdfUrl)}" download class="notion-btn-utility inline-flex items-center text-[13px] no-underline">Download PDF directly</a>`;
+          notice.innerHTML = `<p class="m-0">Unable to display inline PDF preview in this browser.</p><a href="${escapeHtml(pdfUrl)}" download class="btn-utility rounded-full inline-flex items-center text-[13px] no-underline">Download PDF directly</a>`;
           container.appendChild(notice);
         },
         { once: true }
@@ -414,18 +414,18 @@ function renderAttachmentsHtml(attachments: any[]): string {
       const isExternal = att.url.startsWith('http://') || att.url.startsWith('https://');
       const dlName = att.fileName || att.name || 'resource-file';
       return `
-        <div class="attachment-item-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all">
+        <div class="attachment-item-card surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="attachment-info flex flex-col gap-1.5">
-            <h3 class="attachment-name type-title text-[17px] text-[var(--notion-ink)] m-0">${escapeHtml(att.name)}</h3>
-            ${att.description ? `<p class="attachment-desc type-caption text-[var(--notion-ink-muted)] m-0">${escapeHtml(att.description)}</p>` : ''}
-            <div class="attachment-meta">
-              <span class="file-type-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">${escapeHtml(fileType)}</span>
+            <h3 class="attachment-name type-title text-[16.5px] text-[var(--ink-primary)] m-0">${escapeHtml(att.name)}</h3>
+            ${att.description ? `<p class="attachment-desc type-caption text-[var(--ink-muted)] m-0">${escapeHtml(att.description)}</p>` : ''}
+            <div class="attachment-meta pt-0.5">
+              <span class="file-type-badge badge-pill">${escapeHtml(fileType)}</span>
             </div>
           </div>
           <a
             href="${escapeHtml(att.url)}"
             ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : `download="${escapeHtml(dlName)}"`}
-            class="attachment-download-link btn notion-btn-primary inline-flex items-center justify-center gap-2 text-[14px] no-underline shrink-0"
+            class="attachment-download-link btn btn-primary inline-flex items-center justify-center gap-2 text-[14px] no-underline shrink-0"
             aria-label="Download ${escapeHtml(att.name)}"
           >
             <span>Download</span>
@@ -447,43 +447,43 @@ function renderGeneratedDocumentSectionHtml(
   const pdfFileName = data.generatedPdf?.fileName || `resource-${num}.pdf`;
   const docxFileName = data.generatedDocx?.fileName || `resource-${num}.docx`;
   const pdfSize = data.generatedPdf?.fileSize
-    ? `<span class="text-[13px] text-[var(--notion-ink-muted)]">${escapeHtml(data.generatedPdf.fileSize)}</span>`
+    ? `<span class="text-[13px] text-[var(--ink-muted)] tabular-nums">${escapeHtml(data.generatedPdf.fileSize)}</span>`
     : '';
   const docxSize = data.generatedDocx?.fileSize
-    ? `<span class="text-[13px] text-[var(--notion-ink-muted)]">${escapeHtml(data.generatedDocx.fileSize)}</span>`
+    ? `<span class="text-[13px] text-[var(--ink-muted)] tabular-nums">${escapeHtml(data.generatedDocx.fileSize)}</span>`
     : '';
 
   return `
-    <div class="section-header">
-      <h2 id="generated-documents-heading" class="section-heading type-h2 text-[var(--notion-ink)] m-0">
+    <div class="section-header pt-4">
+      <h2 id="generated-documents-heading" class="section-heading type-h2 text-[var(--ink-primary)] m-0">
         Download Resource Document
       </h2>
     </div>
     <div class="generated-documents-list flex flex-col gap-3">
       ${pdfUrl ? `
-        <div class="generated-doc-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all">
+        <div class="generated-doc-card surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex flex-col gap-1.5">
-            <h3 class="type-title text-[16px] text-[var(--notion-ink)] m-0">Download as PDF</h3>
+            <h3 class="type-title text-[16px] text-[var(--ink-primary)] m-0">Download as PDF</h3>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="file-type-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">PDF</span>
+              <span class="file-type-badge badge-pill">PDF</span>
               ${pdfSize}
             </div>
           </div>
-          <a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(pdfFileName)}" class="generated-pdf-download-link btn notion-btn-utility inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0">
+          <a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(pdfFileName)}" class="generated-pdf-download-link btn btn-utility rounded-full inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0">
             <span>Download as PDF</span>
           </a>
         </div>
       ` : ''}
       ${docxUrl ? `
-        <div class="generated-doc-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all">
+        <div class="generated-doc-card surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex flex-col gap-1.5">
-            <h3 class="type-title text-[16px] text-[var(--notion-ink)] m-0">Download as DOCX</h3>
+            <h3 class="type-title text-[16px] text-[var(--ink-primary)] m-0">Download as DOCX</h3>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="file-type-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">DOCX</span>
+              <span class="file-type-badge badge-pill">DOCX</span>
               ${docxSize}
             </div>
           </div>
-          <a href="${escapeHtml(docxUrl)}" download="${escapeHtml(docxFileName)}" class="generated-docx-download-link btn notion-btn-utility inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0">
+          <a href="${escapeHtml(docxUrl)}" download="${escapeHtml(docxFileName)}" class="generated-docx-download-link btn btn-utility rounded-full inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0">
             <span>Download as DOCX</span>
           </a>
         </div>
@@ -559,83 +559,83 @@ function renderDynamicResourceDetail(container: HTMLElement, data: any) {
   const dynamicDocxName = data.generatedDocx?.fileName || `resource-${num}-${dynamicSlug || 'guide'}.docx`;
 
   container.innerHTML = `
-    <div class="page-container resource-detail-page max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24">
-      <article class="resource-article flex flex-col gap-8 sm:gap-10" data-resource-id="${num}">
-        <nav class="resource-nav-crumb flex items-center gap-2 text-[14px] text-[var(--notion-ink-muted)]" aria-label="Breadcrumb">
-          <a href="/resources" class="crumb-link notion-btn-utility inline-flex items-center gap-1.5 no-underline">
+    <div class="page-container resource-detail-page max-w-[820px] mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <article class="resource-article flex flex-col gap-10" data-resource-id="${num}">
+        <nav class="resource-nav-crumb flex items-center gap-2 text-[14px] text-[var(--ink-muted)]" aria-label="Breadcrumb">
+          <a href="/resources" class="crumb-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors no-underline py-1">
             <span>← All Resources</span>
           </a>
-          <span class="crumb-sep text-[var(--notion-ink-faint)] px-1" aria-hidden="true">/</span>
-          <span class="crumb-current type-eyebrow uppercase text-[var(--notion-ink-muted)]">Resource #${num}</span>
+          <span class="crumb-sep text-[var(--ink-faint)] px-1" aria-hidden="true">/</span>
+          <span class="crumb-current text-[13.5px] text-[var(--ink-muted)] tabular-nums">Resource #${num}</span>
         </nav>
 
-        <header class="resource-detail-header rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-6 sm:p-8 flex flex-col gap-4">
+        <header class="resource-detail-header flex flex-col gap-4">
           <div class="resource-num-row flex items-center justify-between gap-2">
-            <span class="resource-num-badge inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+            <span class="resource-num-badge badge-pill">
               NO. ${num}
             </span>
           </div>
-          <h1 class="resource-detail-title resource-title type-h1 text-[var(--notion-ink)] m-0 text-balance">${title}</h1>
-          ${shortDesc ? `<p class="resource-short-description type-body-lg text-[var(--notion-ink-muted)] leading-relaxed m-0 max-w-3xl">${escapeHtml(shortDesc)}</p>` : ''}
-          ${data.publishedAt ? `<div class="resource-date-row"><time datetime="${escapeHtml(data.publishedAt)}" class="resource-date type-caption text-[var(--notion-ink-muted)]">Published ${escapeHtml(data.publishedAt)}</time></div>` : ''}
-          <div class="resource-top-actions flex items-center gap-2.5 pt-2 border-t border-[var(--notion-hairline)] flex-wrap" aria-label="Resource actions">
-            ${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(dynamicPdfName)}" class="action-btn btn-save-pdf btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline"><span>Save as PDF</span></a>` : ''}
-            ${docxUrl ? `<a href="${escapeHtml(docxUrl)}" download="${escapeHtml(dynamicDocxName)}" class="action-btn btn-save-docx btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline"><span>Save as DOCX</span></a>` : ''}
-            ${pdfUrl ? `<a href="#view-as-pdf" class="action-btn btn-view-pdf btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline" aria-label="View embedded PDF preview"><span>View as PDF</span></a>` : ''}
-            <button type="button" class="action-btn btn-share-resource btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] cursor-pointer" data-share-btn aria-label="Share resource"><span data-share-label>Share</span></button>
-            <span data-share-feedback class="share-feedback-msg text-[13px] font-medium text-[#13852c] dark:text-[#4ade80]" style="display:none;" role="status" aria-live="polite">Link copied to clipboard</span>
+          <h1 class="resource-detail-title resource-title type-h1 text-[var(--ink-primary)] m-0 text-balance">${title}</h1>
+          ${shortDesc ? `<p class="resource-short-description type-body-lg text-[var(--ink-muted)] leading-relaxed m-0 max-w-2xl">${escapeHtml(shortDesc)}</p>` : ''}
+          ${data.publishedAt ? `<div class="resource-date-row"><time datetime="${escapeHtml(data.publishedAt)}" class="resource-date type-caption text-[var(--ink-muted)]">Published ${escapeHtml(data.publishedAt)}</time></div>` : ''}
+          <div class="resource-top-actions flex items-center gap-2 pt-3 border-t border-[var(--border-hairline)] flex-wrap" aria-label="Resource actions">
+            ${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(dynamicPdfName)}" class="action-btn btn-save-pdf btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline"><span>Save as PDF</span></a>` : ''}
+            ${docxUrl ? `<a href="${escapeHtml(docxUrl)}" download="${escapeHtml(dynamicDocxName)}" class="action-btn btn-save-docx btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline"><span>Save as DOCX</span></a>` : ''}
+            ${pdfUrl ? `<a href="#view-as-pdf" class="action-btn btn-view-pdf btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline" aria-label="View embedded PDF preview"><span>View as PDF</span></a>` : ''}
+            <button type="button" class="action-btn btn-share-resource btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] cursor-pointer" data-share-btn aria-label="Share resource"><span data-share-label>Share</span></button>
+            <span data-share-feedback class="share-feedback-msg text-[13px] font-medium text-[var(--status-success)] px-1" style="display:none;" role="status" aria-live="polite">Link copied to clipboard</span>
           </div>
         </header>
 
-        <div class="h-px bg-[var(--notion-hairline)] w-full" role="separator"></div>
+        <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
 
-        ${isSafePublicUrl(data.coverImage) ? `<figure class="resource-cover-figure rounded-[16px] overflow-hidden border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] m-0"><img src="${escapeHtml(data.coverImage)}" alt="${escapeHtml(data.thumbnailAlt || data.title)}" class="resource-cover-img w-full max-h-80 object-cover block" /></figure>` : ''}
-        ${data.fullDescription ? `<div class="resource-full-description rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-5 sm:p-6 type-body-md text-[var(--notion-ink-secondary)] leading-relaxed shadow-[var(--shadow-notion-flat)]"><p class="m-0">${escapeHtml(data.fullDescription)}</p></div>` : ''}
+        ${isSafePublicUrl(data.coverImage) ? `<figure class="resource-cover-figure rounded-[14px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] m-0"><img src="${escapeHtml(data.coverImage)}" alt="${escapeHtml(data.thumbnailAlt || data.title)}" class="resource-cover-img w-full max-h-80 object-cover block" /></figure>` : ''}
+        ${data.fullDescription ? `<div class="resource-full-description surface-grouped p-5 sm:p-6 type-body-md text-[var(--ink-secondary)] leading-relaxed"><p class="m-0">${escapeHtml(data.fullDescription)}</p></div>` : ''}
 
         ${attachments.length > 0 ? `
           <section id="downloadable-resources" class="resource-section attachments-section flex flex-col gap-4">
-            <h2 id="attachments-section-heading" class="section-heading type-h2 text-[var(--notion-ink)] m-0">${escapeHtml(data.detailActionLabel || 'Download Resources')}</h2>
+            <h2 id="attachments-section-heading" class="section-heading type-h2 text-[var(--ink-primary)] m-0">${escapeHtml(data.detailActionLabel || 'Download Resources')}</h2>
             <div class="attachments-list flex flex-col gap-3">${renderAttachmentsHtml(attachments)}</div>
           </section>
         ` : ''}
 
         ${externalLinks.length > 0 ? `
           <section class="resource-section external-links-section flex flex-col gap-3">
-            <h2 class="section-heading type-h3 text-[var(--notion-ink)] m-0">External Links</h2>
+            <h2 class="section-heading type-h3 text-[var(--ink-primary)] m-0">External Links</h2>
             <div class="external-links-list flex flex-col gap-2.5">
               ${externalLinks.map((lnk: any) => `
-                <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" class="external-link-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all no-underline text-inherit group">
+                <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" class="external-link-card surface-card p-4 sm:p-5 flex items-center justify-between gap-4 no-underline text-inherit group">
                   <div>
-                    <div class="text-[15px] font-semibold text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors">${escapeHtml(lnk.label)}</div>
-                    ${lnk.description ? `<div class="text-[13px] text-[var(--notion-ink-muted)]">${escapeHtml(lnk.description)}</div>` : ''}
+                    <div class="text-[15px] font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors">${escapeHtml(lnk.label)}</div>
+                    ${lnk.description ? `<div class="text-[13px] text-[var(--ink-muted)]">${escapeHtml(lnk.description)}</div>` : ''}
                   </div>
-                  <span class="text-[13px] font-medium text-[var(--notion-link)]">Open ↗</span>
+                  <span class="text-[13px] font-medium text-[var(--ink-muted)] group-hover:text-[var(--accent-text)]">Open ↗</span>
                 </a>
               `).join('')}
             </div>
           </section>
         ` : ''}
 
-        ${bodyHtml ? `<section class="resource-section written-content-section rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-6 sm:p-10 flex flex-col gap-6"><div class="main-educational-content flex flex-col gap-6"><div class="resource-document-content notion-prose resource-content editorial-reading-container max-w-none space-y-4">${bodyHtml}</div>${resolveLegacyBottomYoutubeHtml(data)}</div></section>` : ''}
+        ${bodyHtml ? `<section class="resource-section written-content-section flex flex-col gap-6"><div class="main-educational-content flex flex-col gap-6"><div class="resource-document-content editorial-prose resource-content editorial-reading-container max-w-none space-y-4">${bodyHtml}</div>${resolveLegacyBottomYoutubeHtml(data)}</div></section>` : ''}
 
-        ${generatedSectionInner ? `<section class="resource-section generated-documents-section flex flex-col gap-4" aria-labelledby="generated-documents-heading">${generatedSectionInner}</section>` : ''}
+        ${generatedSectionInner ? `<section class="resource-section generated-documents-section flex flex-col gap-4 pt-4 border-t border-[var(--border-hairline)]" aria-labelledby="generated-documents-heading">${generatedSectionInner}</section>` : ''}
 
         ${pdfUrl ? `
-          <section id="view-as-pdf" class="resource-section pdf-preview-section rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] overflow-hidden shadow-[var(--shadow-notion-soft)] scroll-mt-20">
-            <div class="preview-header flex items-center justify-between gap-3 p-4 sm:p-5 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] flex-wrap">
-              <h2 id="pdf-preview-heading" class="section-heading type-title text-[18px] text-[var(--notion-ink)] m-0">View as PDF</h2>
+          <section id="view-as-pdf" class="resource-section pdf-preview-section rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] overflow-hidden scroll-mt-20">
+            <div class="preview-header flex items-center justify-between gap-3 p-4 sm:p-5 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] flex-wrap">
+              <h2 id="pdf-preview-heading" class="section-heading type-title text-[17px] text-[var(--ink-primary)] m-0">View as PDF</h2>
               <div class="preview-actions-bar flex items-center gap-2 flex-wrap">
-                <a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(dynamicPdfName)}" class="preview-action-btn btn-download-pdf btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline"><span>Download PDF</span></a>
-                ${docxUrl ? `<a href="${escapeHtml(docxUrl)}" download="${escapeHtml(dynamicDocxName)}" class="preview-action-btn btn-save-docx btn notion-btn-primary inline-flex items-center gap-1.5 text-[14px] no-underline"><span>Save as DOCX</span></a>` : ''}
+                <a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(dynamicPdfName)}" class="preview-action-btn btn-download-pdf btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline"><span>Download PDF</span></a>
+                ${docxUrl ? `<a href="${escapeHtml(docxUrl)}" download="${escapeHtml(dynamicDocxName)}" class="preview-action-btn btn-save-docx btn btn-primary inline-flex items-center gap-1.5 text-[13.5px] no-underline"><span>Save as DOCX</span></a>` : ''}
               </div>
             </div>
-            <div class="preview-viewer-container relative w-full h-[580px] sm:h-[640px] bg-[var(--notion-surface)]" id="pdf-viewer-frame">
-              <div data-pdf-loading class="hidden absolute inset-0 flex items-center justify-center bg-[var(--notion-surface)]/90 text-[13px] text-[var(--notion-ink-muted)] z-10 pointer-events-none">Loading PDF preview…</div>
+            <div class="preview-viewer-container relative w-full h-[580px] sm:h-[640px] bg-[var(--bg-elevated)]" id="pdf-viewer-frame">
+              <div data-pdf-loading class="hidden absolute inset-0 flex items-center justify-center bg-[var(--bg-elevated)]/90 text-[13px] text-[var(--ink-muted)] z-10 pointer-events-none">Loading PDF preview…</div>
               <object data="" type="application/pdf" class="pdf-object w-full h-full border-0 block"><iframe src="" class="pdf-iframe w-full h-full border-0" loading="lazy"></iframe></object>
             </div>
           </section>
         ` : ''}
-        <nav class="resource-adjacent-nav pt-8 mt-8 border-t border-[var(--notion-hairline)]" aria-label="Adjacent resources"><div class="adjacent-links-row flex items-stretch justify-between gap-4 flex-col sm:flex-row"></div></nav>
+        <nav class="resource-adjacent-nav pt-8 mt-4 border-t border-[var(--border-hairline)]" aria-label="Adjacent resources"><div class="adjacent-links-row flex items-stretch justify-between gap-4 flex-col sm:flex-row"></div></nav>
       </article>
     </div>
   `;
@@ -743,21 +743,21 @@ async function syncResourceDetail(db: any, resourceId: string) {
         if (!fallbackBox) {
           fallbackBox = document.createElement('div');
           fallbackBox.id = 'live-not-available-box';
-          fallbackBox.className = 'rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-8 sm:p-12 shadow-[var(--shadow-notion-soft)] max-w-xl mx-auto text-center flex flex-col items-center gap-5';
+          fallbackBox.className = 'py-12 sm:py-16 max-w-lg mx-auto text-center flex flex-col items-center gap-5';
           fallbackBox.innerHTML = `
-            <div class="not-found-badge inline-flex items-center gap-2 px-3 py-1 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+            <div class="not-found-badge badge-pill">
               <span>Resource #${escapeHtml(resourceId)}</span>
-              <span class="text-[var(--notion-ink-faint)]">•</span>
+              <span class="text-[var(--ink-faint)]">•</span>
               <span>Unavailable</span>
             </div>
-            <h1 class="type-h1 text-[var(--notion-ink)] m-0">
+            <h1 class="type-h1 text-[var(--ink-primary)] m-0">
               Resource Not Available
             </h1>
-            <p class="type-body-md text-[var(--notion-ink-muted)] max-w-md mx-auto leading-relaxed m-0">
+            <p class="type-body-md text-[var(--ink-muted)] max-w-md mx-auto leading-relaxed m-0">
               This educational resource is currently not available in the public archive.
             </p>
             <div class="pt-2">
-              <a href="/resources" class="notion-btn-primary inline-flex items-center gap-2 no-underline">
+              <a href="/resources" class="btn-primary inline-flex items-center gap-2 no-underline">
                 <span>View Available Resources</span>
               </a>
             </div>
@@ -786,21 +786,21 @@ async function syncResourceDetail(db: any, resourceId: string) {
             const nextRes = idx < liveList.length - 1 ? liveList[idx + 1] : null;
             dynamicNav.innerHTML = `
               ${prevRes ? `
-                <a href="/resources/${escapeHtml(prevRes.id || prevRes.resourceNumber)}" class="adjacent-nav-link adjacent-prev group flex items-center gap-3 p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:border-[var(--border-strong)] transition-all flex-1 max-w-sm no-underline" aria-label="Previous Resource: ${escapeHtml(prevRes.title)}">
-                  <span class="nav-dir-arrow text-[var(--notion-ink-muted)] group-hover:text-[var(--notion-link)] transition-colors" aria-hidden="true">←</span>
+                <a href="/resources/${escapeHtml(prevRes.id || prevRes.resourceNumber)}" class="adjacent-nav-link adjacent-prev surface-card group flex items-center gap-3 p-5 sm:p-6 flex-1 max-w-sm no-underline" aria-label="Previous Resource: ${escapeHtml(prevRes.title)}">
+                  <span class="nav-dir-arrow text-[var(--ink-muted)] group-hover:text-[var(--accent-text)] transition-colors" aria-hidden="true">←</span>
                   <div class="nav-text-group flex flex-col gap-1 min-w-0">
-                    <span class="nav-label type-eyebrow uppercase text-[var(--notion-ink-muted)]">Previous Resource</span>
-                    <span class="nav-resource-title type-title text-[16px] text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors truncate">${escapeHtml(prevRes.title)}</span>
+                    <span class="nav-label type-caption text-[var(--ink-muted)]">Previous Resource</span>
+                    <span class="nav-resource-title type-title text-[16px] text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors truncate">${escapeHtml(prevRes.title)}</span>
                   </div>
                 </a>
               ` : '<div class="adjacent-empty flex-1"></div>'}
               ${nextRes ? `
-                <a href="/resources/${escapeHtml(nextRes.id || nextRes.resourceNumber)}" class="adjacent-nav-link adjacent-next group flex items-center justify-between gap-3 p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:border-[var(--border-strong)] transition-all flex-1 max-w-sm sm:ml-auto text-right no-underline" aria-label="Next Resource: ${escapeHtml(nextRes.title)}">
+                <a href="/resources/${escapeHtml(nextRes.id || nextRes.resourceNumber)}" class="adjacent-nav-link adjacent-next surface-card group flex items-center justify-between gap-3 p-5 sm:p-6 flex-1 max-w-sm sm:ml-auto text-right no-underline" aria-label="Next Resource: ${escapeHtml(nextRes.title)}">
                   <div class="nav-text-group flex flex-col gap-1 min-w-0 text-left sm:text-right">
-                    <span class="nav-label type-eyebrow uppercase text-[var(--notion-ink-muted)]">Next Resource</span>
-                    <span class="nav-resource-title type-title text-[16px] text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors truncate">${escapeHtml(nextRes.title)}</span>
+                    <span class="nav-label type-caption text-[var(--ink-muted)]">Next Resource</span>
+                    <span class="nav-resource-title type-title text-[16px] text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors truncate">${escapeHtml(nextRes.title)}</span>
                   </div>
-                  <span class="nav-dir-arrow text-[var(--notion-ink-muted)] group-hover:text-[var(--notion-link)] transition-colors" aria-hidden="true">→</span>
+                  <span class="nav-dir-arrow text-[var(--ink-muted)] group-hover:text-[var(--accent-text)] transition-colors" aria-hidden="true">→</span>
                 </a>
               ` : '<div class="adjacent-empty flex-1"></div>'}
             `;
@@ -839,21 +839,21 @@ async function syncResourceDetail(db: any, resourceId: string) {
           const nextRes = idx < liveList.length - 1 ? liveList[idx + 1] : null;
           navAdjacentEl.innerHTML = `
             ${prevRes ? `
-              <a href="/resources/${escapeHtml(prevRes.id || prevRes.resourceNumber)}" class="adjacent-nav-link adjacent-prev group flex items-center gap-3 p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:border-[var(--border-strong)] transition-all flex-1 max-w-sm no-underline" aria-label="Previous Resource: ${escapeHtml(prevRes.title)}">
-                <span class="nav-dir-arrow text-[var(--notion-ink-muted)] group-hover:text-[var(--notion-link)] transition-colors" aria-hidden="true">←</span>
+              <a href="/resources/${escapeHtml(prevRes.id || prevRes.resourceNumber)}" class="adjacent-nav-link adjacent-prev surface-card group flex items-center gap-3 p-5 sm:p-6 flex-1 max-w-sm no-underline" aria-label="Previous Resource: ${escapeHtml(prevRes.title)}">
+                <span class="nav-dir-arrow text-[var(--ink-muted)] group-hover:text-[var(--accent-text)] transition-colors" aria-hidden="true">←</span>
                 <div class="nav-text-group flex flex-col gap-1 min-w-0">
-                  <span class="nav-label type-eyebrow uppercase text-[var(--notion-ink-muted)]">Previous Resource</span>
-                  <span class="nav-resource-title type-title text-[16px] text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors truncate">${escapeHtml(prevRes.title)}</span>
+                  <span class="nav-label type-caption text-[var(--ink-muted)]">Previous Resource</span>
+                  <span class="nav-resource-title type-title text-[16px] text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors truncate">${escapeHtml(prevRes.title)}</span>
                 </div>
               </a>
             ` : '<div class="adjacent-empty flex-1"></div>'}
             ${nextRes ? `
-              <a href="/resources/${escapeHtml(nextRes.id || nextRes.resourceNumber)}" class="adjacent-nav-link adjacent-next group flex items-center justify-between gap-3 p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:border-[var(--border-strong)] transition-all flex-1 max-w-sm sm:ml-auto text-right no-underline" aria-label="Next Resource: ${escapeHtml(nextRes.title)}">
+              <a href="/resources/${escapeHtml(nextRes.id || nextRes.resourceNumber)}" class="adjacent-nav-link adjacent-next surface-card group flex items-center justify-between gap-3 p-5 sm:p-6 flex-1 max-w-sm sm:ml-auto text-right no-underline" aria-label="Next Resource: ${escapeHtml(nextRes.title)}">
                 <div class="nav-text-group flex flex-col gap-1 min-w-0 text-left sm:text-right">
-                  <span class="nav-label type-eyebrow uppercase text-[var(--notion-ink-muted)]">Next Resource</span>
-                  <span class="nav-resource-title type-title text-[16px] text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors truncate">${escapeHtml(nextRes.title)}</span>
+                  <span class="nav-label type-caption text-[var(--ink-muted)]">Next Resource</span>
+                  <span class="nav-resource-title type-title text-[16px] text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors truncate">${escapeHtml(nextRes.title)}</span>
                 </div>
-                <span class="nav-dir-arrow text-[var(--notion-ink-muted)] group-hover:text-[var(--notion-link)] transition-colors" aria-hidden="true">→</span>
+                <span class="nav-dir-arrow text-[var(--ink-muted)] group-hover:text-[var(--accent-text)] transition-colors" aria-hidden="true">→</span>
               </a>
             ` : '<div class="adjacent-empty flex-1"></div>'}
           `;
@@ -873,7 +873,7 @@ async function syncResourceDetail(db: any, resourceId: string) {
         existingShortDesc.textContent = shortDescText;
       } else if (titleEl) {
         const p = document.createElement('p');
-        p.className = 'resource-short-description type-body-lg text-[var(--notion-ink-muted)] leading-relaxed m-0 max-w-3xl';
+        p.className = 'resource-short-description type-body-lg text-[var(--ink-muted)] leading-relaxed m-0 max-w-2xl';
         p.textContent = shortDescText;
         titleEl.after(p);
       }
@@ -900,7 +900,7 @@ async function syncResourceDetail(db: any, resourceId: string) {
         const divider = articleEl.querySelector('header + div[role="separator"]');
         if (divider) {
           const fig = document.createElement('figure');
-          fig.className = 'resource-cover-figure rounded-[16px] overflow-hidden border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] m-0';
+          fig.className = 'resource-cover-figure rounded-[14px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] m-0';
           fig.innerHTML = `<img src="${escapeHtml(data.coverImage)}" alt="${escapeHtml(data.thumbnailAlt || data.title)}" class="resource-cover-img w-full max-h-80 object-cover block" loading="lazy" />`;
           divider.after(fig);
         }
@@ -918,7 +918,7 @@ async function syncResourceDetail(db: any, resourceId: string) {
         const anchor = articleEl.querySelector('.resource-cover-figure') || articleEl.querySelector('header + div[role="separator"]');
         if (anchor) {
           const div = document.createElement('div');
-          div.className = 'resource-full-description rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-5 sm:p-6 type-body-md text-[var(--notion-ink-secondary)] leading-relaxed shadow-[var(--shadow-notion-flat)]';
+          div.className = 'resource-full-description surface-grouped p-5 sm:p-6 type-body-md text-[var(--ink-secondary)] leading-relaxed';
           div.innerHTML = `<p class="m-0">${escapeHtml(data.fullDescription)}</p>`;
           anchor.after(div);
         }
@@ -997,15 +997,15 @@ async function syncResourceDetail(db: any, resourceId: string) {
         const navAdjacent = articleEl.querySelector('.resource-adjacent-nav');
         pdfSection = document.createElement('section');
         pdfSection.id = 'view-as-pdf';
-        pdfSection.className = 'resource-section pdf-preview-section rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] overflow-hidden shadow-[var(--shadow-notion-soft)] scroll-mt-20';
+        pdfSection.className = 'resource-section pdf-preview-section rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] overflow-hidden scroll-mt-20';
         pdfSection.innerHTML = `
-          <div class="preview-header flex items-center justify-between gap-3 p-4 sm:p-5 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] flex-wrap">
-            <h2 id="pdf-preview-heading" class="section-heading type-title text-[18px] text-[var(--notion-ink)] m-0">View as PDF</h2>
+          <div class="preview-header flex items-center justify-between gap-3 p-4 sm:p-5 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] flex-wrap">
+            <h2 id="pdf-preview-heading" class="section-heading type-title text-[17px] text-[var(--ink-primary)] m-0">View as PDF</h2>
             <div class="preview-actions-bar flex items-center gap-2 flex-wrap">
-              <a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(dynamicPdfName)}" class="preview-action-btn btn-download-pdf btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline"><span>Download PDF</span></a>
+              <a href="${escapeHtml(pdfUrl)}" download="${escapeHtml(dynamicPdfName)}" class="preview-action-btn btn-download-pdf btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline"><span>Download PDF</span></a>
             </div>
           </div>
-          <div class="preview-viewer-container w-full h-[580px] sm:h-[640px] bg-[var(--notion-surface)]" id="pdf-viewer-frame">
+          <div class="preview-viewer-container w-full h-[580px] sm:h-[640px] bg-[var(--bg-elevated)]" id="pdf-viewer-frame">
             <object data="" type="application/pdf" class="pdf-object w-full h-full border-0 block"><iframe src="" class="pdf-iframe w-full h-full border-0" loading="lazy"></iframe></object>
           </div>
         `;
@@ -1062,7 +1062,7 @@ async function syncResourceDetail(db: any, resourceId: string) {
             sec.className = 'resource-section attachments-section flex flex-col gap-4';
             sec.innerHTML = `
               <div class="section-header">
-                <h2 id="attachments-section-heading" class="section-heading type-h2 text-[var(--notion-ink)] m-0">${escapeHtml(data.detailActionLabel || 'Download Resources')}</h2>
+                <h2 id="attachments-section-heading" class="section-heading type-h2 text-[var(--ink-primary)] m-0">${escapeHtml(data.detailActionLabel || 'Download Resources')}</h2>
               </div>
               <div class="attachments-list flex flex-col gap-3">${renderAttachmentsHtml(visibleAtts)}</div>
             `;
@@ -1081,15 +1081,15 @@ async function syncResourceDetail(db: any, resourceId: string) {
     const existingExtSec = articleEl.querySelector<HTMLElement>('.external-links-section');
     if (extLinks.length > 0) {
       const extHtml = `
-        <h2 class="section-heading type-h3 text-[var(--notion-ink)] m-0">External Links</h2>
+        <h2 class="section-heading type-h3 text-[var(--ink-primary)] m-0">External Links</h2>
         <div class="external-links-list flex flex-col gap-2.5">
           ${extLinks.map((lnk: any) => `
-            <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" class="external-link-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all no-underline text-inherit group">
+            <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" class="external-link-card surface-card p-4 sm:p-5 flex items-center justify-between gap-4 no-underline text-inherit group">
               <div class="space-y-0.5">
-                <div class="text-[15px] font-semibold text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors">${escapeHtml(lnk.label)}</div>
-                ${lnk.description ? `<div class="text-[13px] text-[var(--notion-ink-muted)]">${escapeHtml(lnk.description)}</div>` : ''}
+                <div class="text-[15px] font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors">${escapeHtml(lnk.label)}</div>
+                ${lnk.description ? `<div class="text-[13px] text-[var(--ink-muted)]">${escapeHtml(lnk.description)}</div>` : ''}
               </div>
-              <span class="text-[13px] font-medium text-[var(--notion-link)] shrink-0">Open ↗</span>
+              <span class="text-[13px] font-medium text-[var(--ink-muted)] group-hover:text-[var(--accent-text)] shrink-0">Open ↗</span>
             </a>
           `).join('')}
         </div>
@@ -1117,8 +1117,8 @@ async function syncResourceDetail(db: any, resourceId: string) {
     if (bodyHtml.trim()) {
       if (!contentSection) {
         contentSection = document.createElement('section');
-        contentSection.className = 'resource-section written-content-section rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-6 sm:p-10 flex flex-col gap-6';
-        contentSection.innerHTML = `<div class="main-educational-content flex flex-col gap-6"><div class="resource-document-content notion-prose resource-content editorial-reading-container max-w-none space-y-4"></div></div>`;
+        contentSection.className = 'resource-section written-content-section flex flex-col gap-6';
+        contentSection.innerHTML = `<div class="main-educational-content flex flex-col gap-6"><div class="resource-document-content editorial-prose resource-content editorial-reading-container max-w-none space-y-4"></div></div>`;
         const anchor = articleEl.querySelector('.external-links-section') || articleEl.querySelector('.attachments-section') || articleEl.querySelector('header + div[role="separator"]');
         if (anchor) {
           anchor.after(contentSection);
@@ -1180,22 +1180,19 @@ async function syncJournalCatalog(db: any) {
       }
     } else {
       existing = document.createElement('article');
-      existing.className = 'journal-entry-item p-6 sm:p-8 group hover:bg-[var(--notion-canvas-soft)]/60 transition-colors';
+      existing.className = 'journal-entry-item py-7 sm:py-9 group';
       existing.setAttribute('role', 'article');
       existing.setAttribute('data-journal-slug', article.slug);
       existing.innerHTML = `
-        <a href="/journal/${escapeHtml(article.slug)}" class="entry-link block no-underline text-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0075de]/40 rounded-[8px]" aria-label="Read entry: ${escapeHtml(article.title)}">
-          <div class="flex items-start gap-3 mb-2.5">
-            <span class="mt-2.5 w-2.5 h-2.5 rounded-full shrink-0 bg-[var(--notion-accent-purple)]" aria-hidden="true"></span>
-            <h2 class="entry-title type-h2 text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors m-0 leading-snug">
-              ${escapeHtml(article.title)}
-            </h2>
-          </div>
-          <p class="entry-excerpt type-body-md font-normal text-[var(--notion-ink-muted)] leading-relaxed m-0 mb-4 max-w-2xl pl-5.5">
+        <a href="/journal/${escapeHtml(article.slug)}" class="entry-link block no-underline text-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] rounded-[8px]" aria-label="Read entry: ${escapeHtml(article.title)}">
+          <h2 class="entry-title type-h2 text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2.5 leading-snug">
+            ${escapeHtml(article.title)}
+          </h2>
+          <p class="entry-excerpt type-body-md font-normal text-[var(--ink-muted)] leading-relaxed m-0 mb-4 max-w-2xl">
             ${escapeHtml(article.excerpt || '')}
           </p>
-          <div class="entry-action flex items-center text-[14px] font-medium text-[var(--notion-link)] pl-5.5">
-            <span class="inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+          <div class="entry-action flex items-center text-[14px] font-medium text-[var(--accent-text)]">
+            <span class="inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
               <span>Read entry</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="entry-arrow transition-colors"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </span>
@@ -1237,20 +1234,20 @@ async function syncJournalDetail(db: any, slug: string) {
     if (!existsAndPublished) {
       if (articleEl) {
         articleEl.innerHTML = `
-          <div class="rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] max-w-xl mx-auto text-center flex flex-col items-center gap-5 p-8 sm:p-12">
-            <div class="not-found-badge inline-flex items-center gap-2 px-3 py-1 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+          <div class="max-w-lg mx-auto text-center flex flex-col items-center gap-5 py-12 sm:py-16">
+            <div class="not-found-badge badge-pill">
               <span>Journal</span>
-              <span class="text-[var(--notion-ink-faint)]">•</span>
+              <span class="text-[var(--ink-faint)]">•</span>
               <span>Unavailable</span>
             </div>
-            <h1 class="type-h1 text-[var(--notion-ink)] m-0">
+            <h1 class="type-h1 text-[var(--ink-primary)] m-0">
               Article Not Available
             </h1>
-            <p class="type-body-md text-[var(--notion-ink-muted)] max-w-md mx-auto leading-relaxed m-0">
+            <p class="type-body-md text-[var(--ink-muted)] max-w-md mx-auto leading-relaxed m-0">
               This journal article is currently not published or has been moved.
             </p>
             <div class="pt-2">
-              <a href="/journal" class="notion-btn-primary inline-flex items-center gap-2 no-underline">
+              <a href="/journal" class="btn-primary inline-flex items-center gap-2 no-underline">
                 <span>Return to Journal</span>
               </a>
             </div>
@@ -1264,19 +1261,19 @@ async function syncJournalDetail(db: any, slug: string) {
 
     if (!articleEl && errorCard && mainContent) {
       mainContent.innerHTML = `
-        <article class="page-container journal-article-page max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 space-y-8" data-journal-slug="${escapeHtml(slug)}">
+        <article class="page-container journal-article-page max-w-[780px] mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 space-y-10" data-journal-slug="${escapeHtml(slug)}">
           <nav class="article-nav-crumb" aria-label="Journal Navigation">
-            <a href="/journal" class="journal-back-link notion-btn-utility inline-flex items-center gap-1.5 no-underline group">
+            <a href="/journal" class="journal-back-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors no-underline py-1">
               <span>← Back to Journal</span>
             </a>
           </nav>
-          <div class="rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-6 sm:p-10 md:p-12">
-            <header class="article-header max-w-[760px]">
-              <h1 class="article-title type-h1 text-[var(--notion-ink)] m-0 text-balance leading-tight">${escapeHtml(data.title)}</h1>
+          <div class="flex flex-col">
+            <header class="article-header">
+              <h1 class="article-title type-h1 text-[var(--ink-primary)] m-0 text-balance leading-tight">${escapeHtml(data.title)}</h1>
             </header>
-            <div class="h-px bg-[var(--notion-hairline)] w-full my-6 sm:my-8" role="separator"></div>
-            <div class="article-content space-y-6 max-w-[760px]">
-              <div class="journal-document-content notion-prose">${bodyHtml}</div>
+            <div class="h-px bg-[var(--border-hairline)] w-full my-7 sm:my-8" role="separator"></div>
+            <div class="article-content space-y-6">
+              <div class="journal-document-content editorial-prose">${bodyHtml}</div>
             </div>
           </div>
         </article>
@@ -1298,7 +1295,7 @@ async function syncJournalDetail(db: any, slug: string) {
       if (richContainer && richContainer.innerHTML !== bodyHtml) {
         richContainer.innerHTML = bodyHtml;
       } else if (!richContainer && contentWrapper && isAdminEdited) {
-        contentWrapper.innerHTML = `<div class="journal-document-content notion-prose">${bodyHtml}</div>`;
+        contentWrapper.innerHTML = `<div class="journal-document-content editorial-prose">${bodyHtml}</div>`;
       }
     }
   } catch (err) {
@@ -1393,37 +1390,31 @@ async function syncHomepage(db: any) {
       }
       displayed = displayed.slice(0, count);
 
-      const stickerColors = ['#62aef0', '#d6b6f6', '#2a9d99', '#ff64c8', '#dd5b00', '#1aae39'];
       featuredList.innerHTML = displayed
         .map(
-          (res, fIdx) => {
-            const stickerColor = stickerColors[fIdx % stickerColors.length];
-            return `
-          <article class="featured-card notion-feature-card-elevated group relative flex flex-col h-full overflow-hidden" role="listitem" data-featured-resource-number="${escapeHtml(res.resourceNumber)}" data-featured-resource-id="${escapeHtml(res.id || res.resourceNumber)}">
-            <div class="h-1 w-12 rounded-full mb-4" style="background-color: ${stickerColor};" aria-hidden="true"></div>
+          (res) => `
+          <article class="featured-card surface-card group relative flex flex-col h-full p-6" role="listitem" data-featured-resource-number="${escapeHtml(res.resourceNumber)}" data-featured-resource-id="${escapeHtml(res.id || res.resourceNumber)}">
             <a href="/resources/${escapeHtml(res.id || res.resourceNumber)}" class="featured-card-link flex flex-col flex-1 no-underline text-inherit" aria-label="Resource ${escapeHtml(res.resourceNumber)}: ${escapeHtml(res.title)}">
-              <div class="card-meta-row flex items-center justify-between gap-2 mb-3">
-                <span class="res-num-badge notion-badge-pill bg-[var(--notion-canvas-soft)]">
+              <div class="card-meta-row flex items-center justify-between gap-2 mb-3.5">
+                <span class="res-num-badge badge-pill">
                   NO. ${escapeHtml(res.resourceNumber)}
                 </span>
-                <span class="notion-sticker-dot" style="background-color: ${stickerColor};" aria-hidden="true"></span>
               </div>
-              <h3 class="card-title type-h3 text-foreground m-0 mb-2.5">
+              <h3 class="card-title type-h3 text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2">
                 ${escapeHtml(res.title)}
               </h3>
-              <p class="card-desc type-body-md text-[var(--notion-ink-muted)] line-clamp-3 mb-5 flex-1 m-0">
+              <p class="card-desc type-body-sm text-[var(--ink-muted)] line-clamp-3 mb-6 flex-1 m-0 leading-relaxed">
                 ${escapeHtml(res.description || '')}
               </p>
-              <div class="card-footer flex items-center justify-end pt-3.5 mt-auto border-t border-border">
-                <span class="card-action inline-flex items-center gap-1.5 font-medium text-[#0075de] dark:text-[#5ca8f5] text-[15px] group-hover:translate-x-0.5 transition-transform">
+              <div class="card-footer flex items-center justify-end pt-4 mt-auto border-t border-[var(--border-hairline)]">
+                <span class="card-action inline-flex items-center gap-1.5 font-medium text-[var(--accent-text)] text-[14px] group-hover:translate-x-0.5 transition-transform">
                   <span>${escapeHtml(res.cardActionLabel || 'Open')}</span>
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="action-arrow"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                 </span>
               </div>
             </a>
           </article>
-        `;
-          }
+        `
         )
         .join('');
     }
@@ -1462,15 +1453,15 @@ async function syncAboutPage(db: any) {
           .map((para: string, idx: number) => {
             const cls =
               idx === 0
-                ? 'about-lead type-body-lg text-[var(--notion-ink)] leading-relaxed font-normal m-0'
+                ? 'about-lead type-body-lg text-[var(--ink-primary)] leading-relaxed font-normal m-0'
                 : idx === 1
-                ? 'about-body-text type-body-md text-[var(--notion-ink-secondary)] leading-relaxed font-normal m-0'
-                : 'about-sublead type-body-md text-[var(--notion-ink-muted)] leading-relaxed font-normal m-0';
+                ? 'about-body-text type-body-md text-[var(--ink-secondary)] leading-relaxed font-normal m-0'
+                : 'about-sublead type-body-md text-[var(--ink-muted)] leading-relaxed font-normal m-0';
             if (idx === 0 && para.includes('RisePaisa')) {
               const parts = para.split('RisePaisa');
               const linked =
                 escapeHtml(parts[0]) +
-                '<a href="https://risepaisa.com" target="_blank" rel="noopener noreferrer" class="brand-link font-semibold text-[var(--notion-link)] underline decoration-[var(--notion-link)]/35 underline-offset-4 hover:decoration-[var(--notion-link)] transition-colors" aria-label="RisePaisa (opens in a new tab)">RisePaisa</a>' +
+                '<a href="https://risepaisa.com" target="_blank" rel="noopener noreferrer" class="brand-link inline-link font-medium" aria-label="RisePaisa (opens in a new tab)">RisePaisa</a>' +
                 escapeHtml(parts.slice(1).join('RisePaisa'));
               return `<p class="${cls}">${linked}</p>`;
             }
@@ -1484,19 +1475,17 @@ async function syncAboutPage(db: any) {
       const workGrid = aboutPageEl.querySelector<HTMLElement>('.work-grid');
       if (workGrid) {
         const visibleWork = aboutData.workEntries.filter((w: any) => w.visible !== false);
-        const workStickers = ['var(--notion-accent-sky)', 'var(--notion-accent-purple)', 'var(--notion-accent-teal)'];
         workGrid.innerHTML = visibleWork
-          .map((item: any, wIdx: number) => `
-            <article class="entry-card work-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:-translate-y-0.5 transition-all flex flex-col h-full p-6">
+          .map((item: any) => `
+            <article class="entry-card work-card surface-card flex flex-col h-full p-6">
               <div class="card-top-bar flex items-center justify-between gap-2 mb-4">
-                <span class="entry-index inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">${escapeHtml(item.index)}</span>
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${workStickers[wIdx % workStickers.length]};" aria-hidden="true"></span>
+                <span class="entry-index badge-pill">${escapeHtml(item.index)}</span>
               </div>
-              <h3 class="card-title type-title text-[var(--notion-ink)] m-0 mb-2">${escapeHtml(item.name)}</h3>
-              <p class="card-detail type-body-sm text-[var(--notion-ink-muted)] leading-relaxed flex-1 m-0 mb-4">${escapeHtml(item.desc)}</p>
+              <h3 class="card-title type-title text-[var(--ink-primary)] m-0 mb-2">${escapeHtml(item.name)}</h3>
+              <p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed flex-1 m-0 mb-5">${escapeHtml(item.desc)}</p>
               ${item.link && isSafePublicUrl(item.link.url) ? `
-                <div class="card-action-wrap mt-auto pt-3.5 border-t border-[var(--notion-hairline)]">
-                  <a href="${escapeHtml(item.link.url)}" ${item.link.isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="entry-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--notion-link)] hover:opacity-80 transition-opacity no-underline group">
+                <div class="card-action-wrap mt-auto pt-4 border-t border-[var(--border-hairline)]">
+                  <a href="${escapeHtml(item.link.url)}" ${item.link.isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="entry-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent-text)] hover:underline underline-offset-4 transition-opacity no-underline group py-1">
                     <span>${escapeHtml(item.link.text)}</span>
                   </a>
                 </div>
@@ -1513,17 +1502,16 @@ async function syncAboutPage(db: any) {
         const visibleMedia = aboutData.mediaEntries.filter((m: any) => m.visible !== false);
         mediaList.innerHTML = visibleMedia
           .map((m: any) => `
-            <article class="media-feature-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all p-6 sm:p-7 flex flex-col gap-3">
+            <article class="media-feature-card surface-card p-6 sm:p-7 flex flex-col gap-3">
               <div class="media-card-header flex items-center justify-between gap-2">
                 <div class="media-badge-group flex items-center gap-2.5 flex-wrap">
-                  <span class="card-role-badge media-role-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">${escapeHtml(m.role)}</span>
-                  <span class="media-format-tag type-eyebrow uppercase text-[var(--notion-ink-muted)]">${escapeHtml(m.format || 'Featured Interview')}</span>
+                  <span class="card-role-badge media-role-badge badge-pill">${escapeHtml(m.role)}</span>
+                  <span class="media-format-tag type-caption text-[var(--ink-muted)]">${escapeHtml(m.format || 'Featured Interview')}</span>
                 </div>
-                <span class="w-2.5 h-2.5 rounded-full bg-[var(--notion-accent-pink)] shrink-0" aria-hidden="true"></span>
               </div>
-              <div class="media-card-body flex flex-col gap-2">
-                <h3 class="media-show-title type-title text-[var(--notion-ink)] m-0">${escapeHtml(m.show)}</h3>
-                <p class="media-show-desc type-body-md text-[var(--notion-ink-muted)] leading-relaxed m-0 max-w-2xl">${escapeHtml(m.desc)}</p>
+              <div class="media-card-body flex flex-col gap-1.5">
+                <h3 class="media-show-title type-title text-[var(--ink-primary)] m-0">${escapeHtml(m.show)}</h3>
+                <p class="media-show-desc type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 max-w-2xl">${escapeHtml(m.desc)}</p>
               </div>
             </article>
           `)
@@ -1537,16 +1525,16 @@ async function syncAboutPage(db: any) {
         const visibleEdu = aboutData.educationEntries.filter((e: any) => e.visible !== false);
         eduGrid.innerHTML = visibleEdu
           .map((edu: any) => `
-            <article class="entry-card education-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all p-6 flex flex-col gap-2.5 h-full">
+            <article class="entry-card education-card surface-card p-6 flex flex-col gap-2.5 h-full">
               <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
-                <span class="entry-index inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">${escapeHtml(edu.index)}</span>
-                ${edu.period ? `<span class="edu-period-tag type-eyebrow text-[var(--notion-ink-muted)]">${escapeHtml(edu.period)}</span>` : ''}
+                <span class="entry-index badge-pill">${escapeHtml(edu.index)}</span>
+                ${edu.period ? `<span class="edu-period-tag type-caption tabular-nums text-[var(--ink-muted)]">${escapeHtml(edu.period)}</span>` : ''}
               </div>
-              <h3 class="card-title type-title text-[var(--notion-ink)] m-0">${escapeHtml(edu.title)}</h3>
-              ${edu.degree ? `<p class="edu-degree-line type-body-sm font-medium text-[var(--notion-ink-secondary)] m-0">${escapeHtml(edu.degree)}</p>` : ''}
-              ${edu.institution ? `<p class="edu-institution-line type-caption text-[var(--notion-ink-muted)] m-0">${escapeHtml(edu.institution)}</p>` : ''}
-              ${edu.desc ? `<p class="card-detail type-body-sm text-[var(--notion-ink-muted)] leading-relaxed m-0 flex-1">${escapeHtml(edu.desc)}</p>` : ''}
-              ${edu.status ? `<div class="edu-status-wrap inline-flex items-center gap-2 pt-3 mt-auto border-t border-[var(--notion-hairline)] text-[13px] font-semibold text-[#13852c] dark:text-[#4ade80]"><span class="status-pulse-dot w-2 h-2 rounded-full bg-[#1aae39] animate-pulse" aria-hidden="true"></span><span class="status-text">${escapeHtml(edu.status)}</span></div>` : ''}
+              <h3 class="card-title type-title text-[var(--ink-primary)] m-0">${escapeHtml(edu.title)}</h3>
+              ${edu.degree ? `<p class="edu-degree-line type-body-sm font-medium text-[var(--ink-secondary)] m-0">${escapeHtml(edu.degree)}</p>` : ''}
+              ${edu.institution ? `<p class="edu-institution-line type-caption text-[var(--ink-muted)] m-0">${escapeHtml(edu.institution)}</p>` : ''}
+              ${edu.desc ? `<p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">${escapeHtml(edu.desc)}</p>` : ''}
+              ${edu.status ? `<div class="edu-status-wrap inline-flex items-center gap-2 pt-3.5 mt-auto border-t border-[var(--border-hairline)] text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(edu.status)}</span></div>` : ''}
             </article>
           `)
           .join('');
@@ -1565,15 +1553,15 @@ async function syncAboutPage(db: any) {
       } else {
         const cardsHtml = visibleExp
           .map((exp: any, eIdx: number) => `
-            <article class="entry-card experience-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all p-6 flex flex-col gap-2.5 h-full">
+            <article class="entry-card experience-card surface-card p-6 flex flex-col gap-2.5 h-full">
               <div class="card-top-bar flex items-center justify-between gap-2 mb-1">
-                <span class="entry-index inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">${escapeHtml(String(eIdx + 1).padStart(2, '0'))}</span>
-                ${exp.period ? `<span class="exp-period-tag type-eyebrow text-[var(--notion-ink-muted)]">${escapeHtml(exp.period)}</span>` : ''}
+                <span class="entry-index badge-pill">${escapeHtml(String(eIdx + 1).padStart(2, '0'))}</span>
+                ${exp.period ? `<span class="exp-period-tag type-caption tabular-nums text-[var(--ink-muted)]">${escapeHtml(exp.period)}</span>` : ''}
               </div>
-              <h3 class="card-title type-title text-[var(--notion-ink)] m-0">${escapeHtml(exp.position)}</h3>
-              <p class="exp-org-line type-body-sm font-medium text-[var(--notion-ink-secondary)] m-0">${escapeHtml(exp.organization)}</p>
-              ${exp.desc ? `<p class="card-detail type-body-sm text-[var(--notion-ink-muted)] leading-relaxed m-0 flex-1">${escapeHtml(exp.desc)}</p>` : ''}
-              ${exp.status ? `<div class="exp-status-wrap inline-flex items-center gap-2 pt-3 mt-auto border-t border-[var(--notion-hairline)] text-[13px] font-semibold text-[#13852c] dark:text-[#4ade80]"><span class="status-pulse-dot w-2 h-2 rounded-full bg-[#1aae39] animate-pulse" aria-hidden="true"></span><span class="status-text">${escapeHtml(exp.status)}</span></div>` : ''}
+              <h3 class="card-title type-title text-[var(--ink-primary)] m-0">${escapeHtml(exp.position)}</h3>
+              <p class="exp-org-line type-body-sm font-medium text-[var(--ink-secondary)] m-0">${escapeHtml(exp.organization)}</p>
+              ${exp.desc ? `<p class="card-detail type-body-sm text-[var(--ink-muted)] leading-relaxed m-0 flex-1">${escapeHtml(exp.desc)}</p>` : ''}
+              ${exp.status ? `<div class="exp-status-wrap inline-flex items-center gap-2 pt-3.5 mt-auto border-t border-[var(--border-hairline)] text-[13px] font-medium text-[var(--status-success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--status-success)] shrink-0" aria-hidden="true"></span><span class="status-text">${escapeHtml(exp.status)}</span></div>` : ''}
             </article>
           `)
           .join('');
@@ -1584,20 +1572,20 @@ async function syncAboutPage(db: any) {
           if (expGrid) expGrid.innerHTML = cardsHtml;
         } else {
           expSection = document.createElement('section');
-          expSection.className = 'about-section about-experience-section flex flex-col gap-5 sm:gap-6';
+          expSection.className = 'about-section about-experience-section flex flex-col gap-6 sm:gap-7';
           expSection.setAttribute('aria-labelledby', 'experience-heading');
           expSection.innerHTML = `
             <div class="section-header">
-              <h2 id="experience-heading" class="section-title type-h1 text-[var(--notion-ink)] m-0">Experience</h2>
+              <h2 id="experience-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">Experience</h2>
             </div>
-            <div class="cards-grid experience-grid grid grid-cols-1 md:grid-cols-2 gap-6">${cardsHtml}</div>
+            <div class="cards-grid experience-grid grid grid-cols-1 md:grid-cols-2 gap-5">${cardsHtml}</div>
           `;
           const sep = document.createElement('div');
-          sep.className = 'h-px bg-[var(--notion-hairline)] w-full';
+          sep.className = 'h-px bg-[var(--border-hairline)] w-full';
           sep.setAttribute('role', 'separator');
-          const contactSection = aboutPageEl.querySelector<HTMLElement>('.about-contact-section');
-          if (contactSection) {
-            contactSection.before(expSection, sep);
+          const adminEntry = aboutPageEl.querySelector<HTMLElement>('.admin-entry-wrap');
+          if (adminEntry) {
+            adminEntry.before(expSection, sep);
           } else {
             aboutPageEl.append(expSection, sep);
           }
@@ -1725,11 +1713,11 @@ async function syncGlobalSiteSettings(db: any) {
                 href="${escapeHtml(social.url)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="footer-social-link inline-flex items-center gap-1 text-[14px] leading-[1.43] font-normal text-[var(--notion-ink-muted)] hover:text-foreground px-2.5 py-1.5 rounded-[5px] hover:bg-[var(--notion-surface)] transition-colors no-underline whitespace-nowrap"
+                class="footer-social-link inline-flex items-center gap-1 min-h-[36px] text-[13px] font-normal text-[var(--ink-muted)] hover:text-[var(--ink-primary)] px-2.5 py-1.5 rounded-[8px] hover:bg-[var(--bg-elevated)] transition-colors no-underline whitespace-nowrap"
                 aria-label="${escapeHtml(social.platform)} (@${escapeHtml(social.handle || '')})"
               >
                 <span>${escapeHtml(label)}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--notion-ink-faint)]"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--ink-muted)]"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
               </a>
             `;
           })

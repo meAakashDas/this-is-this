@@ -53,7 +53,7 @@ export const BiographyEditor: React.FC<BiographyEditorProps> = ({
         {paragraphs.map((p, index) => (
           <div
             key={index}
-            className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-4 space-y-2.5"
+            className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-mono text-muted-foreground">
@@ -67,7 +67,7 @@ export const BiographyEditor: React.FC<BiographyEditorProps> = ({
                   aria-label={`Move paragraph ${index + 1} up`}
                   disabled={index === 0}
                   onClick={() => handleMoveUp(index)}
-                  className="w-7 h-7 inline-flex items-center justify-center rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] disabled:opacity-30 cursor-pointer"
+                  className="w-7 h-7 inline-flex items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] disabled:opacity-30 cursor-pointer"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
                 </button>
@@ -77,7 +77,7 @@ export const BiographyEditor: React.FC<BiographyEditorProps> = ({
                   aria-label={`Move paragraph ${index + 1} down`}
                   disabled={index === paragraphs.length - 1}
                   onClick={() => handleMoveDown(index)}
-                  className="w-7 h-7 inline-flex items-center justify-center rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] disabled:opacity-30 cursor-pointer"
+                  className="w-7 h-7 inline-flex items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] disabled:opacity-30 cursor-pointer"
                 >
                   <ArrowDown className="w-3.5 h-3.5" />
                 </button>
@@ -98,7 +98,7 @@ export const BiographyEditor: React.FC<BiographyEditorProps> = ({
               rows={3}
               value={p}
               onChange={(e) => handleUpdateParagraph(index, e.target.value)}
-              className="w-full text-[13px] leading-relaxed rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y"
+              className="w-full text-[13px] leading-relaxed rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] resize-y"
               placeholder="Enter biography paragraph..."
             />
           </div>
@@ -116,13 +116,13 @@ export const BiographyEditor: React.FC<BiographyEditorProps> = ({
           value={newParagraph}
           onChange={(e) => setNewParagraph(e.target.value)}
           placeholder="Write a new biography paragraph..."
-          className="w-full text-[13px] leading-relaxed rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y"
+          className="w-full text-[13px] leading-relaxed rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] resize-y"
         />
         <button
           type="button"
           disabled={!newParagraph.trim()}
           onClick={handleAddParagraph}
-          className="notion-btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium disabled:opacity-40 cursor-pointer"
+          className="btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium disabled:opacity-40 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Paragraph</span>

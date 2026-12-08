@@ -13,32 +13,32 @@ const Toaster = ({ ...props }: ToasterProps) => {
       className="toaster group"
       icons={{
         success: (
-          <CircleCheckIcon className="size-4 text-[#1aae39]" />
+          <CircleCheckIcon className="size-4 text-[var(--status-success)]" />
         ),
         info: (
-          <InfoIcon className="size-4 text-[#0075de]" />
+          <InfoIcon className="size-4 text-[var(--accent-text)]" />
         ),
         warning: (
-          <TriangleAlertIcon className="size-4 text-[#dd5b00]" />
+          <TriangleAlertIcon className="size-4 text-[var(--status-warning)]" />
         ),
         error: (
-          <OctagonXIcon className="size-4 text-destructive" />
+          <OctagonXIcon className="size-4 text-[var(--status-destructive)]" />
         ),
         loading: (
-          <Loader2Icon className="size-4 animate-spin text-[#0075de]" />
+          <Loader2Icon className="size-4 animate-spin text-[var(--accent-text)]" />
         ),
       }}
       style={
         {
-          "--normal-bg": "var(--notion-surface)",
-          "--normal-text": "var(--notion-ink)",
-          "--normal-border": "var(--notion-hairline)",
-          "--border-radius": "16px",
+          "--normal-bg": "var(--bg-elevated)",
+          "--normal-text": "var(--ink-primary)",
+          "--normal-border": "var(--border-hairline)",
+          "--border-radius": "14px",
         } as React.CSSProperties
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast rounded-[16px] border border-border bg-[var(--notion-surface)] text-foreground shadow-[var(--shadow-notion-elevated)] px-4 py-3 text-[15px]",
+          toast: "cn-toast rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] shadow-[var(--shadow-elevated)] px-4 py-3 text-[14.5px]",
         },
       }}
       {...props}

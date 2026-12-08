@@ -33,11 +33,11 @@ test.describe('Official shadcn/ui Theme & Dark Mode Verification', () => {
       };
     });
 
-    // Notion dark canvas #191919 (rgb(25, 25, 25))
-    expect(darkStyles.bodyBg).toBe('rgb(25, 25, 25)');
-    // Warm off-white foreground #f6f5f4 (rgb(246, 245, 244))
-    expect(darkStyles.textPrimary).toBe('rgb(246, 245, 244)');
-    expect(darkStyles.headingColor).toBe('rgb(246, 245, 244)');
+    // Pure dark canvas #000000 (rgb(0, 0, 0))
+    expect(darkStyles.bodyBg).toBe('rgb(0, 0, 0)');
+    // Apple dark primary foreground #f5f5f7 (rgb(245, 245, 247))
+    expect(darkStyles.textPrimary).toBe('rgb(245, 245, 247)');
+    expect(darkStyles.headingColor).toBe('rgb(245, 245, 247)');
 
     // Click toggle again to switch back to Light Mode
     await themeToggle.click();
@@ -58,9 +58,9 @@ test.describe('Official shadcn/ui Theme & Dark Mode Verification', () => {
       };
     });
 
-    expect(lightStyles.bodyBg).toBe('rgb(246, 245, 244)');
-    expect(lightStyles.textPrimary).toBe('rgb(0, 0, 0)');
-    expect(lightStyles.headingColor).toBe('rgb(0, 0, 0)');
+    expect(lightStyles.bodyBg).toBe('rgb(255, 255, 255)');
+    expect(lightStyles.textPrimary).toBe('rgb(23, 23, 23)');
+    expect(lightStyles.headingColor).toBe('rgb(23, 23, 23)');
   });
 
   test('Dark mode persists across all routes', async ({ page }) => {
@@ -76,7 +76,7 @@ test.describe('Official shadcn/ui Theme & Dark Mode Verification', () => {
       expect(isDark).toBe(true);
 
       const bg = await page.evaluate(() => window.getComputedStyle(document.body).backgroundColor);
-      expect(bg).toBe('rgb(25, 25, 25)');
+      expect(bg).toBe('rgb(0, 0, 0)');
     }
   });
 

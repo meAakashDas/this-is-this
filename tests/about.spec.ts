@@ -220,29 +220,11 @@ test.describe('AakashDas.live — Professional About Page QA', () => {
     expect(pageContent).not.toContain('CONTACT');
   });
 
-  test('7. Get in Touch section preserves email and all five verified social channels', async ({
-    page,
-  }) => {
+  test('7. Get in Touch section is absent from the About page', async ({ page }) => {
     await page.goto('/about');
 
-    const contactSection = page.locator('.about-contact-section');
-    await expect(contactSection).toBeVisible();
-
-    const h2 = contactSection.locator('h2#contact-heading');
-    await expect(h2).toHaveText('Get in Touch');
-
-    // Email button
-    const emailBtn = contactSection.locator('.email-cta-btn');
-    await expect(emailBtn).toBeVisible();
-    await expect(emailBtn).toHaveText(/.+@.+\..+/);
-    await expect(emailBtn).toHaveAttribute('href', /^mailto:.+@.+\..+/);
-
-    // Social links
-    await expect(contactSection).toContainText('Instagram');
-    await expect(contactSection).toContainText('YouTube');
-    await expect(contactSection).toContainText('TikTok');
-    await expect(contactSection).toContainText('LinkedIn');
-    await expect(contactSection).toContainText('X');
+    await expect(page.locator('.about-contact-section')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Get in Touch' })).toHaveCount(0);
   });
 
   test('8. Active navigation state is set to About', async ({ page }) => {

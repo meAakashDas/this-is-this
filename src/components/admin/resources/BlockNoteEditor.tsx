@@ -59,7 +59,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
 
     return (
       <div
-        className="admin-youtube-video-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] overflow-hidden shadow-[var(--shadow-notion-soft)]"
+        className="admin-youtube-video-card rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] overflow-hidden"
         style={previewWidthStyle}
         contentEditable={false}
         draggable={false}
@@ -67,7 +67,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
         data-video-id={parsedVideo.videoId}
       >
         {parsedVideo.title && (
-          <div className="px-3 py-2 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[13px] font-semibold text-[var(--notion-ink)] truncate">
+          <div className="px-3 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[13px] font-semibold text-[var(--ink-primary)] truncate">
             {parsedVideo.title}
           </div>
         )}
@@ -78,14 +78,14 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
           <iframe
             src={parsedVideo.embedUrl}
             title={parsedVideo.title || 'Embedded YouTube Video'}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
             className="w-full h-full border-0"
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
           />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[var(--notion-canvas-soft)] border-t border-[var(--notion-hairline)] text-[12px] text-[var(--notion-ink-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)] text-[12px] text-[var(--ink-muted)]">
           <span className="truncate font-mono max-w-[65%]" title={parsedVideo.originalUrl}>
             YouTube &bull; {parsedVideo.videoId}
           </span>
@@ -103,7 +103,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
               <button
                 type="button"
                 onClick={handleReplaceUrl}
-                className="px-2.5 py-0.5 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] transition-colors cursor-pointer"
+                className="px-2.5 py-0.5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors cursor-pointer"
               >
                 Replace URL
               </button>
@@ -121,7 +121,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
   const isInvalid = !parsedVideo;
   return (
     <div
-      className="admin-video-fallback-card w-full max-w-[720px] rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] p-3.5 flex flex-wrap items-center justify-between gap-3 text-[13px]"
+      className="admin-video-fallback-card w-full max-w-[720px] rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 flex flex-wrap items-center justify-between gap-3 text-[13px]"
       contentEditable={false}
       draggable={false}
       data-video-kind={isInvalid ? 'invalid' : 'external'}
@@ -145,7 +145,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="px-2.5 py-1 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-link)] underline transition-colors"
+            className="px-2.5 py-1 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--accent-text)] underline transition-colors"
           >
             Open URL
           </a>
@@ -154,7 +154,7 @@ const AdminVideoBlockContent: React.FC<any> = (props) => {
           <button
             type="button"
             onClick={handleReplaceUrl}
-            className="px-2.5 py-1 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] font-medium transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] font-medium transition-colors cursor-pointer"
           >
             Replace URL
           </button>
@@ -354,16 +354,16 @@ export const BlockNoteEditor: React.FC<BlockNoteEditorProps> = ({
   }, [editor]);
 
   return (
-    <div className="blocknote-canvas-container w-full min-h-[380px] sm:min-h-[520px] rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] focus-within:border-[#0075de] transition-all overflow-hidden flex flex-col">
-      <div className="blocknote-canvas-header notion-toolbar px-3 sm:px-4 py-2.5 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] flex items-center justify-between gap-2 flex-wrap text-xs text-[var(--notion-ink-muted)]">
+    <div className="blocknote-canvas-container w-full min-h-[380px] sm:min-h-[520px] rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] focus-within:border-[var(--accent-solid)] transition-all overflow-hidden flex flex-col">
+      <div className="blocknote-canvas-header editorial-toolbar px-3 sm:px-4 py-2.5 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-between gap-2 flex-wrap text-xs text-[var(--ink-muted)]">
         <span className="text-[11px] font-medium text-muted-foreground">Document Canvas</span>
         <span className="text-[11px] font-mono opacity-70">Type / for commands</span>
       </div>
-      <div className="blocknote-editor-wrapper notion-prose p-2 sm:p-6 flex-1 min-w-0 max-w-full overflow-x-auto">
+      <div className="blocknote-editor-wrapper editorial-prose p-2 sm:p-6 flex-1 min-w-0 max-w-full overflow-x-auto">
         <BlockNoteView
           editor={editor}
           theme={theme}
-          className="notion-style-editor apple-editorial-typography min-h-[320px] sm:min-h-[440px]"
+          className="editorial-blocknote-editor apple-editorial-typography min-h-[320px] sm:min-h-[440px]"
         />
       </div>
     </div>

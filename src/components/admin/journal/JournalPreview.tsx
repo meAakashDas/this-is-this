@@ -3,15 +3,10 @@ import {
   Monitor,
   Smartphone,
   Eye,
-  Calendar,
-  Clock,
   ArrowLeft,
   ArrowRight,
-  User,
-  Tag,
-  AlertCircle,
-  FileText,
 } from 'lucide-react';
+import { GlassTabs } from '../../liquid-glass/glass-tabs';
 import type { JournalDocument } from '../../../types/cms/journal.ts';
 
 interface JournalPreviewProps {
@@ -24,7 +19,6 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
 
   const title = article.title || 'Untitled Journal Article';
   const slug = article.slug || 'untitled-article';
-  const category = article.category || 'Personal Finance';
   const excerpt =
     article.excerpt ||
     'A thoughtful exploration of personal finance, systems, and practical execution...';
@@ -33,90 +27,57 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
   const readTime = article.readTime || '4 min read';
   const wordCount = article.wordCount || 0;
   const status = article.status || (article.published ? 'published' : 'draft');
+  const statusLabel = status === 'published' ? 'Published' : status === 'archived' ? 'Archived' : 'Draft';
   const blocks = article.contentBlocks || [];
   const content = article.content;
 
   return (
     <div className="space-y-4">
       {/* Preview Bar & Switchers */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)]">
-        <div className="flex items-center gap-2">
-          <Eye className="w-4 h-4 text-primary" />
-          <span className="text-xs font-semibold text-foreground">
-            Public Website Mirror Preview
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)]">
+        <div className="flex items-center gap-2 flex-wrap">
+          <Eye className="w-4 h-4 text-[var(--accent-text)]" />
+          <span className="text-xs font-semibold text-[var(--ink-primary)]">
+            Live Preview
           </span>
           <span
-            className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+            className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${
               status === 'published'
-                ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
+                ? 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)]'
                 : status === 'archived'
-                ? 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)]'
-                : 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
+                ? 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)]'
+                : 'border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]'
             }`}
           >
-            {status.toUpperCase()}
+            {statusLabel}
           </span>
-          <span className="text-xs text-muted-foreground font-mono">
-            {wordCount} words • {readTime}
+          <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+            {wordCount} words · {readTime}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          {/* View Mode Toggle */}
-          <div className="inline-flex rounded-lg border border-border bg-background p-0.5">
-            <button
-              type="button"
-              onClick={() => setViewMode('detail')}
-              className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
-                viewMode === 'detail'
-                  ? 'bg-secondary text-foreground font-semibold shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              Article Detail View
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('card')}
-              className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
-                viewMode === 'card'
-                  ? 'bg-secondary text-foreground font-semibold shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              Journal List Card View
-            </button>
-          </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <GlassTabs
+            size="sm"
+            aria-label="Journal view mode"
+            value={viewMode}
+            onValueChange={setViewMode}
+            options={[
+              { value: 'detail', label: 'Article Detail View' },
+              { value: 'card', label: 'Journal List View' },
+            ]}
+          />
 
-          {/* Device Toggle */}
-          <div className="inline-flex rounded-lg border border-border bg-background p-0.5">
-            <button
-              type="button"
-              onClick={() => setDeviceMode('desktop')}
-              className={`p-1.5 rounded-md transition-colors ${
-                deviceMode === 'desktop'
-                  ? 'bg-secondary text-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-              title="Desktop View"
-              aria-label="Desktop preview"
-            >
-              <Monitor className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setDeviceMode('mobile')}
-              className={`p-1.5 rounded-md transition-colors ${
-                deviceMode === 'mobile'
-                  ? 'bg-secondary text-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-              title="Mobile (390px)"
-              aria-label="Mobile preview"
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <GlassTabs
+            size="sm"
+            aria-label="Preview viewport"
+            value={deviceMode}
+            onValueChange={setDeviceMode}
+            options={[
+              { value: 'desktop', icon: <Monitor />, label: '', 'aria-label': 'Desktop preview' },
+              { value: 'mobile', icon: <Smartphone />, label: '', 'aria-label': 'Mobile preview' },
+            ]}
+          />
         </div>
       </div>
 
@@ -124,52 +85,29 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
       <div
         className={`mx-auto transition-all ${
           deviceMode === 'mobile'
-            ? 'w-full max-w-[390px] border-4 border-[var(--notion-ink-faint)]/35 rounded-[32px] overflow-hidden shadow-[var(--shadow-notion-elevated)] my-4 bg-[var(--notion-canvas-soft)]'
-            : 'w-full rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] shadow-[var(--shadow-notion-soft)]'
+            ? 'w-full max-w-[390px] border-4 border-[var(--border-strong)] rounded-[28px] overflow-hidden shadow-[var(--shadow-elevated)] my-4 bg-[var(--bg-canvas)]'
+            : 'w-full rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-[var(--shadow-subtle)]'
         }`}
       >
-        {/* Mock browser top bar */}
-        <div className="px-4 py-2 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas)] flex items-center justify-between text-[11px] font-medium text-[var(--notion-ink-muted)]">
-          <span className="truncate">
+        <div className="px-4 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-between text-[11px] font-medium text-[var(--ink-muted)]">
+          <span className="truncate font-mono">
             https://aakashdas.live/journal/{viewMode === 'detail' ? slug : ''}
           </span>
           <span className="shrink-0">{deviceMode === 'mobile' ? '390px' : 'Desktop'}</span>
         </div>
 
-        {/* Render Preview Content */}
         {viewMode === 'card' ? (
-          /* ========================================================= */
-          /* Journal Listing Card Mode (/journal)                      */
-          /* ========================================================= */
-          <div className="p-6 sm:p-8 max-w-2xl mx-auto space-y-6">
-            <div className="border-t border-b border-border divide-y divide-border">
-              <article className="py-7 group">
-                {/* Category & Date */}
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-secondary text-foreground font-medium">
-                    {category}
-                  </span>
-                  <span className="text-xs text-muted-foreground font-mono">
-                    {publishedAt}
-                  </span>
-                  <span className="text-xs text-muted-foreground font-mono">
-                    • {readTime}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h2 className="text-xl sm:text-[22px] font-semibold tracking-tight text-foreground m-0 mb-2.5 leading-snug">
+          <div className="p-6 sm:p-8 max-w-2xl mx-auto">
+            <div className="border-t border-b border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+              <article className="py-7">
+                <h2 className="type-h2 text-[var(--ink-primary)] m-0 mb-2.5 leading-snug">
                   {title}
                 </h2>
-
-                {/* Excerpt */}
-                <p className="text-sm sm:text-[15px] font-normal text-muted-foreground leading-relaxed m-0 mb-4 max-w-2xl">
+                <p className="text-sm sm:text-[15px] font-normal text-[var(--ink-muted)] leading-relaxed m-0 mb-4 max-w-2xl">
                   {excerpt}
                 </p>
-
-                {/* Action Link */}
-                <div className="flex items-center text-xs sm:text-[13px] font-medium text-foreground">
-                  <span className="inline-flex items-center gap-1.5 text-primary">
+                <div className="flex items-center text-[13.5px] font-medium text-[var(--accent-text)]">
+                  <span className="inline-flex items-center gap-1.5">
                     <span>Read entry</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -178,46 +116,28 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
             </div>
           </div>
         ) : (
-          /* ========================================================= */
-          /* Article Detail Page Mode (/journal/[slug])                */
-          /* ========================================================= */
-          <div className="p-5 sm:p-8 max-w-3xl mx-auto space-y-6">
-            {/* Back link */}
-            <nav className="mb-4">
-              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-muted-foreground">
+          <div className="p-5 sm:p-10 max-w-3xl mx-auto space-y-6">
+            <nav className="mb-2">
+              <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--ink-muted)]">
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to Journal</span>
               </span>
             </nav>
 
-            {/* Article Header */}
             <header className="space-y-3">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-secondary text-foreground">
-                  {category}
-                </span>
-                <span className="text-xs text-muted-foreground font-mono">
-                  {publishedAt}
-                </span>
-                <span className="text-xs text-muted-foreground font-mono">
-                  • {readTime}
-                </span>
-              </div>
-
-              <h1 className="text-2xl sm:text-3xl md:text-[2.25rem] font-semibold tracking-tight text-foreground m-0 text-balance leading-tight">
+              <h1 className="type-h1 text-[var(--ink-primary)] m-0 text-balance leading-tight">
                 {title}
               </h1>
 
               {article.subtitle && (
-                <p className="text-base sm:text-lg text-foreground/80 font-normal leading-relaxed m-0">
+                <p className="text-base sm:text-lg text-[var(--ink-muted)] font-normal leading-relaxed m-0">
                   {article.subtitle}
                 </p>
               )}
             </header>
 
-            {/* Featured Image if present */}
             {article.coverImage && (
-              <div className="rounded-xl overflow-hidden border border-border my-6">
+              <div className="rounded-[12px] overflow-hidden border border-[var(--border-hairline)] my-6">
                 <img
                   src={article.coverImage}
                   alt={article.thumbnailAlt || title}
@@ -227,20 +147,19 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                   }}
                 />
                 {article.coverImageCaption && (
-                  <p className="text-xs text-muted-foreground text-center py-2 px-3 bg-secondary/30 m-0">
+                  <p className="text-xs text-[var(--ink-muted)] text-center py-2 px-3 bg-[var(--bg-surface)] m-0">
                     {article.coverImageCaption}
                   </p>
                 )}
               </div>
             )}
 
-            <div className="h-px bg-border w-full my-6" role="separator" />
+            <div className="h-px bg-[var(--border-hairline)] w-full my-6" role="separator" />
 
-            {/* Article Body */}
             <div className="space-y-6">
               {article.contentHtml ? (
                 <div
-                  className="journal-document-content notion-prose"
+                  className="journal-document-content editorial-prose"
                   dangerouslySetInnerHTML={{ __html: article.contentHtml }}
                 />
               ) : blocks.length > 0 ? (
@@ -250,7 +169,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <h2
                           key={block.id || bIdx}
-                          className="text-lg sm:text-xl font-semibold tracking-tight text-foreground m-0 pt-3"
+                          className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)] m-0 pt-3"
                         >
                           {block.text}
                         </h2>
@@ -259,7 +178,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <h3
                           key={block.id || bIdx}
-                          className="text-base sm:text-lg font-semibold tracking-tight text-foreground m-0 pt-2"
+                          className="text-base sm:text-lg font-semibold tracking-tight text-[var(--ink-primary)] m-0 pt-2"
                         >
                           {block.text}
                         </h3>
@@ -268,7 +187,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <h4
                           key={block.id || bIdx}
-                          className="text-sm sm:text-base font-semibold tracking-tight text-foreground m-0 pt-1"
+                          className="text-sm sm:text-base font-semibold tracking-tight text-[var(--ink-primary)] m-0 pt-1"
                         >
                           {block.text}
                         </h4>
@@ -277,7 +196,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <blockquote
                           key={block.id || bIdx}
-                          className="border-l-[3px] border-[#0075de] bg-[var(--notion-canvas-soft)] pl-4 pr-4 py-3 rounded-r-[8px] my-5 italic text-[var(--notion-ink-secondary)] font-normal text-[15px]"
+                          className="border-l-2 border-[var(--border-strong)] pl-4 py-1 my-5 text-[var(--ink-secondary)] font-normal text-[15px]"
                         >
                           "{block.text}"
                         </blockquote>
@@ -286,14 +205,14 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <div
                           key={block.id || bIdx}
-                          className="p-4 rounded-xl border border-primary/20 bg-primary/5 space-y-1 my-4"
+                          className="p-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] space-y-1 my-4"
                         >
                           {block.title && (
-                            <span className="text-xs font-semibold text-primary block">
+                            <span className="text-xs font-semibold text-[var(--accent-text)] block">
                               {block.title}
                             </span>
                           )}
-                          <p className="text-xs sm:text-sm text-foreground/90 m-0 leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[var(--ink-secondary)] m-0 leading-relaxed">
                             {block.text}
                           </p>
                         </div>
@@ -302,7 +221,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <ul
                           key={block.id || bIdx}
-                          className="list-disc list-inside space-y-1 text-sm sm:text-[15.5px] text-muted-foreground my-3"
+                          className="list-disc list-inside space-y-1 text-sm sm:text-[15.5px] text-[var(--ink-secondary)] my-3"
                         >
                           {(block.items || []).map((it, itIdx) => (
                             <li key={itIdx}>{it}</li>
@@ -313,7 +232,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <ol
                           key={block.id || bIdx}
-                          className="list-decimal list-inside space-y-1 text-sm sm:text-[15.5px] text-muted-foreground my-3"
+                          className="list-decimal list-inside space-y-1 text-sm sm:text-[15.5px] text-[var(--ink-secondary)] my-3"
                         >
                           {(block.items || []).map((it, itIdx) => (
                             <li key={itIdx}>{it}</li>
@@ -326,10 +245,10 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                           <img
                             src={block.url}
                             alt={block.alt || 'Illustration'}
-                            className="w-full rounded-lg border border-border"
+                            className="w-full rounded-[12px] border border-[var(--border-hairline)]"
                           />
                           {block.caption && (
-                            <figcaption className="text-xs text-muted-foreground text-center mt-2">
+                            <figcaption className="text-xs text-[var(--ink-muted)] text-center mt-2">
                               {block.caption}
                             </figcaption>
                           )}
@@ -339,23 +258,23 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return block.tableData ? (
                         <div
                           key={block.id || bIdx}
-                          className="overflow-x-auto rounded-lg border border-border my-4"
+                          className="overflow-x-auto rounded-[10px] border border-[var(--border-hairline)] my-4"
                         >
                           <table className="w-full text-xs text-left">
-                            <thead className="bg-secondary/60 border-b border-border">
+                            <thead className="bg-[var(--bg-surface)] border-b border-[var(--border-hairline)]">
                               <tr>
                                 {block.tableData.headers.map((h, hIdx) => (
-                                  <th key={hIdx} className="p-2.5 font-semibold text-foreground">
+                                  <th key={hIdx} className="p-2.5 font-semibold text-[var(--ink-secondary)]">
                                     {h}
                                   </th>
                                 ))}
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-border">
+                            <tbody className="divide-y divide-[var(--border-hairline)]">
                               {block.tableData.rows.map((row, rIdx) => (
-                                <tr key={rIdx} className="hover:bg-muted/10">
+                                <tr key={rIdx} className="hover:bg-[var(--bg-surface)]">
                                   {row.map((cell, cIdx) => (
-                                    <td key={cIdx} className="p-2.5 text-muted-foreground">
+                                    <td key={cIdx} className="p-2.5 text-[var(--ink-muted)]">
                                       {cell}
                                     </td>
                                   ))}
@@ -366,7 +285,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                         </div>
                       ) : null;
                     case 'divider':
-                      return <div key={block.id || bIdx} className="h-px bg-border w-full my-6" />;
+                      return <div key={block.id || bIdx} className="h-px bg-[var(--border-hairline)] w-full my-6" />;
                     case 'link':
                       return (
                         <div key={block.id || bIdx} className="my-2">
@@ -374,7 +293,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                             href={block.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs sm:text-sm text-primary hover:underline font-medium"
+                            className="text-xs sm:text-sm inline-link font-medium"
                           >
                             {block.text || block.url} →
                           </a>
@@ -385,7 +304,7 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                       return (
                         <p
                           key={block.id || bIdx}
-                          className="text-sm sm:text-[15.5px] text-muted-foreground leading-relaxed m-0"
+                          className="text-sm sm:text-[15.5px] text-[var(--ink-secondary)] leading-relaxed m-0"
                         >
                           {block.text}
                         </p>
@@ -393,30 +312,29 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                   }
                 })
               ) : content ? (
-                /* Fallback to canonical content structure */
                 <>
                   {content.lead && (
-                    <p className="text-base sm:text-lg text-foreground/90 leading-relaxed font-normal m-0 mb-6">
+                    <p className="text-base sm:text-lg text-[var(--ink-primary)] leading-relaxed font-normal m-0 mb-6">
                       {content.lead}
                     </p>
                   )}
                   {(content.sections || []).map((sec, sIdx) => (
                     <section key={sIdx} className="space-y-3.5 my-6 sm:my-8">
                       {sec.heading && (
-                        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground m-0 pt-2">
+                        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--ink-primary)] m-0 pt-2">
                           {sec.heading}
                         </h2>
                       )}
                       {(sec.paragraphs || []).map((para, pIdx) => (
                         <p
                           key={pIdx}
-                          className="text-sm sm:text-[15.5px] text-muted-foreground leading-relaxed m-0"
+                          className="text-sm sm:text-[15.5px] text-[var(--ink-secondary)] leading-relaxed m-0"
                         >
                           {para}
                         </p>
                       ))}
                       {sec.quote && (
-                        <blockquote className="border-l-[3px] border-[#0075de] bg-[var(--notion-canvas-soft)] pl-4 pr-4 py-3 rounded-r-[8px] my-5 italic text-[var(--notion-ink-secondary)] font-normal text-[15px]">
+                        <blockquote className="border-l-2 border-[var(--border-strong)] pl-4 py-1 my-5 text-[var(--ink-secondary)] font-normal text-[15px]">
                           "{sec.quote}"
                         </blockquote>
                       )}
@@ -424,16 +342,15 @@ export const JournalPreview: React.FC<JournalPreviewProps> = ({ article }) => {
                   ))}
                 </>
               ) : (
-                <p className="text-sm text-muted-foreground italic">
+                <p className="text-sm text-[var(--ink-muted)] italic">
                   No content written yet.
                 </p>
               )}
             </div>
 
-            <div className="h-px bg-border w-full my-8" role="separator" />
+            <div className="h-px bg-[var(--border-hairline)] w-full my-8" role="separator" />
 
-            {/* Pagination footer */}
-            <div className="p-4 rounded-xl border border-border bg-card/60 flex items-center justify-between text-xs text-muted-foreground">
+            <div className="p-4 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>Author: {author}</span>
               <span>Published: {publishedAt}</span>
             </div>

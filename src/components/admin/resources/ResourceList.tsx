@@ -1,5 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import { Plus, Edit3, Trash2 } from 'lucide-react';
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+} from '../../liquid-glass/glass-dialog';
 import type { ResourceDocument } from '../../../types/cms/resource.ts';
 
 interface ResourceListProps {
@@ -50,7 +58,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
         <button
           type="button"
           onClick={onCreate}
-          className="notion-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer shrink-0"
+          className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Create Resource</span>
@@ -66,8 +74,8 @@ export const ResourceList: React.FC<ResourceListProps> = ({
             onClick={() => setStatusFilter(st)}
             className={`px-3.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-full text-[13px] font-medium cursor-pointer transition-colors ${
               statusFilter === st
-                ? 'bg-[#0075de] text-white'
-                : 'border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink-muted)] hover:bg-[var(--notion-canvas-soft)] hover:text-[var(--notion-ink)]'
+                ? 'bg-[var(--accent-solid)] text-white'
+                : 'border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
             }`}
           >
             {st.charAt(0).toUpperCase() + st.slice(1)}
@@ -77,7 +85,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
 
       {/* Compact resource list */}
       {filteredResources.length === 0 ? (
-        <div className="p-8 text-center border border-[var(--notion-hairline)] rounded-[16px] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] text-[14px] text-[var(--notion-ink-muted)]">
+        <div className="p-8 text-center border border-[var(--border-hairline)] rounded-[16px] bg-[var(--bg-elevated)] text-[14px] text-[var(--ink-muted)]">
           {statusFilter === 'all'
             ? 'No resources found. Click "Create Resource" to add one.'
             : `No ${statusFilter} resources found.`}
@@ -92,7 +100,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
             return (
               <div
                 key={res.id || res.resourceNumber}
-                className="resource-card px-4 py-3.5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="resource-card px-4 py-3.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:shadow-[var(--shadow-subtle)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 data-resource-number={res.resourceNumber}
                 data-resource-id={res.id || res.resourceNumber}
               >
@@ -109,10 +117,10 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                   <span
                     className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border shrink-0 ${
                       isPub
-                        ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
+                        ? 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)]'
                         : isArch
-                        ? 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)]'
-                        : 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
+                        ? 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)]'
+                        : 'border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]'
                     }`}
                   >
                     {statusLabel}
@@ -125,7 +133,7 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                     type="button"
                     disabled={busyResourceId === (res.id || res.resourceNumber)}
                     onClick={() => onEdit(res)}
-                    className="notion-btn-utility inline-flex items-center justify-center gap-1 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer disabled:opacity-50"
+                    className="btn-utility inline-flex items-center justify-center gap-1 px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium cursor-pointer disabled:opacity-50"
                     aria-label={`Edit Resource ${res.resourceNumber}`}
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -138,8 +146,8 @@ export const ResourceList: React.FC<ResourceListProps> = ({
                     onClick={() => onTogglePublish(res)}
                     className={`px-3 py-1.5 min-h-[36px] sm:min-h-0 text-[12px] font-medium rounded-[8px] border cursor-pointer disabled:opacity-50 ${
                       isPub
-                        ? 'border-[var(--notion-hairline)] bg-[var(--notion-surface)] hover:bg-[var(--notion-canvas-soft)] text-[var(--notion-ink-muted)] hover:text-[var(--notion-ink)]'
-                        : 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80] hover:bg-[#1aae39]/20'
+                        ? 'border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                        : 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)] hover:opacity-85'
                     }`}
                     aria-label={`${isPub ? 'Unpublish' : 'Publish'} Resource ${res.resourceNumber}`}
                   >
@@ -168,35 +176,41 @@ export const ResourceList: React.FC<ResourceListProps> = ({
       )}
 
       {/* Delete Confirmation Modal */}
-      {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80">
-          <div className="w-full max-w-sm p-6 rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-elevated)] space-y-4">
-            <h3 className="text-base font-semibold text-foreground m-0">Delete Resource</h3>
-            <p className="text-xs text-muted-foreground m-0 leading-relaxed">
-              Permanently delete <strong>NO. {deleteTarget.resourceNumber}</strong> ({deleteTarget.title})?
-            </p>
-            <div className="flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setDeleteTarget(null)}
-                className="notion-btn-utility px-3.5 py-1.5 text-[13px] font-medium cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => {
+      <GlassDialog
+        alert
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+      >
+        <GlassDialogContent className="text-[var(--ink-primary)]">
+          <GlassDialogTitle className="sr-only">Delete Resource</GlassDialogTitle>
+          <h3 aria-hidden="true" className="text-[17px] leading-[22px] font-semibold text-pretty m-0">
+            Delete Resource
+          </h3>
+          <GlassDialogDescription>
+            {deleteTarget
+              ? `Permanently delete NO. ${deleteTarget.resourceNumber} (${deleteTarget.title})?`
+              : ''}
+          </GlassDialogDescription>
+          <GlassDialogFooter>
+            <GlassDialogClose variant="quiet" onClick={() => setDeleteTarget(null)}>
+              Cancel
+            </GlassDialogClose>
+            <GlassDialogClose
+              variant="destructive"
+              onClick={() => {
+                if (deleteTarget) {
                   onDelete(deleteTarget.id || deleteTarget.resourceNumber);
                   setDeleteTarget(null);
-                }}
-                className="px-4 py-1.5 text-[13px] font-medium rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 cursor-pointer"
-              >
-                Confirm Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+                }
+              }}
+            >
+              Confirm Delete
+            </GlassDialogClose>
+          </GlassDialogFooter>
+        </GlassDialogContent>
+      </GlassDialog>
     </div>
   );
 };

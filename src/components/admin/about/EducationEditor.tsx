@@ -67,7 +67,7 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
         {educationEntries.map((item, index) => (
           <div
             key={item.id || index}
-            className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-4 space-y-2.5"
+            className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-foreground truncate">
@@ -94,7 +94,7 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
                   value={item.title}
                   onChange={(e) => handleUpdate(index, 'title', e.target.value)}
                   placeholder="Information Technology"
-                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                  className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                 />
               </div>
 
@@ -107,7 +107,7 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
                   value={item.degree || ''}
                   onChange={(e) => handleUpdate(index, 'degree', e.target.value)}
                   placeholder="BSc (Hons) Information Technology"
-                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                  className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                 />
               </div>
 
@@ -120,7 +120,7 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
                   value={item.institution || ''}
                   onChange={(e) => handleUpdate(index, 'institution', e.target.value)}
                   placeholder="Institution name"
-                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                  className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                 />
               </div>
 
@@ -133,7 +133,7 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
                   value={item.period || ''}
                   onChange={(e) => handleUpdate(index, 'period', e.target.value)}
                   placeholder="2025–2028"
-                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                  className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                 />
               </div>
 
@@ -146,7 +146,7 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
                   value={item.status || ''}
                   onChange={(e) => handleUpdate(index, 'status', e.target.value)}
                   placeholder="Currently pursuing."
-                  className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                  className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                 />
               </div>
 
@@ -159,7 +159,7 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
                   value={item.desc || ''}
                   onChange={(e) => handleUpdate(index, 'desc', e.target.value)}
                   placeholder="Additional details..."
-                  className="w-full text-[13px] leading-relaxed rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y"
+                  className="w-full text-[13px] leading-relaxed rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] resize-y"
                 />
               </div>
             </div>
@@ -177,48 +177,48 @@ export const EducationEditor: React.FC<EducationEditorProps> = ({
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Field / Qualification title"
             aria-label="New education title"
-            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+            className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
           <input
             type="text"
             value={newDegree}
             onChange={(e) => setNewDegree(e.target.value)}
             placeholder="Degree (optional)"
-            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+            className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
           <input
             type="text"
             value={newInstitution}
             onChange={(e) => setNewInstitution(e.target.value)}
             placeholder="Institution (optional)"
-            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+            className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
           <input
             type="text"
             value={newPeriod}
             onChange={(e) => setNewPeriod(e.target.value)}
             placeholder="Period (optional)"
-            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+            className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
           <input
             type="text"
             value={newStatus}
             onChange={(e) => setNewStatus(e.target.value)}
             placeholder="Status (optional)"
-            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] sm:col-span-2"
+            className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] sm:col-span-2"
           />
           <textarea
             rows={2}
             value={newDesc}
             onChange={(e) => setNewDesc(e.target.value)}
             placeholder="Description (optional)"
-            className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y sm:col-span-2"
+            className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] resize-y sm:col-span-2"
           />
         </div>
         <button
           type="submit"
           disabled={!newTitle.trim()}
-          className="notion-btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium disabled:opacity-40 cursor-pointer"
+          className="btn-utility inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium disabled:opacity-40 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Education</span>

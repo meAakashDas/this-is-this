@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 
 export function ThemeToggle() {
   const [theme, setTheme] = React.useState<'light' | 'dark'>('light');
@@ -15,42 +15,45 @@ export function ThemeToggle() {
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(nextTheme);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (nextTheme === 'dark') {
       document.documentElement.classList.add('dark');
       localStorage.setItem('theme', 'dark');
+      if (themeMeta) themeMeta.setAttribute('content', '#000000');
     } else {
       document.documentElement.classList.remove('dark');
       localStorage.setItem('theme', 'light');
+      if (themeMeta) themeMeta.setAttribute('content', '#ffffff');
     }
   };
 
   if (!mounted) {
     return (
-      <Button
-        variant="utility"
-        size="icon"
-        className="h-9 w-9 text-muted-foreground hover:text-foreground"
+      <GlassButton
+        size="sm"
+        material="clear"
+        className="w-11 sm:w-8 h-11 sm:h-8 !px-0 rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
         aria-label="Toggle theme"
-      >
-        <Sun className="h-4 w-4" />
-      </Button>
+        icon={<Sun aria-hidden="true" />}
+      />
     );
   }
 
   return (
-    <Button
-      variant="utility"
-      size="icon"
+    <GlassButton
+      size="sm"
+      material="clear"
       onClick={toggleTheme}
-      className="h-9 w-9 text-muted-foreground hover:text-foreground"
+      className="w-11 sm:w-8 h-11 sm:h-8 !px-0 rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-    >
-      {theme === 'dark' ? (
-        <Sun className="h-4 w-4 transition-transform duration-200" />
-      ) : (
-        <Moon className="h-4 w-4 transition-transform duration-200" />
-      )}
-    </Button>
+      icon={
+        theme === 'dark' ? (
+          <Sun aria-hidden="true" />
+        ) : (
+          <Moon aria-hidden="true" />
+        )
+      }
+    />
   );
 }
 

@@ -13,7 +13,7 @@ const {
 ---
 
 <figure class="portrait-figure w-full my-4" aria-label="Aakash Das Portrait">
-  <div class="portrait-frame relative w-full rounded-[12px] overflow-hidden bg-[var(--notion-surface)] border border-border shadow-[var(--shadow-notion-soft)]">
+  <div class="portrait-frame relative w-full rounded-[14px] overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
     {imageSrc ? (
       <img
         src={imageSrc}
@@ -25,21 +25,21 @@ const {
         height="1024"
       />
     ) : (
-      <div class="portrait-identity-card flex flex-col gap-3 p-6 bg-[var(--notion-surface)]" role="img" aria-label={imageAlt}>
+      <div class="portrait-identity-card flex flex-col gap-3 p-6 bg-[var(--bg-surface)]" role="img" aria-label={imageAlt}>
         <div class="flex items-center gap-4 flex-wrap">
-          <div class="w-12 h-12 rounded-full bg-[var(--notion-canvas-soft)] border border-border flex items-center justify-center text-[16px] font-bold text-foreground shrink-0" aria-hidden="true">
+          <div class="w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] flex items-center justify-center text-[15px] font-semibold text-[var(--ink-primary)] shrink-0" aria-hidden="true">
             AD
           </div>
           <div class="flex flex-col gap-0.5 flex-1">
-            <span class="text-[16px] font-semibold text-foreground">Aakash Das</span>
-            <span class="text-[14px] text-[var(--notion-ink-muted)]">Kathmandu, Nepal</span>
+            <span class="text-[16px] font-semibold text-[var(--ink-primary)]">Aakash Das</span>
+            <span class="text-[14px] text-[var(--ink-muted)]">Kathmandu, Nepal</span>
           </div>
-          <div class="notion-badge-pill">
+          <div class="badge-pill">
             <span>Finance &amp; IT</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 text-[14px] text-[var(--notion-ink-muted)] pt-3 border-t border-border flex-wrap">
+        <div class="flex items-center gap-2 text-[14px] text-[var(--ink-muted)] pt-3 border-t border-[var(--border-hairline)] flex-wrap">
           <span>Softwarica College IT</span>
           <span aria-hidden="true">·</span>
           <span>RisePaisa Founder</span>
@@ -49,7 +49,7 @@ const {
       </div>
     )}
   </div>
-  <figcaption class="flex items-center gap-1.5 mt-2 text-[13px] text-[var(--notion-ink-muted)]">
+  <figcaption class="flex items-center gap-1.5 mt-2.5 text-[13px] text-[var(--ink-muted)]">
     <span aria-hidden="true">—</span>
     <span>{caption}</span>
   </figcaption>

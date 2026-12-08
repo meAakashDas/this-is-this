@@ -10,9 +10,7 @@ test.describe('Admin Authentication & Portal Security QA', () => {
     await expect(signInLink).toHaveText('Sign in');
     await expect(signInLink).toHaveAttribute('href', '/admin');
 
-    // Verify it is positioned after the contact section
-    const contactSection = page.locator('.about-contact-section');
-    await expect(contactSection).toBeVisible();
+    await expect(page.locator('.about-contact-section')).toHaveCount(0);
 
     // Verify private administrator OAuth email is never exposed in page text
     const pageText = await page.textContent('body');

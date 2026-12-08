@@ -164,7 +164,7 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
   return (
     <div className="space-y-4">
       {/* Section Heading Card */}
-      <div className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 space-y-2">
+      <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 space-y-2">
         <label className="text-xs font-medium text-foreground block">
           Section Heading
         </label>
@@ -173,12 +173,12 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
           value={resourcesConfig.heading}
           onChange={(e) => handleHeadingChange(e.target.value)}
           placeholder="Free Resources"
-          className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+          className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
         />
       </div>
 
       {/* Featured Resources List Card */}
-      <div className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 space-y-4">
+      <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-foreground m-0">
             Selected Resources
@@ -186,7 +186,7 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
         </div>
 
         {currentIds.length === 0 ? (
-          <div className="p-4 rounded-[8px] border border-dashed border-[var(--notion-hairline)] text-center text-[13px] text-[var(--notion-ink-muted)]">
+          <div className="p-4 rounded-[8px] border border-dashed border-[var(--border-hairline)] text-center text-[13px] text-[var(--ink-muted)]">
             No resources currently featured. Select a published resource below to feature it on the homepage.
           </div>
         ) : (
@@ -197,10 +197,10 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
               return (
                 <div
                   key={id}
-                  className="flex items-center justify-between gap-3 p-3 rounded-[8px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] hover:bg-[var(--notion-canvas-soft)]/80 transition-colors"
+                  className="flex items-center justify-between gap-3 p-3 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface)]/80 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-link)] shrink-0">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--accent-text)] shrink-0">
                       NO. {id}
                     </span>
                     <div className="min-w-0 truncate">
@@ -214,7 +214,7 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
                           </div>
                         </>
                       ) : (
-                        <div className="flex items-center gap-1.5 text-[12px] text-[#793400] dark:text-[#fb923c]">
+                        <div className="flex items-center gap-1.5 text-[12px] text-[var(--status-warning)]">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>Unpublished or missing (safely hidden from public page)</span>
                         </div>
@@ -267,7 +267,7 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
               <select
                 value={selectedIdToAdd}
                 onChange={(e) => setSelectedIdToAdd(e.target.value)}
-                className="flex-1 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                className="flex-1 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
               >
                 <option value="">Select a published resource...</option>
                 {availableToAdd.map((res) => (
@@ -280,7 +280,7 @@ export const FeaturedResourcesEditor: React.FC<FeaturedResourcesEditorProps> = (
                 type="button"
                 onClick={handleAdd}
                 disabled={!selectedIdToAdd}
-                className="notion-btn-primary inline-flex items-center gap-1.5 h-9 px-4 text-[13px] font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
+                className="btn-primary inline-flex items-center gap-1.5 h-9 px-4 text-[13px] font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add</span>

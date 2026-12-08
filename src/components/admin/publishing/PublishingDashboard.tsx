@@ -1,6 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { RefreshCw, CheckCircle2, AlertCircle } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../liquid-glass/glass-toast';
+import { GlassButton } from '../../liquid-glass/glass-button';
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+} from '../../liquid-glass/glass-dialog';
 import snapshotData from '../../../data/cms-snapshot.json';
 import { getAllResourcesForAdmin } from '../../../lib/cms/resources.repository.ts';
 import { getAllJournalsForAdmin } from '../../../lib/cms/journals.repository.ts';
@@ -279,9 +288,9 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
 
   const statusTone =
     productionStatus === 'Live'
-      ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
+      ? 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)]'
       : productionStatus === 'Deploying'
-      ? 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
+      ? 'border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]'
       : 'border-destructive/30 bg-destructive/10 text-destructive';
 
   return (
@@ -292,15 +301,17 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
           Publishing
         </h1>
 
-        <button
+        <GlassButton
           type="button"
+          size="sm"
+          material="tinted"
           onClick={() => setIsConfirmOpen(true)}
           disabled={deployPhase === 'running'}
-          className="notion-btn-primary inline-flex items-center gap-2 px-4 py-2 text-[13px] font-medium disabled:opacity-50 cursor-pointer"
+          className="bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] px-4 font-medium"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${deployPhase === 'running' ? 'animate-spin' : ''}`} />
           <span>{deployPhase === 'running' ? 'Deploying...' : 'Build & Deploy'}</span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* Deployment Feedback */}
@@ -309,10 +320,10 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
           role="alert"
           className={`rounded-[12px] border px-4 py-3 text-[13px] flex items-center justify-between gap-3 ${
             deployPhase === 'success'
-              ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
+              ? 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)]'
               : deployPhase === 'failed'
               ? 'border-destructive/30 bg-destructive/10 text-destructive'
-              : 'border-[#dd5b00]/30 bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c]'
+              : 'border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -341,7 +352,7 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
       {needsTokenPrompt && (
         <form
           onSubmit={handleSaveTokenAndDeploy}
-          className="p-5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-3"
+          className="p-5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] space-y-3"
         >
           <label htmlFor="gh-token" className="text-xs font-medium text-foreground block">
             GitHub Dispatch Token
@@ -353,11 +364,11 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
               value={githubToken}
               onChange={(e) => setGithubToken(e.target.value)}
               placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-              className="flex-1 px-3 py-1.5 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="flex-1 px-3 py-1.5 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
             <button
               type="submit"
-              className="notion-btn-primary px-4 py-1.5 text-[13px] font-medium shrink-0 cursor-pointer"
+              className="btn-primary px-4 py-1.5 text-[13px] font-medium shrink-0 cursor-pointer"
             >
               Continue & Deploy
             </button>
@@ -366,7 +377,7 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
       )}
 
       {/* Deployment Status */}
-      <div className="p-5 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="p-5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1">
           <span className="text-xs text-muted-foreground block">Production Status</span>
           <span
@@ -386,14 +397,14 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
       <div className="space-y-2.5">
         <h2 className="text-sm font-semibold text-foreground m-0">Publishing Inventory</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] flex flex-wrap items-center justify-between gap-2">
+          <div className="p-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-medium text-foreground">Resources</span>
             <span className="text-xs font-mono text-muted-foreground">
               {inventory.publishedResources} Published · {inventory.draftResources} Draft
             </span>
           </div>
 
-          <div className="p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] flex flex-wrap items-center justify-between gap-2">
+          <div className="p-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-medium text-foreground">Journal</span>
             <span className="text-xs font-mono text-muted-foreground">
               {inventory.publishedJournals} Published · {inventory.draftJournals} Draft
@@ -403,39 +414,24 @@ export const PublishingDashboard: React.FC<PublishingDashboardProps> = ({
       </div>
 
       {/* Confirmation Modal */}
-      {isConfirmOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="confirm-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80"
-        >
-          <div className="w-full max-w-sm p-6 rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-elevated)] space-y-4">
-            <h2 id="confirm-modal-title" className="text-base font-semibold text-foreground m-0">
-              Build & Deploy Website
-            </h2>
-            <p className="text-xs text-muted-foreground m-0 leading-relaxed">
-              Publish {inventory.publishedResources} resources and {inventory.publishedJournals} journal articles via GitHub Actions. Draft items stay excluded.
-            </p>
-            <div className="flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setIsConfirmOpen(false)}
-                className="notion-btn-utility px-3.5 py-1.5 text-[13px] font-medium cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleTriggerBuild}
-                className="notion-btn-primary px-4 py-1.5 text-[13px] font-medium cursor-pointer"
-              >
-                Confirm Build & Deploy
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <GlassDialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
+        <GlassDialogContent className="text-[var(--ink-primary)]">
+          <GlassDialogTitle id="confirm-modal-title">
+            Build & Deploy Website
+          </GlassDialogTitle>
+          <GlassDialogDescription>
+            Publish {inventory.publishedResources} resources and {inventory.publishedJournals} journal articles via GitHub Actions. Draft items stay excluded.
+          </GlassDialogDescription>
+          <GlassDialogFooter>
+            <GlassDialogClose variant="quiet" onClick={() => setIsConfirmOpen(false)}>
+              Cancel
+            </GlassDialogClose>
+            <GlassDialogClose variant="solid" onClick={handleTriggerBuild}>
+              Confirm Build & Deploy
+            </GlassDialogClose>
+          </GlassDialogFooter>
+        </GlassDialogContent>
+      </GlassDialog>
     </div>
   );
 };

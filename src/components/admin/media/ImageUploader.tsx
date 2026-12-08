@@ -182,7 +182,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       />
 
       {/* Mode Switch Tabs */}
-      <div className="flex items-center gap-1 p-1 bg-[var(--notion-canvas-soft)] rounded-[8px] border border-[var(--notion-hairline)] max-w-xs">
+      <div className="flex items-center gap-1 p-1 bg-[var(--bg-surface)] rounded-[8px] border border-[var(--border-hairline)] max-w-xs">
         <button
           type="button"
           onClick={() => setActiveTab('upload')}
@@ -218,8 +218,8 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
           onClick={() => fileInputRef.current?.click()}
           className={`relative border-2 border-dashed rounded-[16px] p-6 sm:p-8 text-center cursor-pointer transition-all ${
             isDragging
-              ? 'border-[#0075de] bg-[#0075de]/5 scale-[0.99]'
-              : 'border-[var(--notion-hairline)] hover:border-[var(--border-strong)] bg-[var(--notion-surface)]'
+              ? 'border-[var(--accent-solid)] bg-[var(--accent-tint)] scale-[0.99]'
+              : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)]'
           }`}
         >
           <div className="flex flex-col items-center justify-center gap-2.5 max-w-sm mx-auto">
@@ -238,7 +238,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
         </div>
       ) : (
         /* Manual Path or Local Asset Selector */
-        <div className="p-4 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-3">
+        <div className="p-4 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] space-y-3">
           <div>
             <label className="text-xs font-medium text-foreground block">
               Asset Path or External URL
@@ -254,12 +254,12 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               value={manualPath}
               onChange={(e) => setManualPath(e.target.value)}
               placeholder="/images/aakash-das.webp"
-              className="flex-1 text-[13px] px-3 py-2 rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] text-[var(--notion-ink)] placeholder:text-[var(--notion-ink-faint)] focus:outline-none focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="flex-1 text-[13px] px-3 py-2 rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
             <button
               type="button"
               onClick={() => handleApplyManualPath(manualPath)}
-              className="notion-btn-primary px-4 py-2 text-[13px] font-medium shrink-0 cursor-pointer"
+              className="btn-primary px-4 py-2 text-[13px] font-medium shrink-0 cursor-pointer"
             >
               Apply Image
             </button>
@@ -267,7 +267,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
 
           {/* Quick Presets */}
           <div className="pt-2 border-t border-border/50">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block mb-1.5">
+            <span className="text-[11px] font-medium text-muted-foreground block mb-1.5">
               Available Local Presets:
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -298,7 +298,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       {notice && (
         <div
           role="status"
-          className="rounded-[12px] border border-[#dd5b00]/25 bg-[#dd5b00]/10 p-3 text-[13px] text-[#793400] dark:text-[#fb923c] flex items-start gap-2"
+          className="rounded-[12px] border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-3 text-[13px] text-[var(--status-warning)] flex items-start gap-2"
         >
           <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
           <span className="leading-relaxed">{notice}</span>

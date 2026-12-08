@@ -39,7 +39,7 @@ export const ContactEditor: React.FC<ContactEditorProps> = ({
           value={contact.email}
           onChange={(e) => handleChange('email', e.target.value)}
           placeholder="contact@aakashdas.live"
-          className={`w-full text-[13px] rounded-[4px] border bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:border-[#0075de] ${
+          className={`w-full text-[13px] rounded-[8px] border bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:border-[var(--accent-solid)] ${
             errors.email
               ? 'border-destructive focus:ring-destructive/20'
               : 'border-input focus:ring-primary/20'
@@ -60,7 +60,7 @@ export const ContactEditor: React.FC<ContactEditorProps> = ({
           value={contact.phone}
           onChange={(e) => handleChange('phone', e.target.value)}
           placeholder="+977-98XXXXXXXX"
-          className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+          className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
         />
       </div>
 
@@ -74,7 +74,7 @@ export const ContactEditor: React.FC<ContactEditorProps> = ({
           value={contact.whatsappNumber}
           onChange={(e) => handleChange('whatsappNumber', e.target.value)}
           placeholder="97798XXXXXXXX"
-          className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+          className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
         />
       </div>
     </div>

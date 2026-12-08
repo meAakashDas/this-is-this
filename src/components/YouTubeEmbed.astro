@@ -18,19 +18,19 @@ const embedUrl = isValidId
 
 {isValidId && (
   <div class="video-responsive-wrapper w-full my-6" style="content-visibility: auto; contain-intrinsic-size: 720px 405px;">
-    <div class="video-player-box relative w-full aspect-video rounded-[12px] border border-[var(--notion-hairline)] bg-black overflow-hidden shadow-[var(--shadow-notion-soft)]">
+    <div class="video-player-box relative w-full aspect-video rounded-[12px] border border-[var(--border-hairline)] bg-black overflow-hidden">
       <iframe
         src={embedUrl}
         title={data!.title || 'Educational Video Resource'}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
         allowfullscreen
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
         class="absolute inset-0 w-full h-full border-0"
       />
     </div>
-    {data!.caption && <p class="video-caption type-caption text-[var(--notion-ink-muted)] text-center mt-2.5">{data!.caption}</p>}
-    <div class="video-print-fallback hidden print:block text-xs text-[var(--notion-ink-muted)] mt-2 border border-[var(--notion-hairline)] p-2.5 rounded-[8px]">
+    {data!.caption && <p class="video-caption type-caption text-[var(--ink-muted)] text-center mt-2.5">{data!.caption}</p>}
+    <div class="video-print-fallback hidden print:block text-xs text-[var(--ink-muted)] mt-2 border border-[var(--border-hairline)] p-2.5 rounded-[8px]">
       <strong>Video Reference:</strong> {data!.title} — Online streaming available at {permanentUrl}
     </div>
   </div>

@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ResourceFinder from '../components/ResourceFinder.astro';
 import FeaturedResources from '../components/FeaturedResources.astro';
-import SocialPresence from '../components/SocialPresence.astro';
 import Icon from '../components/Icon.astro';
 import { getPublicSiteConfig, getPublicHomePage } from '../lib/cms/contentLoader';
 
@@ -40,29 +39,21 @@ const journalSection = homePage.sections?.journal || {
   currentPath="/"
 >
   <div class="page-container homepage-container w-full">
-    <!-- SECTION: Full-Bleed Deep Indigo Hero Night Band -->
     {homePage.sections?.hero?.visible !== false && (
       <div class="homepage-section hero-zone w-full">
         <Hero />
       </div>
     )}
 
-    <!-- Body Sections on Warm Paper Canvas -->
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 space-y-12 sm:space-y-16">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-0 space-y-16 sm:space-y-20">
       {sectionOrder.map((sectionId) => {
         if (sectionId === 'finder' && finderSection.visible !== false) {
           return (
             <section class="homepage-section lookup-zone" aria-labelledby="lookup-heading">
-              <div class="notion-feature-card-elevated max-w-[680px] mx-auto flex flex-col gap-3.5">
-                <div class="flex items-center justify-between gap-3">
-                  <h2 id="lookup-heading" class="lookup-heading type-h3 text-foreground m-0">
-                    {finderSection.heading || 'Find Resources'}
-                  </h2>
-                  <div class="flex items-center gap-1.5" aria-hidden="true">
-                    <span class="notion-sticker-dot bg-[#62aef0]"></span>
-                    <span class="notion-sticker-dot bg-[#d6b6f6]"></span>
-                  </div>
-                </div>
+              <div class="max-w-[560px] mx-auto flex flex-col gap-3.5 text-center">
+                <h2 id="lookup-heading" class="lookup-heading type-h2 text-[var(--ink-primary)] m-0">
+                  {finderSection.heading || 'Find Resources'}
+                </h2>
                 <div class="lookup-input-wrapper w-full">
                   <ResourceFinder
                     minimal={true}
@@ -79,55 +70,40 @@ const journalSection = homePage.sections?.journal || {
 
         if (sectionId === 'featuredResources' && homePage.sections?.featuredResources?.visible !== false) {
           return (
-            <div class="homepage-section library-zone">
-              <FeaturedResources />
+            <div class="homepage-section library-zone pt-2 border-t border-[var(--border-hairline)]">
+              <div class="pt-12 sm:pt-14">
+                <FeaturedResources />
+              </div>
             </div>
           );
         }
 
         if (sectionId === 'journal' && journalSection.visible !== false) {
           return (
-            <section class="homepage-section journal-zone" aria-labelledby="journal-heading">
-              <div class="notion-feature-card-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                <div class="flex items-start gap-4">
-                  <!-- Decorative-only Notion sticker block -->
-                  <div
-                    class="hidden sm:flex w-11 h-11 rounded-[10px] bg-[#d6b6f6]/35 border border-[#d6b6f6]/60 items-center justify-center shrink-0 text-[#391c57] dark:text-[#d6b6f6] mt-0.5"
-                    aria-hidden="true"
-                  >
-                    <Icon name="book-open" size={20} />
-                  </div>
-                  <div class="flex flex-col gap-1.5">
-                    <h2 id="journal-heading" class="journal-heading m-0">
-                      <a
-                        href={journalSection.ctaUrl || '/journal'}
-                        class="journal-title-link inline-flex items-center type-h2 text-foreground hover:text-[#0075de] dark:hover:text-[#5ca8f5] transition-colors no-underline"
-                      >
-                        {journalSection.heading || 'Journal'}
-                      </a>
-                    </h2>
-                    <p class="type-body-sm text-[var(--notion-ink-muted)] m-0 max-w-2xl">
-                      {journalSection.description || 'Essays, research notes, and reflections on finance, technology, and building in Nepal.'}
-                    </p>
-                  </div>
+            <section class="homepage-section journal-zone border-t border-b border-[var(--border-hairline)] py-10 sm:py-12" aria-labelledby="journal-heading">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div class="flex flex-col gap-1.5 max-w-2xl">
+                  <h2 id="journal-heading" class="journal-heading m-0">
+                    <a
+                      href={journalSection.ctaUrl || '/journal'}
+                      class="journal-title-link inline-flex items-center type-h2 text-[var(--ink-primary)] hover:text-[var(--accent-text)] transition-colors no-underline"
+                    >
+                      {journalSection.heading || 'Journal'}
+                    </a>
+                  </h2>
+                  <p class="type-body-sm text-[var(--ink-muted)] m-0 leading-relaxed">
+                    {journalSection.description || 'Essays, research notes, and reflections on finance, technology, and building in Nepal.'}
+                  </p>
                 </div>
                 <a
                   href={journalSection.ctaUrl || '/journal'}
-                  class="notion-btn-utility no-underline shrink-0 group self-start sm:self-center"
+                  class="btn-secondary no-underline shrink-0 group self-start sm:self-center"
                 >
                   <span>{journalSection.ctaText || 'Read articles'}</span>
-                  <Icon name="arrow-right" size={14} class="text-[#0075de] dark:text-[#5ca8f5] transition-transform group-hover:translate-x-0.5" />
+                  <Icon name="arrow-right" size={14} class="text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5" />
                 </a>
               </div>
             </section>
-          );
-        }
-
-        if (sectionId === 'contact' && homePage.sections?.contact?.visible !== false) {
-          return (
-            <div class="homepage-section contact-zone">
-              <SocialPresence />
-            </div>
           );
         }
 

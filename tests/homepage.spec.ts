@@ -223,33 +223,11 @@ test.describe('AakashDas.live — Simplified Homepage QA', () => {
     await expect(page).toHaveURL(/\/journal/);
   });
 
-  test('7. Get in Touch section has heading and direct contact methods without descriptions', async ({
-    page,
-  }) => {
+  test('7. Get in Touch section is absent from the homepage', async ({ page }) => {
     await page.goto('/');
 
-    const contactZone = page.locator('.contact-zone');
-    await expect(contactZone).toBeVisible();
-
-    const heading = contactZone.locator('#contact-heading');
-    await expect(heading).toHaveText('Get in Touch');
-
-    // Email primary button
-    const emailBtn = contactZone.locator('.email-cta-btn');
-    await expect(emailBtn).toBeVisible();
-    await expect(emailBtn).toHaveText(/.+@.+\..+/);
-    await expect(emailBtn).toHaveAttribute('href', /^mailto:.+@.+\..+/);
-
-    // Social links
-    await expect(contactZone).toContainText('Instagram');
-    await expect(contactZone).toContainText('YouTube');
-    await expect(contactZone).toContainText('TikTok');
-    await expect(contactZone).toContainText('LinkedIn');
-    await expect(contactZone).toContainText('X');
-
-    // No introductory description
-    expect(await contactZone.textContent()).not.toContain('Communication');
-    expect(await contactZone.textContent()).not.toContain('Have a question, feedback');
+    await expect(page.locator('.contact-zone')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Get in Touch' })).toHaveCount(0);
   });
 
   test('8. Footer is minimal with nav, social links, and email only', async ({
@@ -370,7 +348,7 @@ test.describe('AakashDas.live — Simplified Homepage QA', () => {
       return window.getComputedStyle(document.body).backgroundColor;
     });
 
-    expect(bgColor).toBe('rgb(246, 245, 244)');
+    expect(bgColor).toBe('rgb(255, 255, 255)');
   });
 });
 

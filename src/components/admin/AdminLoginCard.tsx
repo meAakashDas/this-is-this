@@ -1,5 +1,6 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
+import { GlassButton } from '../liquid-glass/glass-button';
 import type { AdminAuthStatus } from '../../lib/auth/types.ts';
 
 interface AdminLoginCardProps {
@@ -26,20 +27,17 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({
     : null;
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] selection:bg-[#0075de]/15 selection:text-[#0075de]">
+    <div className="min-h-screen overflow-x-hidden flex items-center justify-center p-4 bg-[var(--bg-surface)] text-[var(--ink-primary)] selection:bg-[var(--accent-tint)] selection:text-[var(--ink-primary)]">
       <div className="w-full max-w-[380px]">
-        {/* Auth Form Card (Notion ex-auth-form-card) */}
-        <div className="bg-[var(--notion-surface)] border border-[var(--notion-hairline)] rounded-[16px] p-7 sm:p-10 shadow-[var(--shadow-notion-elevated)] flex flex-col items-center text-center gap-6">
-          {/* 1. Heading */}
-          <h1 className="type-h2 text-[var(--notion-ink)] m-0">
+        <div className="bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[16px] p-8 sm:p-10 shadow-[var(--shadow-subtle)] flex flex-col items-center text-center gap-6">
+          <h1 className="type-h2 text-[var(--ink-primary)] m-0">
             Admin Access
           </h1>
 
-          {/* Conditional Sanitized Error (subtle alert if sign-in fails or is rejected) */}
           {sanitizedError && (
             <div
               role="alert"
-              className="w-full rounded-xl border border-destructive/20 bg-destructive/10 p-3 text-xs text-destructive text-left space-y-1 transition-all"
+              className="w-full rounded-[10px] border border-[var(--status-destructive-border)] bg-[var(--status-destructive-bg)] p-3 text-xs text-[var(--status-destructive)] text-left space-y-1 transition-all"
             >
               <div className="font-medium leading-relaxed">{sanitizedError}</div>
               <button
@@ -52,12 +50,13 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({
             </div>
           )}
 
-          {/* 2. Button: Sign in with Google */}
-          <button
+          <GlassButton
             type="button"
+            size="lg"
+            material="tinted"
             onClick={onLogin}
             disabled={isAuthenticating}
-            className="w-full inline-flex items-center justify-center gap-3 h-12 px-6 text-[16px] font-medium rounded-full bg-[#0075de] text-white hover:bg-[#0068c7] active:bg-[#005bab] active:scale-[0.96] disabled:opacity-50 disabled:pointer-events-none transition-all shadow-[var(--shadow-notion-soft)] cursor-pointer"
+            className="w-full bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] active:bg-[var(--accent-solid-active)] font-medium"
           >
             {isAuthenticating ? (
               <>
@@ -66,7 +65,6 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({
               </>
             ) : (
               <>
-                {/* Google 'G' Mark */}
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     fill="#4285F4"
@@ -88,7 +86,7 @@ export const AdminLoginCard: React.FC<AdminLoginCardProps> = ({
                 <span>Sign in with Google</span>
               </>
             )}
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>

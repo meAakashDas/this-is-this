@@ -11,8 +11,8 @@ import '../styles/global.css';
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f6f5f4" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content="noindex, nofollow" />
 
     <!-- Browser Tab Title -->
@@ -20,9 +20,9 @@ import '../styles/global.css';
     <meta name="title" content="Admin Portal — Aakash Das" />
     <meta name="description" content="Private administration portal for Aakash Das website." />
 
-    <!-- Inter Self-Hosted Font Preloads -->
+    <!-- Inter Self-Hosted Fallback Font Preloads -->
     <link rel="preload" href="/fonts/inter-v12-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-    <link rel="preload" href="/fonts/inter-v12-latin-700.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/inter-v12-latin-600.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -33,24 +33,25 @@ import '../styles/global.css';
 
     <!-- Theme Initialization Script (Prevent FOUC) -->
     <script is:inline>
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'light';
+      (function () {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          const themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (prefersDark) {
+            document.documentElement.classList.add('dark');
+            if (themeMeta) themeMeta.setAttribute('content', '#000000');
+          } else {
+            document.documentElement.classList.remove('dark');
+            if (themeMeta) themeMeta.setAttribute('content', '#ffffff');
+          }
+        } catch (_) {}
       })();
-
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
     </script>
   </head>
-  <body class="min-h-screen bg-[var(--notion-canvas-soft)] text-[var(--notion-ink)] antialiased selection:bg-[#0075de]/15 selection:text-[#0075de]">
+  <body class="min-h-screen bg-[var(--bg-surface)] text-[var(--ink-primary)] antialiased selection:bg-[var(--accent-tint)] selection:text-[var(--ink-primary)]">
     <AdminPortal client:only="react" />
   </body>
 </html>

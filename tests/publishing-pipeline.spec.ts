@@ -23,16 +23,16 @@ test.describe('Public Website CMS Integration & Publishing Pipeline QA', () => {
     await expect(page.locator('#hero-title')).toContainText("I'm Aakash Das.");
     await expect(page.locator('.hero-brand-link')).toContainText('RisePaisa');
 
-    // Verify sections sequence: Hero -> Finder -> Featured Resources -> Journal -> Contact
+    // Verify homepage sections without the removed contact block
     await expect(page.locator('.hero-zone')).toBeVisible();
     await expect(page.locator('.lookup-zone')).toBeVisible();
     await expect(page.locator('.library-zone')).toBeVisible();
     await expect(page.locator('.journal-zone')).toBeVisible();
-    await expect(page.locator('.contact-zone')).toBeVisible();
+    await expect(page.locator('.contact-zone')).toHaveCount(0);
   });
 
   // 2. Public About Page Integration
-  test('2. Public About page loads biography, work, media, education, and contact from CMS', async ({
+  test('2. Public About page loads biography, work, media, and education from CMS', async ({
     page,
   }) => {
     await page.goto('/about', { waitUntil: 'load' });

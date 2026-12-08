@@ -376,7 +376,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
             Website Settings
           </h1>
           {isDirty && (
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#dd5b00]/10 text-[#793400] dark:text-[#fb923c] border border-[#dd5b00]/25">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--status-warning-bg)] text-[var(--status-warning)] border border-[var(--status-warning-border)]">
               Unsaved changes
             </span>
           )}
@@ -387,7 +387,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
             <button
               type="button"
               onClick={handleReset}
-              className="flex-1 sm:flex-initial notion-btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer whitespace-nowrap"
+              className="flex-1 sm:flex-initial btn-utility inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -398,7 +398,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="flex-1 sm:flex-initial notion-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            className="flex-1 sm:flex-initial btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] sm:min-h-0 text-[13px] font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap"
           >
             {isSaving ? (
               <>
@@ -444,8 +444,8 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
       )}
 
       {/* Section 1: Website Identity */}
-      <section className="p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-4">
-        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Website Identity</h2>
+      <section className="p-5 sm:p-6 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] space-y-4">
+        <h2 className="type-title text-[16px] text-[var(--ink-primary)] m-0">Website Identity</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
@@ -457,7 +457,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
               type="text"
               value={formData.websiteTitle}
               onChange={(e) => updateField('websiteTitle', e.target.value)}
-              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -470,7 +470,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
               type="text"
               value={formData.fullName}
               onChange={(e) => updateField('fullName', e.target.value)}
-              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -483,7 +483,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
               type="text"
               value={formData.displayName}
               onChange={(e) => updateField('displayName', e.target.value)}
-              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -496,7 +496,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
               type="text"
               value={formData.tagline}
               onChange={(e) => updateField('tagline', e.target.value)}
-              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -509,7 +509,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
               rows={3}
               value={formData.shortDescription}
               onChange={(e) => updateField('shortDescription', e.target.value)}
-              className="w-full text-[13px] leading-relaxed rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de] resize-y"
+              className="w-full text-[13px] leading-relaxed rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)] resize-y"
             />
           </div>
 
@@ -523,7 +523,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
               value={formData.profileImage}
               onChange={(e) => updateField('profileImage', e.target.value)}
               placeholder="/images/aakash-das.webp"
-              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
 
@@ -537,15 +537,15 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
               value={formData.favicon}
               onChange={(e) => updateField('favicon', e.target.value)}
               placeholder="/favicon.svg"
-              className="w-full text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
             />
           </div>
         </div>
       </section>
 
       {/* Section 2: Contact & Social Links */}
-      <section className="p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] space-y-5">
-        <h2 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Contact & Social Links</h2>
+      <section className="p-5 sm:p-6 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] space-y-5">
+        <h2 className="type-title text-[16px] text-[var(--ink-primary)] m-0">Contact & Social Links</h2>
 
         <div className="space-y-1.5">
           <label htmlFor="settings-email" className="text-xs font-medium text-foreground block">
@@ -557,7 +557,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
             value={formData.email}
             onChange={(e) => updateField('email', e.target.value)}
             placeholder="contact@aakashdas.live"
-            className="w-full sm:max-w-sm text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-2 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+            className="w-full sm:max-w-sm text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
           />
         </div>
 
@@ -580,7 +580,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
                   value={link.url}
                   aria-label={`${link.platform} URL`}
                   onChange={(e) => handleUpdateSocialUrl(index, e.target.value)}
-                  className="flex-1 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-3 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                  className="flex-1 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
                 />
                 <button
                   type="button"
@@ -604,7 +604,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
                 value={newSocialPlatform}
                 aria-label="Social platform"
                 onChange={(e) => setNewSocialPlatform(e.target.value)}
-                className="sm:w-36 text-[13px] rounded-[4px] border border-[var(--notion-input-border)] bg-[var(--notion-surface)] px-2.5 py-1.5 text-[var(--notion-ink)] focus:outline-hidden focus:ring-2 focus:ring-[#0075de]/20 focus:border-[#0075de]"
+                className="sm:w-36 text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
               >
                 {PLATFORM_OPTIONS.map((opt) => (
                   <option key={opt.platform} value={opt.platform}>
@@ -623,7 +623,7 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
               <button
                 type="button"
                 onClick={handleAddSocial}
-                className="notion-btn-utility inline-flex items-center justify-center gap-1 px-3 py-1.5 text-[13px] font-medium shrink-0 cursor-pointer"
+                className="btn-utility inline-flex items-center justify-center gap-1 px-3 py-1.5 text-[13px] font-medium shrink-0 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Link</span>

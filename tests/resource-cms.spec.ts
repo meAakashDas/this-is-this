@@ -382,7 +382,7 @@ test.describe('Simplified 2-Section Resource Editor QA', () => {
     await expect(
       page.locator('[role="status"]:has-text("Auto-generated PDF")').first()
     ).toBeVisible({ timeout: 15000 });
-    await expect(page.locator('[role="alert"]')).toHaveCount(0);
+    await expect(page.locator('[role="alert"]:not([data-ui-sdk-announcer])')).toHaveCount(0);
 
     // Reload and verify edits + generatedPdf/generatedDocx metadata persisted cleanly
     await page.reload({ waitUntil: 'load' });
@@ -456,7 +456,7 @@ test.describe('Simplified 2-Section Resource Editor QA', () => {
         buffer: Buffer.from('MZ'),
       },
     ]);
-    await expect(page.locator('[role="alert"]')).toBeVisible();
+    await expect(page.locator('[role="alert"]:not([data-ui-sdk-announcer])')).toBeVisible();
     await expect(page.locator('.attachment-item')).toHaveCount(0);
 
     // 3. Upload two files sharing the exact same filename sequentially/batch and confirm both persist cleanly
@@ -561,7 +561,7 @@ test.describe('Simplified 2-Section Resource Editor QA', () => {
     await expect(
       page.locator('[role="status"]:has-text("Auto-generated PDF")').first()
     ).toBeVisible({ timeout: 20000 });
-    await expect(page.locator('[role="alert"]')).toHaveCount(0);
+    await expect(page.locator('[role="alert"]:not([data-ui-sdk-announcer])')).toHaveCount(0);
 
     const created006 = await page.evaluate(() => {
       const raw = sessionStorage.getItem('aakashdas_cms_resources_preview');

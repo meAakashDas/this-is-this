@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Loader2, AlertCircle, ArrowLeft, CheckCircle2 } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../liquid-glass/glass-toast';
 import { ResourceList } from './ResourceList.tsx';
 import { ResourceEditor } from './ResourceEditor.tsx';
 import { ResourcePreview } from './ResourcePreview.tsx';
@@ -572,7 +572,7 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
             setRecordNotFoundId(null);
             updateUrlParam(null);
           }}
-          className="notion-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer"
+          className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Resources List</span>
@@ -615,7 +615,7 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
           <button
             type="button"
             onClick={() => setViewState('editor')}
-            className="notion-btn-primary px-4 py-1.5 text-[13px] font-medium cursor-pointer"
+            className="btn-primary px-4 py-1.5 text-[13px] font-medium cursor-pointer"
           >
             Edit This Resource
           </button>
@@ -632,13 +632,13 @@ export const ResourcesManager: React.FC<ResourcesManagerProps> = ({ isDevPreview
           role="alert"
           className={`rounded-[12px] border p-3.5 text-[13px] flex items-center justify-between gap-3 ${
             statusFeedback.type === 'success'
-              ? 'border-[#1aae39]/30 bg-[#1aae39]/10 text-[#13852c] dark:text-[#4ade80]'
+              ? 'border-[var(--status-success-border)] bg-[var(--status-success-bg)] text-[var(--status-success)]'
               : 'border-destructive/30 bg-destructive/10 text-destructive'
           }`}
         >
           <div className="flex items-center gap-2">
             {statusFeedback.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1aae39]" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--status-success)]" />
             ) : (
               <AlertCircle className="w-4 h-4 shrink-0" />
             )}

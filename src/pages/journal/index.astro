@@ -5,15 +5,6 @@ import { getPublicSiteConfig, getPublicJournalArticles } from '../../lib/cms/con
 
 const siteConfig = getPublicSiteConfig();
 const articles = getPublicJournalArticles();
-
-const stickerColors = [
-  'var(--notion-accent-purple)',
-  'var(--notion-accent-sky)',
-  'var(--notion-accent-teal)',
-  'var(--notion-accent-orange)',
-  'var(--notion-accent-green)',
-  'var(--notion-accent-pink)',
-];
 ---
 
 <BaseLayout
@@ -21,52 +12,37 @@ const stickerColors = [
   description="I write about what I'm learning, what I'm building, and the ideas that make me think."
   currentPath="/journal"
 >
-  <div class="page-container journal-page max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 flex flex-col gap-8 sm:gap-10">
+  <div class="page-container journal-page max-w-[820px] mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 flex flex-col gap-10 sm:gap-12">
     <!-- Header -->
     <header class="journal-header flex flex-col gap-3">
-      <div class="inline-flex items-center gap-1.5" aria-hidden="true">
-        <span class="w-2 h-2 rounded-full bg-[var(--notion-accent-purple)]"></span>
-        <span class="w-2 h-2 rounded-full bg-[var(--notion-accent-sky)]"></span>
-        <span class="w-2 h-2 rounded-full bg-[var(--notion-accent-pink)]"></span>
-      </div>
-      <h1 class="journal-title type-display-2 text-[var(--notion-ink)] m-0">
+      <h1 class="journal-title type-display-2 text-[var(--ink-primary)] m-0">
         Journal
       </h1>
-      <p class="journal-subtitle type-title font-normal text-[var(--notion-ink-muted)] max-w-2xl leading-relaxed m-0">
+      <p class="journal-subtitle type-body-lg font-normal text-[var(--ink-muted)] max-w-2xl leading-relaxed m-0">
         I write about what I'm learning, what I'm building, and the ideas that make me think.
       </p>
     </header>
 
-    <!-- Editorial List -->
-    <section class="journal-entries-section rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] overflow-hidden" aria-label="Journal Entries">
-      <div class="journal-list divide-y divide-[var(--notion-hairline)]" role="feed">
-        {articles.map((article, idx) => (
-          <article class="journal-entry-item p-6 sm:p-8 group hover:bg-[var(--notion-canvas-soft)]/60 transition-colors" role="article" data-journal-slug={article.slug}>
+    <!-- Minimalist Hairline Editorial List -->
+    <section class="journal-entries-section border-t border-b border-[var(--border-hairline)]" aria-label="Journal Entries">
+      <div class="journal-list divide-y divide-[var(--border-hairline)]" role="feed">
+        {articles.map((article) => (
+          <article class="journal-entry-item py-7 sm:py-9 group" role="article" data-journal-slug={article.slug}>
             <a
               href={`/journal/${article.slug}`}
-              class="entry-link block no-underline text-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0075de]/40 rounded-[8px]"
+              class="entry-link block no-underline text-inherit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] rounded-[8px]"
               aria-label={`Read entry: ${article.title}`}
             >
-              <!-- Title -->
-              <div class="flex items-start gap-3 mb-2.5">
-                <span
-                  class="mt-2.5 w-2.5 h-2.5 rounded-full shrink-0"
-                  style={`background-color: ${stickerColors[idx % stickerColors.length]};`}
-                  aria-hidden="true"
-                ></span>
-                <h2 class="entry-title type-h2 text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors m-0 leading-snug">
-                  {article.title}
-                </h2>
-              </div>
+              <h2 class="entry-title type-h2 text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2.5 leading-snug">
+                {article.title}
+              </h2>
 
-              <!-- Excerpt -->
-              <p class="entry-excerpt type-body-md font-normal text-[var(--notion-ink-muted)] leading-relaxed m-0 mb-4 max-w-2xl pl-5.5">
+              <p class="entry-excerpt type-body-md font-normal text-[var(--ink-muted)] leading-relaxed m-0 mb-4 max-w-2xl">
                 {article.excerpt}
               </p>
 
-              <!-- Action Link -->
-              <div class="entry-action flex items-center text-[14px] font-medium text-[var(--notion-link)] pl-5.5">
-                <span class="inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+              <div class="entry-action flex items-center text-[14px] font-medium text-[var(--accent-text)]">
+                <span class="inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
                   <span>Read entry</span>
                   <Icon name="arrow-right" size={14} class="entry-arrow transition-colors" />
                 </span>

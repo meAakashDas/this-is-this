@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Loader2, ArrowLeft, AlertCircle } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../liquid-glass/glass-toast';
 import type { JournalDocument } from '../../../types/cms/journal.ts';
 import { JournalList } from './JournalList.tsx';
 import { JournalEditor } from './JournalEditor.tsx';
@@ -351,7 +351,7 @@ export const JournalManager: React.FC<JournalManagerProps> = ({ isDevPreview = f
         <button
           type="button"
           onClick={handleBackToList}
-          className="notion-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium"
+          className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Journal Articles</span>

@@ -62,8 +62,8 @@ export const HomepageSectionsEditor: React.FC<HomepageSectionsEditorProps> = ({
   };
 
   return (
-    <div className="rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-5 space-y-3">
-      <h3 className="type-title text-[16px] text-[var(--notion-ink)] m-0">Section Visibility</h3>
+    <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 space-y-3">
+      <h3 className="type-title text-[16px] text-[var(--ink-primary)] m-0">Section Visibility</h3>
 
       <div className="space-y-2">
         {activeSections.map((sec, index) => (
@@ -71,15 +71,15 @@ export const HomepageSectionsEditor: React.FC<HomepageSectionsEditorProps> = ({
             key={sec.id}
             className={`flex items-center justify-between gap-4 p-3 rounded-[8px] border ${
               sec.visible
-                ? 'border-[var(--notion-hairline)] bg-[var(--notion-surface)]'
-                : 'border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] opacity-70'
+                ? 'border-[var(--border-hairline)] bg-[var(--bg-elevated)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] opacity-70'
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="text-[12px] font-semibold text-[var(--notion-ink-muted)] shrink-0">
+              <span className="text-[12px] font-semibold text-[var(--ink-muted)] shrink-0">
                 0{index + 1}
               </span>
-              <span className="text-[13px] font-medium text-[var(--notion-ink)] truncate">
+              <span className="text-[13px] font-medium text-[var(--ink-primary)] truncate">
                 {sec.name}
               </span>
             </div>
@@ -87,17 +87,17 @@ export const HomepageSectionsEditor: React.FC<HomepageSectionsEditorProps> = ({
             <button
               type="button"
               onClick={() => handleToggle(sec.id)}
-              className="notion-btn-utility inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium cursor-pointer shrink-0"
+              className="btn-utility inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium cursor-pointer shrink-0"
               aria-label={`Toggle visibility of ${sec.name}`}
             >
               {sec.visible ? (
                 <>
-                  <Eye className="w-3.5 h-3.5 text-[#1aae39]" />
+                  <Eye className="w-3.5 h-3.5 text-[var(--status-success)]" />
                   <span>Visible</span>
                 </>
               ) : (
                 <>
-                  <EyeOff className="w-3.5 h-3.5 text-[var(--notion-ink-muted)]" />
+                  <EyeOff className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
                   <span>Hidden</span>
                 </>
               )}

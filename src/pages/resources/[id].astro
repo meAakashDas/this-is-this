@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ResourceContentRenderer from '../../components/ResourceContentRenderer.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import ResourceActionsGlass from '../../components/glass/ResourceActionsGlass.tsx';
 import {
   getPublicSiteConfig,
   getPublicResourceByNumber,
@@ -160,123 +161,63 @@ function getFileExtension(format?: string, url?: string): string {
 ---
 
 <BaseLayout title={pageTitle} description={pageDesc} currentPath="/resources">
-  <div class="page-container resource-detail-page max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24">
+  <div class="page-container resource-detail-page max-w-[820px] mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
     {isPublished ? (
-      /* =======================================================================
-         Published Resource View
-         ======================================================================= */
-      <article class="resource-article flex flex-col gap-8 sm:gap-10" data-resource-id={resource!.resourceNumber} data-snapshot-at={snapshotMeta.generatedAt}>
-        <!-- 1. Breadcrumb Navigation -->
-        <nav class="resource-nav-crumb flex items-center gap-2 text-[14px] text-[var(--notion-ink-muted)]" aria-label="Breadcrumb">
-          <a href="/resources" class="crumb-link notion-btn-utility inline-flex items-center gap-1.5 no-underline">
+      <article class="resource-article flex flex-col gap-10" data-resource-id={resource!.resourceNumber} data-snapshot-at={snapshotMeta.generatedAt}>
+        <!-- Breadcrumb Navigation -->
+        <nav class="resource-nav-crumb flex items-center gap-2 text-[14px] text-[var(--ink-muted)]" aria-label="Breadcrumb">
+          <a href="/resources" class="crumb-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors no-underline py-1">
             <Icon name="arrow-right" size={14} class="crumb-arrow-back rotate-180" />
             <span>All Resources</span>
           </a>
-          <span class="crumb-sep text-[var(--notion-ink-faint)] px-1" aria-hidden="true">
-            /
-          </span>
-          <span class="crumb-current type-eyebrow uppercase text-[var(--notion-ink-muted)]">
+          <span class="crumb-sep text-[var(--ink-faint)] px-1" aria-hidden="true">/</span>
+          <span class="crumb-current text-[13.5px] text-[var(--ink-muted)] tabular-nums">
             Resource #{resource!.resourceNumber}
           </span>
         </nav>
 
-        <!-- 2, 3, 4, 5. Header: Resource Number, Title, Published Date, Action Buttons -->
-        <header class="resource-detail-header rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-6 sm:p-8 flex flex-col gap-4">
+        <!-- Clean Open-Canvas Header -->
+        <header class="resource-detail-header flex flex-col gap-4">
           <div class="resource-num-row flex items-center justify-between gap-2">
-            <span class="resource-num-badge inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+            <span class="resource-num-badge badge-pill">
               NO. {resource!.resourceNumber}
             </span>
-            <div class="inline-flex items-center gap-1.5" aria-hidden="true">
-              <span class="w-2 h-2 rounded-full bg-[var(--notion-accent-sky)]"></span>
-              <span class="w-2 h-2 rounded-full bg-[var(--notion-accent-teal)]"></span>
-            </div>
           </div>
 
-          <h1 class="resource-detail-title resource-title type-h1 text-[var(--notion-ink)] m-0 text-balance">
+          <h1 class="resource-detail-title resource-title type-h1 text-[var(--ink-primary)] m-0 text-balance">
             {resource!.title}
           </h1>
 
           {displayShortDescription && (
-            <p class="resource-short-description type-body-lg text-[var(--notion-ink-muted)] leading-relaxed m-0 max-w-3xl">
+            <p class="resource-short-description type-body-lg text-[var(--ink-muted)] leading-relaxed m-0 max-w-2xl">
               {displayShortDescription}
             </p>
           )}
 
           {resource!.publishedAt && (
             <div class="resource-date-row">
-              <time datetime={resource!.publishedAt} class="resource-date type-caption text-[var(--notion-ink-muted)]">
+              <time datetime={resource!.publishedAt} class="resource-date type-caption text-[var(--ink-muted)]">
                 Published {resource!.publishedAt}
               </time>
             </div>
           )}
 
-          <!-- Action Buttons below Publication Date -->
-          <div class="resource-top-actions flex items-center gap-2.5 pt-2 border-t border-[var(--notion-hairline)] flex-wrap" aria-label="Resource actions">
-            {effectivePdfUrl && (
-              <a
-                href={effectivePdfUrl}
-                download={pdfDownloadFilename}
-                class="action-btn btn-save-pdf btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline"
-                aria-label={`Save ${resource!.title} as PDF`}
-              >
-                <Icon name="download" size={14} />
-                <span>Save as PDF</span>
-              </a>
-            )}
-
-            {effectiveDocxUrl && (
-              <a
-                href={effectiveDocxUrl}
-                download={docxDownloadFilename}
-                class="action-btn btn-save-docx btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline"
-                aria-label={`Save ${resource!.title} as DOCX`}
-              >
-                <Icon name="file-text" size={14} />
-                <span>Save as DOCX</span>
-              </a>
-            )}
-
-            {effectivePdfUrl && (
-              <a
-                href="#view-as-pdf"
-                class="action-btn btn-view-pdf btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline"
-                data-scroll-to-preview
-                aria-label="View embedded PDF preview"
-              >
-                <Icon name="eye" size={14} />
-                <span>View as PDF</span>
-              </a>
-            )}
-
-            <button
-              type="button"
-              class="action-btn btn-share-resource btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] cursor-pointer"
-              data-share-btn
-              data-title={resource!.title}
-              data-url={permanentUrl}
-              aria-label="Share resource"
-            >
-              <Icon name="share" size={14} />
-              <span data-share-label>Share</span>
-            </button>
-
-            <span
-              data-share-feedback
-              class="share-feedback-msg text-[13px] font-medium text-[#13852c] dark:text-[#4ade80] transition-opacity duration-200"
-              style="display: none;"
-              role="status"
-              aria-live="polite"
-            >
-              Link copied to clipboard
-            </span>
-          </div>
+          <!-- Utility Action Toolbar (LiquidGlass Group + Action Button) -->
+          <ResourceActionsGlass
+            client:load
+            title={resource!.title}
+            permanentUrl={permanentUrl}
+            effectivePdfUrl={effectivePdfUrl}
+            effectiveDocxUrl={effectiveDocxUrl}
+            pdfDownloadFilename={pdfDownloadFilename}
+            docxDownloadFilename={docxDownloadFilename}
+          />
         </header>
 
-        <!-- Divider -->
-        <div class="h-px bg-[var(--notion-hairline)] w-full" role="separator"></div>
+        <div class="h-px bg-[var(--border-hairline)] w-full" role="separator"></div>
 
         {resource!.coverImage && (
-          <figure class="resource-cover-figure rounded-[16px] overflow-hidden border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] m-0">
+          <figure class="resource-cover-figure rounded-[14px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] m-0">
             <img
               src={resource!.coverImage}
               alt={resource!.thumbnailAlt || resource!.title}
@@ -287,12 +228,12 @@ function getFileExtension(format?: string, url?: string): string {
         )}
 
         {resource!.fullDescription && (
-          <div class="resource-full-description rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-5 sm:p-6 type-body-md text-[var(--notion-ink-secondary)] leading-relaxed shadow-[var(--shadow-notion-flat)]">
+          <div class="resource-full-description surface-grouped p-5 sm:p-6 type-body-md text-[var(--ink-secondary)] leading-relaxed">
             <p class="m-0">{resource!.fullDescription}</p>
           </div>
         )}
 
-        <!-- 2. Downloadable Resources (Immediately below header & divider) -->
+        <!-- Downloadable Resources (Immediately below header & divider) -->
         {resource!.attachments && resource!.attachments.length > 0 && (
           <section
             id="downloadable-resources"
@@ -300,7 +241,7 @@ function getFileExtension(format?: string, url?: string): string {
             aria-labelledby="attachments-section-heading"
           >
             <div class="section-header">
-              <h2 id="attachments-section-heading" class="section-heading type-h2 text-[var(--notion-ink)] m-0">
+              <h2 id="attachments-section-heading" class="section-heading type-h2 text-[var(--ink-primary)] m-0">
                 Download Resources
               </h2>
             </div>
@@ -310,14 +251,14 @@ function getFileExtension(format?: string, url?: string): string {
                 const fileType = getFileExtension(att.fileExtension || att.format, att.url);
                 const isExternal = att.url.startsWith('http://') || att.url.startsWith('https://');
                 return (
-                  <div class="attachment-item-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all">
+                  <div class="attachment-item-card surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="attachment-info flex flex-col gap-1.5">
-                      <h3 class="attachment-name type-title text-[17px] text-[var(--notion-ink)] m-0">{att.name}</h3>
+                      <h3 class="attachment-name type-title text-[16.5px] text-[var(--ink-primary)] m-0">{att.name}</h3>
                       {att.description && (
-                        <p class="attachment-desc type-caption text-[var(--notion-ink-muted)] m-0">{att.description}</p>
+                        <p class="attachment-desc type-caption text-[var(--ink-muted)] m-0">{att.description}</p>
                       )}
-                      <div class="attachment-meta">
-                        <span class="file-type-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">{fileType}</span>
+                      <div class="attachment-meta pt-0.5">
+                        <span class="file-type-badge badge-pill">{fileType}</span>
                       </div>
                     </div>
                     <a
@@ -325,7 +266,7 @@ function getFileExtension(format?: string, url?: string): string {
                       download={isExternal ? undefined : (att.fileName || att.name)}
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noopener noreferrer' : undefined}
-                      class="attachment-download-link btn notion-btn-primary inline-flex items-center justify-center gap-2 text-[14px] no-underline shrink-0"
+                      class="attachment-download-link btn btn-primary inline-flex items-center justify-center gap-2 text-[14px] no-underline shrink-0"
                       aria-label={`Download ${att.name}`}
                     >
                       <span>Download</span>
@@ -340,7 +281,7 @@ function getFileExtension(format?: string, url?: string): string {
 
         {resource!.externalLinks && resource!.externalLinks.length > 0 && (
           <section class="resource-section external-links-section flex flex-col gap-3" aria-label="External resource links">
-            <h2 class="section-heading type-h3 text-[var(--notion-ink)] m-0">
+            <h2 class="section-heading type-h3 text-[var(--ink-primary)] m-0">
               External Links
             </h2>
             <div class="external-links-list flex flex-col gap-2.5">
@@ -349,24 +290,24 @@ function getFileExtension(format?: string, url?: string): string {
                   href={lnk.url}
                   target={lnk.url.startsWith('http') ? '_blank' : undefined}
                   rel={lnk.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  class="external-link-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all no-underline text-inherit group"
+                  class="external-link-card surface-card p-4 sm:p-5 flex items-center justify-between gap-4 no-underline text-inherit group"
                 >
                   <div class="space-y-0.5">
-                    <div class="text-[15px] font-semibold text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors">{lnk.label}</div>
+                    <div class="text-[15px] font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors">{lnk.label}</div>
                     {lnk.description && (
-                      <div class="text-[13px] text-[var(--notion-ink-muted)]">{lnk.description}</div>
+                      <div class="text-[13px] text-[var(--ink-muted)]">{lnk.description}</div>
                     )}
                   </div>
-                  <Icon name="arrow-up-right" size={15} class="text-[var(--notion-link)] shrink-0" />
+                  <Icon name="arrow-up-right" size={15} class="text-[var(--ink-muted)] group-hover:text-[var(--accent-text)] shrink-0" />
                 </a>
               ))}
             </div>
           </section>
         )}
 
-        <!-- 3. Written Resource Content (Immediately below downloadable attachments) -->
+        <!-- Written Resource Content directly on clean reading column -->
         {(resource!.blocknoteHtml || (resource!.blocknoteJson && resource!.blocknoteJson.length > 0) || resource!.contentHtml || (resource!.contentBlocks && resource!.contentBlocks.length > 0)) && (
-          <section class="resource-section written-content-section rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] shadow-[var(--shadow-notion-soft)] p-6 sm:p-10 flex flex-col gap-6" aria-label="Resource written content">
+          <section class="resource-section written-content-section flex flex-col gap-6" aria-label="Resource written content">
             <div class="main-educational-content flex flex-col gap-6">
               <ResourceContentRenderer
                 blocknoteHtml={resource!.blocknoteHtml}
@@ -387,31 +328,31 @@ function getFileExtension(format?: string, url?: string): string {
           </section>
         )}
 
-        <!-- 3b. Generated Resource Documents (Distinct from manual attachments) -->
+        <!-- Generated Resource Documents -->
         {(effectivePdfUrl || effectiveDocxUrl) && (
           <section
-            class="resource-section generated-documents-section flex flex-col gap-4"
+            class="resource-section generated-documents-section flex flex-col gap-4 pt-4 border-t border-[var(--border-hairline)]"
             aria-labelledby="generated-documents-heading"
           >
-            <div class="section-header">
-              <h2 id="generated-documents-heading" class="section-heading type-h2 text-[var(--notion-ink)] m-0">
+            <div class="section-header pt-4">
+              <h2 id="generated-documents-heading" class="section-heading type-h2 text-[var(--ink-primary)] m-0">
                 Download Resource Document
               </h2>
             </div>
 
             <div class="generated-documents-list flex flex-col gap-3">
               {effectivePdfUrl && (
-                <div class="generated-doc-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all">
+                <div class="generated-doc-card surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div class="flex flex-col gap-1.5">
-                    <h3 class="type-title text-[16px] text-[var(--notion-ink)] m-0">
+                    <h3 class="type-title text-[16px] text-[var(--ink-primary)] m-0">
                       Download as PDF
                     </h3>
                     <div class="flex items-center gap-2 flex-wrap">
-                      <span class="file-type-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+                      <span class="file-type-badge badge-pill">
                         PDF
                       </span>
                       {resource!.generatedPdf?.fileSize && (
-                        <span class="text-[13px] text-[var(--notion-ink-muted)]">
+                        <span class="text-[13px] text-[var(--ink-muted)] tabular-nums">
                           {resource!.generatedPdf.fileSize}
                         </span>
                       )}
@@ -420,7 +361,7 @@ function getFileExtension(format?: string, url?: string): string {
                   <a
                     href={effectivePdfUrl}
                     download={resource!.generatedPdf?.fileName || pdfDownloadFilename}
-                    class="generated-pdf-download-link btn notion-btn-utility inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0"
+                    class="generated-pdf-download-link btn btn-utility rounded-full inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0"
                     aria-label={`Download ${resource!.title} as PDF`}
                   >
                     <Icon name="download" size={14} />
@@ -430,17 +371,17 @@ function getFileExtension(format?: string, url?: string): string {
               )}
 
               {effectiveDocxUrl && (
-                <div class="generated-doc-card rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] transition-all">
+                <div class="generated-doc-card surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div class="flex flex-col gap-1.5">
-                    <h3 class="type-title text-[16px] text-[var(--notion-ink)] m-0">
+                    <h3 class="type-title text-[16px] text-[var(--ink-primary)] m-0">
                       Download as DOCX
                     </h3>
                     <div class="flex items-center gap-2 flex-wrap">
-                      <span class="file-type-badge inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+                      <span class="file-type-badge badge-pill">
                         DOCX
                       </span>
                       {resource!.generatedDocx?.fileSize && (
-                        <span class="text-[13px] text-[var(--notion-ink-muted)]">
+                        <span class="text-[13px] text-[var(--ink-muted)] tabular-nums">
                           {resource!.generatedDocx.fileSize}
                         </span>
                       )}
@@ -449,7 +390,7 @@ function getFileExtension(format?: string, url?: string): string {
                   <a
                     href={effectiveDocxUrl}
                     download={resource!.generatedDocx?.fileName || docxDownloadFilename}
-                    class="generated-docx-download-link btn notion-btn-utility inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0"
+                    class="generated-docx-download-link btn btn-utility rounded-full inline-flex items-center justify-center gap-1.5 text-[14px] no-underline shrink-0"
                     aria-label={`Download ${resource!.title} as DOCX`}
                   >
                     <Icon name="file-text" size={14} />
@@ -461,11 +402,11 @@ function getFileExtension(format?: string, url?: string): string {
           </section>
         )}
 
-        <!-- 10. View as PDF Section -->
+        <!-- View as PDF Section -->
         {effectivePdfUrl && (
-          <section id="view-as-pdf" class="resource-section pdf-preview-section rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] overflow-hidden shadow-[var(--shadow-notion-soft)] scroll-mt-20" aria-labelledby="pdf-preview-heading">
-            <div class="preview-header flex items-center justify-between gap-3 p-4 sm:p-5 border-b border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] flex-wrap">
-              <h2 id="pdf-preview-heading" class="section-heading type-title text-[18px] text-[var(--notion-ink)] m-0">
+          <section id="view-as-pdf" class="resource-section pdf-preview-section rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] overflow-hidden scroll-mt-20" aria-labelledby="pdf-preview-heading">
+            <div class="preview-header flex items-center justify-between gap-3 p-4 sm:p-5 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] flex-wrap">
+              <h2 id="pdf-preview-heading" class="section-heading type-title text-[17px] text-[var(--ink-primary)] m-0">
                 View as PDF
               </h2>
 
@@ -473,7 +414,7 @@ function getFileExtension(format?: string, url?: string): string {
                 <a
                   href={effectivePdfUrl}
                   download={pdfDownloadFilename}
-                  class="preview-action-btn btn-download-pdf btn notion-btn-utility inline-flex items-center gap-1.5 text-[14px] no-underline"
+                  class="preview-action-btn btn-download-pdf btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline"
                   aria-label={`Download ${resource!.title} PDF`}
                 >
                   <Icon name="download" size={14} />
@@ -484,7 +425,7 @@ function getFileExtension(format?: string, url?: string): string {
                   <a
                     href={effectiveDocxUrl}
                     download={docxDownloadFilename}
-                    class="preview-action-btn btn-save-docx btn notion-btn-primary inline-flex items-center gap-1.5 text-[14px] no-underline"
+                    class="preview-action-btn btn-save-docx btn btn-primary inline-flex items-center gap-1.5 text-[13.5px] no-underline"
                     aria-label={`Save ${resource!.title} as DOCX`}
                   >
                     <Icon name="file-text" size={14} />
@@ -494,10 +435,10 @@ function getFileExtension(format?: string, url?: string): string {
               </div>
             </div>
 
-            <div class="preview-viewer-container relative w-full h-[580px] sm:h-[640px] bg-[var(--notion-surface)]" id="pdf-viewer-frame">
+            <div class="preview-viewer-container relative w-full h-[580px] sm:h-[640px] bg-[var(--bg-elevated)]" id="pdf-viewer-frame">
               <div
                 data-pdf-loading
-                class="hidden absolute inset-0 flex items-center justify-center bg-[var(--notion-surface)]/90 text-[13px] text-[var(--notion-ink-muted)] z-10 pointer-events-none"
+                class="hidden absolute inset-0 flex items-center justify-center bg-[var(--bg-elevated)]/90 text-[13px] text-[var(--ink-muted)] z-10 pointer-events-none"
               >
                 Loading PDF preview…
               </div>
@@ -513,9 +454,9 @@ function getFileExtension(format?: string, url?: string): string {
                   class="pdf-iframe w-full h-full border-0"
                   loading="lazy"
                 >
-                  <p class="pdf-fallback-msg p-6 text-center text-[14px] text-[var(--notion-ink-muted)] m-0">
+                  <p class="pdf-fallback-msg p-6 text-center text-[14px] text-[var(--ink-muted)] m-0">
                     Your browser does not support inline PDF viewing.{' '}
-                    <a href={effectivePdfUrl} download={pdfDownloadFilename} class="notion-inline-link">
+                    <a href={effectivePdfUrl} download={pdfDownloadFilename} class="inline-link">
                       Click here to download the PDF directly
                     </a>
                     .
@@ -528,18 +469,18 @@ function getFileExtension(format?: string, url?: string): string {
 
         <!-- Adjacent Resource Navigation -->
         {(adjacent.prev || adjacent.next) && (
-          <nav class="resource-adjacent-nav pt-8 mt-8 border-t border-[var(--notion-hairline)]" aria-label="Adjacent resources">
+          <nav class="resource-adjacent-nav pt-8 mt-4 border-t border-[var(--border-hairline)]" aria-label="Adjacent resources">
             <div class="adjacent-links-row flex items-stretch justify-between gap-4 flex-col sm:flex-row">
               {adjacent.prev ? (
                 <a
                   href={`/resources/${adjacent.prev.id || adjacent.prev.resourceNumber}`}
-                  class="adjacent-nav-link adjacent-prev group flex items-center gap-3 p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:border-[var(--border-strong)] transition-all flex-1 max-w-sm no-underline"
+                  class="adjacent-nav-link adjacent-prev surface-card group flex items-center gap-3 p-5 sm:p-6 flex-1 max-w-sm no-underline"
                   aria-label={`Previous Resource: ${adjacent.prev.title}`}
                 >
-                  <span class="nav-dir-arrow text-[var(--notion-ink-muted)] group-hover:text-[var(--notion-link)] transition-colors" aria-hidden="true">←</span>
+                  <span class="nav-dir-arrow text-[var(--ink-muted)] group-hover:text-[var(--accent-text)] transition-colors" aria-hidden="true">←</span>
                   <div class="nav-text-group flex flex-col gap-1 min-w-0">
-                    <span class="nav-label type-eyebrow uppercase text-[var(--notion-ink-muted)]">Previous Resource</span>
-                    <span class="nav-resource-title type-title text-[16px] text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors truncate">{adjacent.prev.title}</span>
+                    <span class="nav-label type-caption text-[var(--ink-muted)]">Previous Resource</span>
+                    <span class="nav-resource-title type-title text-[16px] text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors truncate">{adjacent.prev.title}</span>
                   </div>
                 </a>
               ) : (
@@ -549,14 +490,14 @@ function getFileExtension(format?: string, url?: string): string {
               {adjacent.next ? (
                 <a
                   href={`/resources/${adjacent.next.id || adjacent.next.resourceNumber}`}
-                  class="adjacent-nav-link adjacent-next group flex items-center justify-between gap-3 p-5 sm:p-6 rounded-[12px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] shadow-[var(--shadow-notion-soft)] hover:shadow-[var(--shadow-notion-elevated)] hover:border-[var(--border-strong)] transition-all flex-1 max-w-sm sm:ml-auto text-right no-underline"
+                  class="adjacent-nav-link adjacent-next surface-card group flex items-center justify-between gap-3 p-5 sm:p-6 flex-1 max-w-sm sm:ml-auto text-right no-underline"
                   aria-label={`Next Resource: ${adjacent.next.title}`}
                 >
                   <div class="nav-text-group flex flex-col gap-1 min-w-0 text-left sm:text-right">
-                    <span class="nav-label type-eyebrow uppercase text-[var(--notion-ink-muted)]">Next Resource</span>
-                    <span class="nav-resource-title type-title text-[16px] text-[var(--notion-ink)] group-hover:text-[var(--notion-link)] transition-colors truncate">{adjacent.next.title}</span>
+                    <span class="nav-label type-caption text-[var(--ink-muted)]">Next Resource</span>
+                    <span class="nav-resource-title type-title text-[16px] text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors truncate">{adjacent.next.title}</span>
                   </div>
-                  <span class="nav-dir-arrow text-[var(--notion-ink-muted)] group-hover:text-[var(--notion-link)] transition-colors" aria-hidden="true">→</span>
+                  <span class="nav-dir-arrow text-[var(--ink-muted)] group-hover:text-[var(--accent-text)] transition-colors" aria-hidden="true">→</span>
                 </a>
               ) : (
                 <div class="adjacent-empty flex-1" />
@@ -566,7 +507,7 @@ function getFileExtension(format?: string, url?: string): string {
         )}
 
         <!-- Printable Footer Notice -->
-        <div class="print-footer-notice hidden print:block mt-8 pt-4 border-t border-[var(--notion-hairline)] text-xs text-[var(--notion-ink-muted)]" aria-hidden="true">
+        <div class="print-footer-notice hidden print:block mt-8 pt-4 border-t border-[var(--border-hairline)] text-xs text-[var(--ink-muted)]" aria-hidden="true">
           <p class="m-0">Printed from AakashDas.live • Open Educational Resources Archive</p>
           <p class="m-0">
             Resource #{resource!.resourceNumber}: {resource!.title} ({permanentUrl})
@@ -574,41 +515,33 @@ function getFileExtension(format?: string, url?: string): string {
         </div>
       </article>
     ) : (
-      /* =======================================================================
-         Resource Not Found or Unpublished
-         ======================================================================= */
-      <div class="resource-not-found-card rounded-[16px] border border-[var(--notion-hairline)] bg-[var(--notion-surface)] text-[var(--notion-ink)] p-8 sm:p-14 shadow-[var(--shadow-notion-soft)] max-w-xl mx-auto text-center flex flex-col items-center gap-5">
-        <div class="inline-flex items-center justify-center gap-1.5" aria-hidden="true">
-          <span class="w-2.5 h-2.5 rounded-full bg-[var(--notion-accent-sky)]"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-[var(--notion-accent-purple)]"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-[var(--notion-accent-orange)]"></span>
-        </div>
-
+      /* Resource Not Found or Unpublished */
+      <div class="resource-not-found-card py-12 sm:py-16 max-w-lg mx-auto text-center flex flex-col items-center gap-5">
         <div>
-          <div class="not-found-num-badge inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold tracking-[0.125px] border border-[var(--notion-hairline)] bg-[var(--notion-canvas-soft)] text-[var(--notion-link)]">
+          <div class="not-found-num-badge badge-pill">
             <span>NO. {id}</span>
           </div>
         </div>
 
-        <h1 class="not-found-title type-h1 text-[var(--notion-ink)] m-0">Resource #{id} Not Available</h1>
+        <h1 class="not-found-title type-h1 text-[var(--ink-primary)] m-0">Resource #{id} Not Available</h1>
 
-        <p class="not-found-desc type-body-md text-[var(--notion-ink-muted)] leading-relaxed m-0">
+        <p class="not-found-desc type-body-md text-[var(--ink-muted)] leading-relaxed m-0">
           The requested resource number is not available or has not been
           published in the open educational archive.
         </p>
 
-        <p class="not-found-note type-caption text-[var(--notion-ink-muted)] leading-relaxed m-0">
+        <p class="not-found-note type-caption text-[var(--ink-muted)] leading-relaxed m-0">
           Every published material in this archive is cataloged under a verified
           permanent number. Please check the resource number or browse available
           materials in the catalog.
         </p>
 
-        <div class="not-found-actions flex items-center justify-center gap-3 pt-4 flex-wrap">
-          <a href="/resources" class="btn notion-btn-primary inline-flex items-center gap-2 no-underline">
+        <div class="not-found-actions flex items-center justify-center gap-3 pt-3 flex-wrap">
+          <a href="/resources" class="btn btn-primary inline-flex items-center gap-2 no-underline">
             <Icon name="search" size={15} />
             <span>Search Resource Catalog</span>
           </a>
-          <a href="/" class="btn notion-btn-secondary inline-flex items-center gap-2 no-underline">
+          <a href="/" class="btn btn-secondary inline-flex items-center gap-2 no-underline">
             <span>← Return to Homepage</span>
           </a>
         </div>
@@ -619,70 +552,7 @@ function getFileExtension(format?: string, url?: string): string {
 
 <script>
   function initResourceActions() {
-    // 1. Smooth scroll to View as PDF preview section
-    const scrollToPreviewBtns = document.querySelectorAll<HTMLElement>('[data-scroll-to-preview]');
-    scrollToPreviewBtns.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const previewTarget = document.getElementById('view-as-pdf');
-        if (previewTarget) {
-          previewTarget.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-
-    // 2. Web Share API & Copy Fallback
-    const shareBtns = document.querySelectorAll<HTMLButtonElement>('[data-share-btn]');
-    shareBtns.forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const title = btn.getAttribute('data-title') || document.title;
-        const url = btn.getAttribute('data-url') || window.location.href;
-        const feedback = document.querySelector<HTMLElement>('[data-share-feedback]');
-
-        function showFeedback(msg: string) {
-          if (feedback) {
-            feedback.textContent = msg;
-            feedback.style.display = 'inline-block';
-            setTimeout(() => {
-              feedback.style.display = 'none';
-            }, 3000);
-          }
-        }
-
-        async function copyUrl(copyTargetUrl: string) {
-          try {
-            await navigator.clipboard.writeText(copyTargetUrl);
-            showFeedback('Link copied to clipboard!');
-          } catch {
-            const tempInput = document.createElement('input');
-            tempInput.value = copyTargetUrl;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showFeedback('Link copied to clipboard!');
-          }
-        }
-
-        if (navigator.share) {
-          try {
-            await navigator.share({
-              title,
-              url,
-            });
-            showFeedback('Shared successfully!');
-          } catch (err: unknown) {
-            if (err instanceof Error && err.name !== 'AbortError') {
-              await copyUrl(url);
-            }
-          }
-        } else {
-          await copyUrl(url);
-        }
-      });
-    });
-
-    // 3. Hydrate inline Base64 Data URI PDF previews into in-memory Blob URLs for Chromium compatibility
+    // Hydrate inline Base64 Data URI PDF previews into in-memory Blob URLs for Chromium compatibility
     const dataUriPdfObjects = document.querySelectorAll<HTMLObjectElement>('object.pdf-object[data^="data:application/pdf"]');
     dataUriPdfObjects.forEach((objEl) => {
       const dataUri = objEl.getAttribute('data');

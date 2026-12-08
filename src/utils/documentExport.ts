@@ -266,10 +266,10 @@ export function generateResourcePdfHtml(
       videoThumbnails,
     });
     if (renderedPdfContent.trim()) {
-      contentHtml = `<div class="notion-document-content">${renderedPdfContent}</div>`;
+      contentHtml = `<div class="editorial-document-content">${renderedPdfContent}</div>`;
     }
   } else if (doc.contentHtml && doc.contentHtml.trim()) {
-    contentHtml = `<div class="notion-document-content">${doc.contentHtml}</div>`;
+    contentHtml = `<div class="editorial-document-content">${doc.contentHtml}</div>`;
   } else {
     for (const block of doc.contentBlocks) {
       if (block.type === 'heading') {
@@ -704,27 +704,27 @@ export function generateResourcePdfHtml(
     }
 
     /* Continuous Notion Document Rendering */
-    .notion-document-content h1 { font-size: 15pt; font-weight: 700; color: #111111; margin: 22px 0 10px 0; page-break-after: avoid; }
-    .notion-document-content h2 { font-size: 13.5pt; font-weight: 700; color: #111111; margin: 20px 0 8px 0; page-break-after: avoid; }
-    .notion-document-content h3 { font-size: 12pt; font-weight: 600; color: #111111; margin: 16px 0 6px 0; page-break-after: avoid; }
-    .notion-document-content h4 { font-size: 11pt; font-weight: 600; color: #27272A; margin: 14px 0 4px 0; page-break-after: avoid; }
-    .notion-document-content p { margin: 0 0 12px 0; color: #27272A; line-height: 1.65; }
-    .notion-document-content ul, .notion-document-content ol { margin: 8px 0 14px 22px; padding: 0; color: #27272A; }
-    .notion-document-content li { margin-bottom: 6px; }
-    .notion-document-content blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid #18181B; background: #F9FAFB; font-style: italic; page-break-inside: avoid; }
-    .notion-document-content aside.callout-box, .notion-document-content .callout-box { margin: 16px 0; padding: 12px 16px; border: 1px solid #E4E4E7; border-radius: 6px; background: #F4F4F5; page-break-inside: avoid; }
-    .notion-document-content .callout-box.warning { border-color: #FCD34D; background: #FFFBEB; }
-    .notion-document-content .callout-box.tip { border-color: #A7F3D0; background: #ECFDF5; }
-    .notion-document-content table { width: 100%; border-collapse: collapse; font-size: 9pt; text-align: left; margin: 18px 0; page-break-inside: avoid; }
-    .notion-document-content th, .notion-document-content td { padding: 8px 10px; border: 1px solid #E4E4E7; vertical-align: top; }
-    .notion-document-content th { background: #F4F4F5; font-weight: 600; color: #18181B; border-bottom: 2px solid #D4D4D8; }
-    .notion-document-content hr { border: 0; height: 1px; background: #E4E4E7; margin: 24px 0; }
-    .notion-document-content img { max-width: 100%; height: auto; border-radius: 6px; margin: 16px auto; display: block; }
-    .notion-document-content pre { background: #F4F4F5; border: 1px solid #E4E4E7; border-radius: 6px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8.5pt; white-space: pre-wrap; margin: 14px 0; page-break-inside: avoid; }
-    .notion-document-content code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9pt; background: #F4F4F5; padding: 1px 4px; border-radius: 3px; }
-    .notion-document-content pre code { background: transparent; padding: 0; }
-    .notion-document-content .editorial-checklist-list { list-style: none; margin-left: 4px; padding-left: 0; }
-    .notion-document-content .checklist-box { display: inline-block; margin-right: 6px; font-weight: 700; color: #059669; }
+    .editorial-document-content h1 { font-size: 15pt; font-weight: 700; color: #111111; margin: 22px 0 10px 0; page-break-after: avoid; }
+    .editorial-document-content h2 { font-size: 13.5pt; font-weight: 700; color: #111111; margin: 20px 0 8px 0; page-break-after: avoid; }
+    .editorial-document-content h3 { font-size: 12pt; font-weight: 600; color: #111111; margin: 16px 0 6px 0; page-break-after: avoid; }
+    .editorial-document-content h4 { font-size: 11pt; font-weight: 600; color: #27272A; margin: 14px 0 4px 0; page-break-after: avoid; }
+    .editorial-document-content p { margin: 0 0 12px 0; color: #27272A; line-height: 1.65; }
+    .editorial-document-content ul, .editorial-document-content ol { margin: 8px 0 14px 22px; padding: 0; color: #27272A; }
+    .editorial-document-content li { margin-bottom: 6px; }
+    .editorial-document-content blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid #18181B; background: #F9FAFB; font-style: italic; page-break-inside: avoid; }
+    .editorial-document-content aside.callout-box, .editorial-document-content .callout-box { margin: 16px 0; padding: 12px 16px; border: 1px solid #E4E4E7; border-radius: 6px; background: #F4F4F5; page-break-inside: avoid; }
+    .editorial-document-content .callout-box.warning { border-color: #FCD34D; background: #FFFBEB; }
+    .editorial-document-content .callout-box.tip { border-color: #A7F3D0; background: #ECFDF5; }
+    .editorial-document-content table { width: 100%; border-collapse: collapse; font-size: 9pt; text-align: left; margin: 18px 0; page-break-inside: avoid; }
+    .editorial-document-content th, .editorial-document-content td { padding: 8px 10px; border: 1px solid #E4E4E7; vertical-align: top; }
+    .editorial-document-content th { background: #F4F4F5; font-weight: 600; color: #18181B; border-bottom: 2px solid #D4D4D8; }
+    .editorial-document-content hr { border: 0; height: 1px; background: #E4E4E7; margin: 24px 0; }
+    .editorial-document-content img { max-width: 100%; height: auto; border-radius: 6px; margin: 16px auto; display: block; }
+    .editorial-document-content pre { background: #F4F4F5; border: 1px solid #E4E4E7; border-radius: 6px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 8.5pt; white-space: pre-wrap; margin: 14px 0; page-break-inside: avoid; }
+    .editorial-document-content code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9pt; background: #F4F4F5; padding: 1px 4px; border-radius: 3px; }
+    .editorial-document-content pre code { background: transparent; padding: 0; }
+    .editorial-document-content .editorial-checklist-list { list-style: none; margin-left: 4px; padding-left: 0; }
+    .editorial-document-content .checklist-box { display: inline-block; margin-right: 6px; font-weight: 700; color: #059669; }
 
     /* Video Section */
     .video-card {

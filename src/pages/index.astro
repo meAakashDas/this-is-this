@@ -80,7 +80,7 @@ const journalSection = homePage.sections?.journal || {
           return (
             <section class="homepage-section journal-zone pt-4 sm:pt-5 pb-1" aria-labelledby="journal-heading">
               <JournalCardGlass
-                client:load
+                client:visible
                 heading={journalSection.heading || 'Journal'}
                 description={journalSection.description || 'Essays, research notes, and reflections on finance, technology, and building in Nepal.'}
                 ctaText={journalSection.ctaText || 'Read articles'}

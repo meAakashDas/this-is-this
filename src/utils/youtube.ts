@@ -238,9 +238,35 @@ export function extractYouTubeVideosFromBlocks(
   return results;
 }
 
+export function buildYouTubeFacadeInnerHtml(videoId: string, title = 'Embedded YouTube Video'): string {
+  const thumbUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`;
+  const playLabel = `Play video: ${title}`;
+  return `<button type="button" data-youtube-facade data-embed-url="${escapeHtml(embedUrl)}" data-video-title="${escapeHtml(title)}" aria-label="${escapeHtml(playLabel)}" class="youtube-facade-btn group/yt relative w-full h-full block p-0 border-0 bg-neutral-950 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF]" style="position:relative;width:100%;height:100%;display:block;padding:0;border:0;cursor:pointer;">
+    <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(title)}" width="720" height="405" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 group-hover/yt:opacity-100 transition-opacity duration-200 block" style="width:100%;height:100%;object-fit:cover;display:block;" />
+    <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent flex items-center justify-center">
+      <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/90 dark:bg-neutral-900/90 text-neutral-900 dark:text-white shadow-lg group-hover/yt:scale-105 transition-transform duration-150">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 ml-0.5"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </span>
+    </span>
+  </button>`;
+}
+
+export function replaceYouTubeIframesWithFacade(html: string): string {
+  if (!html || !html.includes('youtube-nocookie.com/embed/')) return html;
+  return html.replace(
+    /<iframe[^>]*src=["']https:\/\/(?:www\.)?youtube-nocookie\.com\/embed\/([a-zA-Z0-9_-]{11})[^"']*["'][^>]*>(?:<\/iframe>)?/gi,
+    (match, videoId) => {
+      const titleMatch = match.match(/title=["']([^"']*)["']/i);
+      const title = titleMatch?.[1] || 'Embedded YouTube Video';
+      return buildYouTubeFacadeInnerHtml(videoId, title);
+    }
+  );
+}
+
 /**
  * Renders a validated video block into safe, semantic HTML for either:
- * - Public web pages (responsive 16:9 `youtube-nocookie.com` iframe)
+ * - Public web pages (lightweight click-to-play `youtube-nocookie.com` poster facade)
  * - Static A4 Playwright PDF templates (`pdfMode: true` -> thumbnail + Watch link)
  */
 export function renderVideoBlockToHtml(
@@ -263,7 +289,7 @@ export function renderVideoBlockToHtml(
     return `<figure class="video-responsive-wrapper inline-video-embed w-full my-6 m-0" style="content-visibility: auto; contain-intrinsic-size: 720px 405px;">
   ${video.title ? `<div class="video-block-title text-[15px] font-semibold tracking-tight text-[var(--ink-primary)] mb-2">${escapeHtml(video.title)}</div>` : ''}
   <div class="video-player-box relative w-full aspect-video rounded-[12px] border border-[var(--border-hairline)] bg-black overflow-hidden" style="position:relative;width:100%;aspect-ratio:16/9;">
-    <iframe src="${escapeHtml(video.embedUrl)}" title="${escapeHtml(titleAttr)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="absolute inset-0 w-full h-full border-0" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+    ${buildYouTubeFacadeInnerHtml(video.videoId, titleAttr)}
   </div>
   ${video.caption ? `<figcaption class="video-caption type-caption text-[var(--ink-muted)] text-center mt-2">${escapeHtml(video.caption)}</figcaption>` : ''}
 </figure>`;

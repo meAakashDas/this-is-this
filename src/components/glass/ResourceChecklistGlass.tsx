@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Checkbox } from '@/components/liquid-glass/controls/Checkbox';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { toast } from '@/components/liquid-glass/glass-toast';
 import { GlassSurfaceCard } from './GlassSurfaceCard';
 import { TINTED_SECONDARY_CLASS } from './glassOptics';
+import { showToast } from './toastHelper';
 
 interface ResourceChecklistGlassProps {
   resourceKey: string;
@@ -63,7 +63,7 @@ export const ResourceChecklistGlass: React.FC<ResourceChecklistGlassProps> = ({
     } catch {
       // ignore
     }
-    toast.info('Progress checklist cleared');
+    showToast.info('Progress checklist cleared');
   };
 
   return (

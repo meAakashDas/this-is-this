@@ -271,7 +271,7 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
     }
   });
 
-  test('6. Privacy-conscious YouTube video walkthroughs render cleanly when present', async ({
+  test('6. Privacy-conscious YouTube video walkthroughs render lightweight facades and load iframes on click', async ({
     page,
   }) => {
     const resourcesWithVideo = publishedResources.filter(
@@ -283,21 +283,30 @@ test.describe('AakashDas.live — Resource Detail Page Redesign QA', () => {
       const expectedIds = getExpectedVideoIds(res);
       await page.goto(`/resources/${res.resourceNumber}`);
 
-      const iframes = page.locator(
-        '.written-content-section iframe[src*="youtube-nocookie.com/embed/"], .video-section iframe[src*="youtube-nocookie.com/embed/"]'
+      const facades = page.locator(
+        '.written-content-section [data-youtube-facade], .video-section [data-youtube-facade]'
       );
-      await expect(iframes.first()).toBeVisible();
-      expect(await iframes.count()).toBeGreaterThanOrEqual(expectedIds.length);
+      await expect(facades.first()).toBeVisible();
+      expect(await facades.count()).toBeGreaterThanOrEqual(expectedIds.length);
 
-      const renderedSrcs = await iframes.evaluateAll((els) =>
-        els.map((el) => el.getAttribute('src') || '')
+      const facadeUrls = await facades.evaluateAll((els) =>
+        els.map((el) => el.getAttribute('data-embed-url') || '')
       );
       for (const vidId of expectedIds) {
         expect(
-          renderedSrcs.some((src) => src.includes(`youtube-nocookie.com/embed/${vidId}`)),
-          `Expected YouTube embed ${vidId} on /resources/${res.resourceNumber}`
+          facadeUrls.some((src) => src.includes(`youtube-nocookie.com/embed/${vidId}`)),
+          `Expected YouTube facade ${vidId} on /resources/${res.resourceNumber}`
         ).toBe(true);
       }
+
+      // Clicking the facade swaps in the privacy-conscious youtube-nocookie iframe
+      await facades.first().click();
+      const activatedIframe = page
+        .locator(
+          '.written-content-section iframe[src*="youtube-nocookie.com/embed/"], .video-section iframe[src*="youtube-nocookie.com/embed/"]'
+        )
+        .first();
+      await expect(activatedIframe).toBeVisible();
     }
   });
 

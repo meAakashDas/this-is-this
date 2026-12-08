@@ -10,8 +10,8 @@ import {
   GlassPopoverTrigger,
 } from '@/components/liquid-glass/glass-popover';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { toast } from '@/components/liquid-glass/glass-toast';
 import { TINTED_SECONDARY_CLASS } from './glassOptics';
+import { showToast } from './toastHelper';
 
 interface FooterEmailPopoverGlassProps {
   email: string;
@@ -25,7 +25,7 @@ export const FooterEmailPopoverGlass: React.FC<FooterEmailPopoverGlassProps> = (
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      toast.success('Email copied to clipboard');
+      showToast.success('Email copied to clipboard');
     } catch {
       const temp = document.createElement('input');
       temp.value = email;
@@ -33,7 +33,7 @@ export const FooterEmailPopoverGlass: React.FC<FooterEmailPopoverGlassProps> = (
       temp.select();
       document.execCommand('copy');
       document.body.removeChild(temp);
-      toast.success('Email copied to clipboard');
+      showToast.success('Email copied to clipboard');
     }
   };
 

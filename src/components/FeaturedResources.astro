@@ -16,7 +16,12 @@ if (customIds && customIds.length > 0) {
     allPublished = filtered;
   }
 }
-const displayedResources = allPublished.slice(0, customCount);
+const displayedResources = allPublished.slice(0, customCount).map((r) => ({
+  id: r.id,
+  resourceNumber: r.resourceNumber,
+  title: r.title,
+  description: r.shortDescription?.trim() || r.description,
+}));
 ---
 
 <section class="featured-resources-section" aria-labelledby="featured-resources-heading">
@@ -26,5 +31,5 @@ const displayedResources = allPublished.slice(0, customCount);
     </h2>
   </div>
 
-  <FeaturedResourcesGlass client:load resources={displayedResources} />
+  <FeaturedResourcesGlass client:visible resources={displayedResources} />
 </section>

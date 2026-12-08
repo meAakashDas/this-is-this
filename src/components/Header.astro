@@ -28,7 +28,7 @@ const { currentPath = '/' } = Astro.props;
 
       <!-- Desktop Navigation (LiquidGlass GlassLens) -->
       <HeaderNavGlass
-        client:load
+        client:media="(min-width: 640px)"
         navItems={siteConfig.navItems}
         currentPath={currentPath}
       />

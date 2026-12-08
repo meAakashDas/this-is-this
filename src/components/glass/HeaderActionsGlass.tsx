@@ -1,47 +1,26 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   ArrowUpRight01Icon,
   Cancel01Icon,
-  Copy01Icon,
-  Mail01Icon,
   Menu01Icon,
   Moon02Icon,
   Sun02Icon,
 } from '@hugeicons/core-free-icons';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import {
-  GlassDialog,
-  GlassDialogClose,
-  GlassDialogContent,
-  GlassDialogDescription,
-  GlassDialogFooter,
-  GlassDialogTitle,
-} from '@/components/liquid-glass/glass-dialog';
-import { GlassInput } from '@/components/liquid-glass/glass-input';
-import { GlassSelect } from '@/components/liquid-glass/glass-select';
-import { GlassSlideToConfirm } from '@/components/liquid-glass/glass-slide-to-confirm';
-import { toast } from '@/components/liquid-glass/glass-toast';
-import { FLAT_INPUT_OPTICS, TINTED_SECONDARY_CLASS } from './glassOptics';
+import { TINTED_SECONDARY_CLASS } from './glassOptics';
+
+const LazyHeaderContactDialog = lazy(() => import('./HeaderContactDialogGlass'));
 
 interface HeaderActionsGlassProps {
   email: string;
 }
 
-const TOPIC_OPTIONS = [
-  { value: 'General Inquiry', label: 'General Inquiry' },
-  { value: 'Collaboration & Speaking', label: 'Collaboration & Speaking' },
-  { value: 'RisePaisa Partnership', label: 'RisePaisa Partnership' },
-  { value: 'Resource Feedback', label: 'Resource Feedback' },
-];
-
 export const HeaderActionsGlass: React.FC<HeaderActionsGlassProps> = ({ email }) => {
   const [isDark, setIsDark] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
-  const [senderName, setSenderName] = useState('');
-  const [topic, setTopic] = useState<string>('General Inquiry');
-  const [note, setNote] = useState('');
+  const [mountComposer, setMountComposer] = useState(false);
 
   useLayoutEffect(() => {
     setIsDark(document.documentElement.classList.contains('dark'));
@@ -100,34 +79,6 @@ export const HeaderActionsGlass: React.FC<HeaderActionsGlassProps> = ({ email })
     setMobileOpen(willOpen);
   };
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      toast.success('Email copied to clipboard');
-    } catch {
-      const el = document.createElement('input');
-      el.value = email;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-      toast.success('Email copied to clipboard');
-    }
-  };
-
-  const handleConfirmSend = () => {
-    const subject = encodeURIComponent(
-      senderName.trim() ? `${topic} — from ${senderName.trim()}` : topic
-    );
-    const body = encodeURIComponent(note.trim() || 'Hi Aakash,\n\n');
-    toast.success('Opening email draft');
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    window.setTimeout(() => {
-      setComposerOpen(false);
-      setNote('');
-    }, 350);
-  };
-
   return (
     <div className="header-actions flex items-center gap-2 shrink-0 overflow-visible">
       <GlassButton
@@ -135,7 +86,13 @@ export const HeaderActionsGlass: React.FC<HeaderActionsGlassProps> = ({ email })
         size="md"
         material="tinted"
         tempo="quick"
-        onClick={() => setComposerOpen(true)}
+        onMouseEnter={() => {
+          void import('./HeaderContactDialogGlass');
+        }}
+        onClick={() => {
+          setMountComposer(true);
+          setComposerOpen(true);
+        }}
         className={`header-contact-link max-sm:hidden sm:inline-flex font-medium text-[13.5px] ${TINTED_SECONDARY_CLASS}`}
         icon={<HugeiconsIcon icon={ArrowUpRight01Icon} />}
         iconPosition="end"
@@ -144,97 +101,15 @@ export const HeaderActionsGlass: React.FC<HeaderActionsGlassProps> = ({ email })
         <span>Say hello</span>
       </GlassButton>
 
-      <GlassDialog open={composerOpen} onOpenChange={setComposerOpen}>
-        <GlassDialogContent className="max-w-md text-[var(--ink-primary)]">
-          <GlassDialogTitle>Say hello</GlassDialogTitle>
-          <GlassDialogDescription>
-            Reach out to Aakash Das directly via {email}.
-          </GlassDialogDescription>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            <GlassButton
-              asChild
-              size="sm"
-              material="tinted"
-              tempo="quick"
-              className={`${TINTED_SECONDARY_CLASS} font-medium`}
-              icon={<HugeiconsIcon icon={Mail01Icon} />}
-              iconPosition="start"
-            >
-              <a href={`mailto:${email}`} className="no-underline">
-                <span>Open email app</span>
-              </a>
-            </GlassButton>
-
-            <GlassButton
-              type="button"
-              size="sm"
-              material="tinted"
-              tempo="quick"
-              onClick={handleCopyEmail}
-              className={`${TINTED_SECONDARY_CLASS} font-medium`}
-              icon={<HugeiconsIcon icon={Copy01Icon} />}
-              iconPosition="start"
-            >
-              <span>Copy email</span>
-            </GlassButton>
-          </div>
-
-          <div className="flex flex-col gap-3.5 pt-2 border-t border-[var(--border-hairline)]">
-            <GlassInput
-              id="contact-name-input"
-              size="lg"
-              material="tinted"
-              optics={FLAT_INPUT_OPTICS}
-              value={senderName}
-              onValueChange={setSenderName}
-              placeholder="Your name (optional)"
-              aria-label="Your name"
-              className="w-full rounded-full border border-[var(--border-input)] bg-[var(--bg-elevated)]"
-            />
-
-            <GlassSelect
-              label="Topic"
-              options={TOPIC_OPTIONS}
-              value={topic}
-              onValueChange={(next) => {
-                if (next) setTopic(next);
-              }}
-              tempo="quick"
-              className="!w-full"
-            />
-
-            <GlassInput
-              id="contact-note-input"
-              size="lg"
-              material="tinted"
-              optics={FLAT_INPUT_OPTICS}
-              value={note}
-              onValueChange={setNote}
-              placeholder="Write a brief message..."
-              aria-label="Message"
-              clearable
-              className="w-full rounded-full border border-[var(--border-input)] bg-[var(--bg-elevated)]"
-            />
-
-            <div className="pt-1">
-              <GlassSlideToConfirm
-                size="md"
-                pendingLabel="Opening..."
-                successLabel="Draft opened"
-                fillClassName="bg-[#0066CC] text-white"
-                onConfirm={handleConfirmSend}
-              >
-                Slide to compose email
-              </GlassSlideToConfirm>
-            </div>
-          </div>
-
-          <GlassDialogFooter>
-            <GlassDialogClose variant="quiet">Close</GlassDialogClose>
-          </GlassDialogFooter>
-        </GlassDialogContent>
-      </GlassDialog>
+      {mountComposer && (
+        <Suspense fallback={null}>
+          <LazyHeaderContactDialog
+            email={email}
+            open={composerOpen}
+            onOpenChange={setComposerOpen}
+          />
+        </Suspense>
+      )}
 
       <GlassButton
         type="button"

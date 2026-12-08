@@ -805,6 +805,20 @@ a.surface-card:hover {
   border-color: #0066cc;
 }
 
+/* Zero-CLS responsive wrapping for GlassButtonGroup toolbar on narrow screens (<=440px) */
+@media (max-width: 440px) {
+  .resource-top-actions [role="toolbar"] {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    height: auto !important;
+    min-height: 40px;
+    border-radius: 18px !important;
+  }
+  .resource-top-actions [role="toolbar"] [role="separator"] {
+    display: none;
+  }
+}
+
 .surface-grouped {
   background-color: var(--bg-surface);
   color: var(--ink-primary);

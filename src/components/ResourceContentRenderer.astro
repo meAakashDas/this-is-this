@@ -3,7 +3,7 @@ import type { ContentBlock } from '../types';
 import Icon from './Icon.astro';
 import YouTubeEmbed from './YouTubeEmbed.astro';
 import { blockNoteToHtml } from '../utils/blockNoteMigration';
-import { extractYouTubeVideoId } from '../utils/youtube';
+import { extractYouTubeVideoId, replaceYouTubeIframesWithFacade } from '../utils/youtube';
 
 interface Props {
   blocks?: ContentBlock[];
@@ -27,10 +27,14 @@ const parsedBlocknoteJson = (() => {
   return [];
 })();
 
-const renderedHtml =
+const rawRenderedHtml =
   parsedBlocknoteJson.length > 0
     ? blockNoteToHtml(parsedBlocknoteJson)
     : blocknoteHtml || contentHtml;
+
+const renderedHtml = rawRenderedHtml
+  ? replaceYouTubeIframesWithFacade(rawRenderedHtml)
+  : undefined;
 
 function isSafeUrl(url?: string): boolean {
   if (!url) return false;

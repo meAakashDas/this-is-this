@@ -26,7 +26,7 @@ const {
   roleBrand = home.heroRoleBrand || 'RisePaisa',
   roleUrl = home.heroRoleUrl || 'https://risepaisa.com',
   tagline = home.heroTagline || 'I love learning, building, and sharing.',
-  photoUrl = home.heroPhotoUrl || '/images/aakash-das.webp',
+  photoUrl: rawPhotoUrl = home.heroPhotoUrl || '/images/aakash-das.webp',
   photoAlt = home.heroPhotoAlt || 'Aakash Das',
   primaryCtaText = home.primaryCta?.text || 'Explore free resources',
   primaryCtaUrl = home.primaryCta?.url || '/resources',
@@ -35,6 +35,12 @@ const {
   secondaryCtaUrl = home.secondaryCta?.url || '/about',
   secondaryCtaVisible = home.secondaryCta?.visible !== false,
 } = Astro.props;
+
+// Prefer fast cached static WebP over huge Base64 inline snapshots for instant LCP
+const photoUrl =
+  typeof rawPhotoUrl === 'string' && rawPhotoUrl.trim() && !rawPhotoUrl.trim().startsWith('data:')
+    ? rawPhotoUrl.trim()
+    : '/images/aakash-das.webp';
 ---
 
 <section
@@ -52,7 +58,7 @@ const {
           width="760"
           height="760"
           fetchpriority="high"
-          decoding="async"
+          decoding="sync"
           onerror="this.onerror=null;this.src='/images/aakash-das.webp';"
         />
       </div>

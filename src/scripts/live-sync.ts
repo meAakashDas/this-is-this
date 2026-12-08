@@ -1,9 +1,10 @@
 /**
- * Lightweight LiveSync Bootstrap
+ * Lightweight Runtime Bootstrap
  *
- * Immediately hydrates any SSR base64 PDF <object> previews synchronously, then
- * defers importing Firebase Firestore and live DOM sync until the main thread is idle
- * so static public routes achieve zero critical-path Firebase JS overhead.
+ * 1. Hydrates SSR base64 PDF previews synchronously and binds the lightweight
+ *    click-to-play YouTube poster facade handler (<0.5 KB, zero external iframe JS on load).
+ * 2. Defers loading Firebase Firestore and live DOM sync until AFTER window load +
+ *    idle callback so initial LCP and fonts suffer zero main-thread or network contention.
  */
 
 function dataPdfUriToBlobUrl(dataUri: string): string {
@@ -41,9 +42,39 @@ function upgradeSsrPdfPreview() {
   if (iframe) iframe.setAttribute('src', blobUrl);
 }
 
+function bindYouTubeFacades() {
+  if (typeof window === 'undefined') return;
+  const win = window as unknown as { __ytFacadeBound?: boolean };
+  if (win.__ytFacadeBound) return;
+  win.__ytFacadeBound = true;
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const btn = target?.closest<HTMLButtonElement>('[data-youtube-facade]');
+    if (!btn) return;
+
+    const embedUrl = btn.getAttribute('data-embed-url');
+    if (!embedUrl || !embedUrl.startsWith('https://www.youtube-nocookie.com/embed/')) return;
+    const title = btn.getAttribute('data-video-title') || 'Embedded YouTube Video';
+
+    const iframe = document.createElement('iframe');
+    iframe.src = embedUrl;
+    iframe.title = title;
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.className = 'absolute inset-0 w-full h-full border-0';
+    iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+
+    btn.replaceWith(iframe);
+  });
+}
+
 function scheduleCoreSync() {
   if (typeof window === 'undefined') return;
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  bindYouTubeFacades();
   if (pathname.startsWith('/admin')) return;
 
   upgradeSsrPdfPreview();
@@ -52,10 +83,18 @@ function scheduleCoreSync() {
     void import('./live-sync-core.ts').then((m) => m.runLiveSync());
   };
 
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(loadCore, { timeout: 250 });
+  const triggerWhenIdle = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(loadCore, { timeout: 1200 });
+    } else {
+      window.setTimeout(loadCore, 300);
+    }
+  };
+
+  if (document.readyState === 'complete') {
+    triggerWhenIdle();
   } else {
-    window.setTimeout(loadCore, 30);
+    window.addEventListener('load', triggerWhenIdle, { once: true });
   }
 }
 

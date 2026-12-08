@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   ArrowUpRight01Icon,
@@ -21,16 +21,10 @@ import {
   GlassDropdownMenuSeparator,
   GlassDropdownMenuTrigger,
 } from '@/components/liquid-glass/glass-dropdown-menu';
-import {
-  GlassDialog,
-  GlassDialogClose,
-  GlassDialogContent,
-  GlassDialogDescription,
-  GlassDialogFooter,
-  GlassDialogTitle,
-} from '@/components/liquid-glass/glass-dialog';
-import { toast } from '@/components/liquid-glass/glass-toast';
 import { TINTED_SECONDARY_CLASS } from './glassOptics';
+import { showToast } from './toastHelper';
+
+const LazyResourceShareDialog = lazy(() => import('./ResourceShareDialogGlass'));
 
 interface ResourceActionsGlassProps {
   title: string;
@@ -52,14 +46,15 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
-  const [isNarrow, setIsNarrow] = useState(false);
+  const [mountDialog, setMountDialog] = useState(false);
+  const resetTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 420px)');
-    const update = () => setIsNarrow(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
   }, []);
 
   const resolvedUrl = permanentUrl || (typeof window !== 'undefined' ? window.location.href : '');
@@ -73,10 +68,12 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
   const showCopySuccess = (msg = 'Link copied to clipboard') => {
     setShareFeedback(msg);
     setCopied(true);
-    toast.success(msg);
-    window.setTimeout(() => {
+    showToast.success(msg);
+    if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = window.setTimeout(() => {
       setShareFeedback(null);
       setCopied(false);
+      resetTimerRef.current = null;
     }, 2500);
   };
 
@@ -116,25 +113,25 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
 
   return (
     <div
-      className="resource-top-actions overflow-visible flex items-center gap-2.5 sm:gap-3 pt-2 flex-wrap"
+      className="resource-top-actions overflow-visible flex items-center gap-2 sm:gap-3 pt-2 flex-wrap"
       aria-label="Resource actions"
     >
       {hasDocActions && (
         <GlassButtonGroup
-          orientation={isNarrow ? 'vertical' : 'horizontal'}
+          orientation="horizontal"
           size="md"
           material="tinted"
           tempo="quick"
           aria-label="Resource export actions"
-          className={TINTED_SECONDARY_CLASS}
+          className={`${TINTED_SECONDARY_CLASS} max-w-full`}
         >
           {effectivePdfUrl && (
             <GlassButtonGroupItem asChild>
               <a
                 href={effectivePdfUrl}
                 download={pdfDownloadFilename}
-                onClick={() => toast.success('Downloading PDF guide')}
-                className="action-btn btn-save-pdf inline-flex items-center gap-1.5 text-[13.5px] no-underline"
+                onClick={() => showToast.success('Downloading PDF guide')}
+                className="action-btn btn-save-pdf inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13.5px] max-[420px]:!px-2.5 no-underline"
                 aria-label={`Save ${title} as PDF`}
               >
                 <HugeiconsIcon icon={Download01Icon} />
@@ -150,8 +147,8 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
               <a
                 href={effectiveDocxUrl}
                 download={docxDownloadFilename}
-                onClick={() => toast.success('Downloading DOCX guide')}
-                className="action-btn btn-save-docx inline-flex items-center gap-1.5 text-[13.5px] no-underline"
+                onClick={() => showToast.success('Downloading DOCX guide')}
+                className="action-btn btn-save-docx inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13.5px] max-[420px]:!px-2.5 no-underline"
                 aria-label={`Save ${title} as DOCX`}
               >
                 <HugeiconsIcon icon={File02Icon} />
@@ -168,7 +165,7 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
                 href="#view-as-pdf"
                 data-scroll-to-preview
                 onClick={handleScrollToPreview}
-                className="action-btn btn-view-pdf inline-flex items-center gap-1.5 text-[13.5px] no-underline"
+                className="action-btn btn-view-pdf inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13.5px] max-[420px]:!px-2.5 no-underline"
                 aria-label="View embedded PDF preview"
               >
                 <HugeiconsIcon icon={ViewIcon} />
@@ -196,7 +193,12 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
             <HugeiconsIcon icon={Copy01Icon} />
             <span>Copy link</span>
           </GlassDropdownMenuItem>
-          <GlassDropdownMenuItem onSelect={() => setIsShareDialogOpen(true)}>
+          <GlassDropdownMenuItem
+            onSelect={() => {
+              setMountDialog(true);
+              setIsShareDialogOpen(true);
+            }}
+          >
             <HugeiconsIcon icon={Share08Icon} />
             <span>Open share dialog</span>
           </GlassDropdownMenuItem>
@@ -228,32 +230,27 @@ export const ResourceActionsGlass: React.FC<ResourceActionsGlassProps> = ({
         </GlassDropdownMenuContent>
       </GlassDropdownMenu>
 
-      <GlassDialog open={isShareDialogOpen} onOpenChange={setIsShareDialogOpen}>
-        <GlassDialogContent>
-          <GlassDialogTitle>Share Resource</GlassDialogTitle>
-          <GlassDialogDescription>
-            Share {title} using its direct public address.
-          </GlassDialogDescription>
-          <div className="mt-3 px-3.5 py-2.5 rounded-xl bg-black/[0.04] dark:bg-white/[0.08] text-xs font-mono text-[var(--ink-secondary)] break-all select-all">
-            {resolvedUrl}
-          </div>
-          <GlassDialogFooter>
-            <GlassDialogClose variant="quiet">Close</GlassDialogClose>
-            <GlassDialogClose variant="solid" onClick={handleNativeShare}>
-              Copy Link
-            </GlassDialogClose>
-          </GlassDialogFooter>
-        </GlassDialogContent>
-      </GlassDialog>
+      {mountDialog && (
+        <Suspense fallback={null}>
+          <LazyResourceShareDialog
+            title={title}
+            resolvedUrl={resolvedUrl}
+            open={isShareDialogOpen}
+            onOpenChange={setIsShareDialogOpen}
+            onCopy={handleNativeShare}
+          />
+        </Suspense>
+      )}
 
       <span
         data-share-feedback
-        className="share-feedback-msg text-[13px] font-medium text-[var(--status-success)] transition-opacity duration-200 px-1"
-        style={{ display: shareFeedback ? 'inline-block' : 'none' }}
         role="status"
         aria-live="polite"
+        className={`text-[12.5px] font-medium text-[var(--status-success)] transition-opacity ${
+          shareFeedback ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
       >
-        {shareFeedback || 'Link copied to clipboard'}
+        {shareFeedback || ''}
       </span>
     </div>
   );

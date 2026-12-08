@@ -492,7 +492,7 @@ function getFileExtension(format?: string, url?: string): string {
         <!-- Interactive Roadmap Progress Checklist (LiquidGlass Checkbox) -->
         {checklistItems.length > 0 && (
           <ResourceChecklistGlass
-            client:load
+            client:visible
             resourceKey={resource!.id || resource!.resourceNumber}
             items={checklistItems}
           />
@@ -594,34 +594,3 @@ function getFileExtension(format?: string, url?: string): string {
     )}
   </div>
 </BaseLayout>
-
-<script>
-  function initResourceActions() {
-    // Hydrate inline Base64 Data URI PDF previews into in-memory Blob URLs for Chromium compatibility
-    const dataUriPdfObjects = document.querySelectorAll<HTMLObjectElement>('object.pdf-object[data^="data:application/pdf"]');
-    dataUriPdfObjects.forEach((objEl) => {
-      const dataUri = objEl.getAttribute('data');
-      if (!dataUri) return;
-      try {
-        const base64Part = dataUri.split(',')[1];
-        if (!base64Part) return;
-        const byteChars = atob(base64Part);
-        const byteNumbers = new Array(byteChars.length);
-        for (let i = 0; i < byteChars.length; i++) {
-          byteNumbers[i] = byteChars.charCodeAt(i);
-        }
-        const blobUrl = URL.createObjectURL(new Blob([new Uint8Array(byteNumbers)], { type: 'application/pdf' }));
-        objEl.data = blobUrl;
-        const fallbackIframe = objEl.querySelector<HTMLIFrameElement>('iframe.pdf-iframe');
-        if (fallbackIframe) {
-          fallbackIframe.src = blobUrl;
-        }
-      } catch {
-        // Fallback to download link if Data URI decode fails
-      }
-    });
-  }
-
-  initResourceActions();
-  document.addEventListener('astro:page-load', initResourceActions);
-</script>

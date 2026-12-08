@@ -5,8 +5,8 @@ import { createInputController } from '@ui-sdk/react/input';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { GlassBadge } from '@/components/liquid-glass/glass-badge';
-import { toast } from '@/components/liquid-glass/glass-toast';
 import { FLAT_INPUT_OPTICS, TINTED_PRIMARY_CLASS } from './glassOptics';
+import { showToast } from './toastHelper';
 import { getFirebaseConfig } from '../../lib/firebase/config';
 import {
   normalizeSearchNumber,
@@ -208,7 +208,7 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
         message: notFoundMsg,
         type: 'error',
       });
-      toast.error(`Resource NO. ${formatted} not found`);
+      showToast.error(`Resource NO. ${formatted} not found`);
       focusInput();
       return;
     }

@@ -1,10 +1,12 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowRight, Search } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowRight01Icon, Search01Icon } from '@hugeicons/core-free-icons';
 import { createInputController } from '@ui-sdk/react/input';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { GlassBadge } from '@/components/liquid-glass/glass-badge';
-import type { GlassOptics } from '@/components/liquid-glass/glass-layer';
+import { toast } from '@/components/liquid-glass/glass-toast';
+import { FLAT_INPUT_OPTICS, TINTED_PRIMARY_CLASS } from './glassOptics';
 import { getFirebaseConfig } from '../../lib/firebase/config';
 import {
   normalizeSearchNumber,
@@ -28,23 +30,6 @@ interface ResourceFinderGlassProps {
 const FINDER_CACHE_KEY = 'risepaisa_live_resources';
 const FINDER_CACHE_TIME_KEY = 'risepaisa_live_timestamp';
 const FINDER_CACHE_TTL_MS = 10 * 1000;
-
-const FINDER_INPUT_OPTICS: GlassOptics = {
-  shadow: 0,
-  shadowSoftness: 0.05,
-  shadowOffset: 0,
-  rim: 0.25,
-  bevel: 0.2,
-  inner: 0.05,
-  reflection: 0.08,
-  caustic: 0,
-  outlineColor: '#000000',
-  outlineAlpha: 0.06,
-  dark: {
-    outlineColor: '#ffffff',
-    outlineAlpha: 0.14,
-  },
-};
 
 let inflightFetch: Promise<SearchableResourceEntry[] | null> | null = null;
 
@@ -218,10 +203,12 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
 
     const match = await resolveResourceMatch(rawVal);
     if (!match) {
+      const notFoundMsg = `No published resource found for NO. ${formatted}. Please check the number and try again.`;
       setFeedback({
-        message: `No published resource found for NO. ${formatted}. Please check the number and try again.`,
+        message: notFoundMsg,
         type: 'error',
       });
+      toast.error(`Resource NO. ${formatted} not found`);
       focusInput();
       return;
     }
@@ -257,7 +244,7 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
             size="lg"
             material="tinted"
             controller={inputController}
-            start={showIconPrefix ? <Search aria-hidden="true" className="text-[var(--ink-muted)]" /> : undefined}
+            start={showIconPrefix ? <HugeiconsIcon icon={Search01Icon} /> : undefined}
             clearable
             clearLabel="Clear resource number"
             shake
@@ -269,7 +256,7 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
             inputMode="numeric"
             maxLength={6}
             pattern="[0-9]*"
-            optics={FINDER_INPUT_OPTICS}
+            optics={FLAT_INPUT_OPTICS}
             aria-describedby={statusId}
             required
             className="w-full rounded-full border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] shadow-none"
@@ -282,10 +269,11 @@ export const ResourceFinderGlass: React.FC<ResourceFinderGlassProps> = ({
           type="submit"
           id={submitBtnId}
           material="tinted"
+          tempo="quick"
           size="lg"
           aria-label={buttonLabel}
-          className="finder-search-btn btn btn-primary bg-[#0066CC] text-white hover:bg-[#005bb5] active:bg-[#004c99] font-medium shrink-0"
-          icon={<ArrowRight aria-hidden="true" className="btn-arrow" />}
+          className={`finder-search-btn btn btn-primary ${TINTED_PRIMARY_CLASS} font-medium shrink-0`}
+          icon={<HugeiconsIcon icon={ArrowRight01Icon} />}
           iconPosition="end"
         >
           <span>{buttonLabel}</span>

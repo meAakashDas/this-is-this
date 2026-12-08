@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import GlassLinkButton from '../components/glass/GlassLinkButton.tsx';
 import { getPublicSiteConfig, getPublicAboutPage } from '../lib/cms/contentLoader';
 import { getResponsiveGridClass } from '../utils/gridLayout';
 
@@ -192,19 +192,17 @@ const introParagraphs = aboutPage.introParagraphs && aboutPage.introParagraphs.l
                     </p>
                     {item.link && (
                       <div class="card-action-wrap mt-auto pt-4">
-                        <a
+                        <GlassLinkButton
+                          client:load
                           href={item.link.url}
-                          target={item.link.isExternal ? '_blank' : undefined}
-                          rel={item.link.isExternal ? 'noopener noreferrer' : undefined}
-                          class="entry-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent-text)] hover:underline underline-offset-4 no-underline group py-1"
-                        >
-                          <span>{item.link.text}</span>
-                          <Icon
-                            name={item.link.isExternal ? 'arrow-up-right' : 'arrow-right'}
-                            size={14}
-                            class="link-arrow transition-transform group-hover:translate-x-0.5"
-                          />
-                        </a>
+                          label={item.link.text}
+                          size="sm"
+                          variant="secondary"
+                          icon={item.link.isExternal ? 'arrow-up-right' : 'arrow-right'}
+                          iconPosition="end"
+                          external={item.link.isExternal}
+                          linkClassName="entry-link"
+                        />
                       </div>
                     )}
                   </article>

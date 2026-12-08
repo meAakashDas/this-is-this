@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ResourceFinder from '../components/ResourceFinder.astro';
 import FeaturedResources from '../components/FeaturedResources.astro';
-import Icon from '../components/Icon.astro';
+import GlassLinkButton from '../components/glass/GlassLinkButton.tsx';
 import { getPublicSiteConfig, getPublicHomePage } from '../lib/cms/contentLoader';
 
 const siteConfig = getPublicSiteConfig();
@@ -93,13 +93,16 @@ const journalSection = homePage.sections?.journal || {
                     {journalSection.description || 'Essays, research notes, and reflections on finance, technology, and building in Nepal.'}
                   </p>
                 </div>
-                <a
+                <GlassLinkButton
+                  client:load
                   href={journalSection.ctaUrl || '/journal'}
-                  class="btn-secondary no-underline shrink-0 group self-start sm:self-center"
-                >
-                  <span>{journalSection.ctaText || 'Read articles'}</span>
-                  <Icon name="arrow-right" size={14} class="text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5" />
-                </a>
+                  label={journalSection.ctaText || 'Read articles'}
+                  size="md"
+                  variant="secondary"
+                  icon="arrow-right"
+                  iconPosition="end"
+                  className="shrink-0 self-start sm:self-center"
+                />
               </div>
             </section>
           );

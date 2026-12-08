@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
+import GlassLinkButton from '../../components/glass/GlassLinkButton.tsx';
 import { getPublicSiteConfig, getPublicJournalArticles } from '../../lib/cms/contentLoader';
 
 const siteConfig = getPublicSiteConfig();
@@ -27,7 +27,7 @@ const articles = getPublicJournalArticles();
     <section class="journal-entries-section" aria-label="Journal Entries">
       <div class="journal-list divide-y divide-[var(--border-hairline)]" role="feed">
         {articles.map((article) => (
-          <article class="journal-entry-item py-7 sm:py-9 group" role="article" data-journal-slug={article.slug}>
+          <article class="journal-entry-item py-7 sm:py-9 group flex flex-col gap-4" role="article" data-journal-slug={article.slug}>
             <a
               href={`/journal/${article.slug}`}
               class="entry-link block no-underline text-[var(--ink-primary)] visited:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] rounded-[8px]"
@@ -37,17 +37,22 @@ const articles = getPublicJournalArticles();
                 {article.title}
               </h2>
 
-              <p class="entry-excerpt type-body-md font-normal text-[var(--ink-muted)] leading-relaxed m-0 mb-4 max-w-2xl">
+              <p class="entry-excerpt type-body-md font-normal text-[var(--ink-muted)] leading-relaxed m-0 max-w-2xl">
                 {article.excerpt}
               </p>
-
-              <div class="entry-action flex items-center text-[14px] font-medium text-[var(--accent-text)]">
-                <span class="inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
-                  <span>Read entry</span>
-                  <Icon name="arrow-right" size={14} class="entry-arrow transition-colors" />
-                </span>
-              </div>
             </a>
+
+            <div class="entry-action flex items-center">
+              <GlassLinkButton
+                client:load
+                href={`/journal/${article.slug}`}
+                label="Read entry"
+                size="sm"
+                variant="secondary"
+                icon="arrow-right"
+                iconPosition="end"
+              />
+            </div>
           </article>
         ))}
       </div>

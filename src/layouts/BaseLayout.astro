@@ -2,6 +2,7 @@
 import { getPublicSiteConfig, resolvePublicOgImageUrl } from '../lib/cms/contentLoader';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PublicToaster from '../components/glass/PublicToaster.tsx';
 import '../styles/global.css';
 
 const siteConfig = getPublicSiteConfig();
@@ -118,6 +119,8 @@ const ogImageURL = resolvePublicOgImageUrl(
     </main>
 
     <Footer />
+
+    <PublicToaster client:idle />
 
     <!-- Live Client-Side Synchronization with Cloud Firestore -->
     <script src="../scripts/live-sync.ts"></script>

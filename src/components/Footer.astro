@@ -1,6 +1,7 @@
 ---
 import { getPublicSiteConfig } from '../lib/cms/contentLoader';
 import Icon from './Icon.astro';
+import FooterActionsGlass from './glass/FooterActionsGlass.tsx';
 
 const siteConfig = getPublicSiteConfig();
 
@@ -63,35 +64,12 @@ const whatsappHref = siteConfig.whatsappNumber
         <span>{siteConfig.email}</span>
       </a>
 
-      <!-- Direct Contact Actions -->
-      <div class="footer-direct-actions flex items-center gap-2 flex-wrap justify-center lg:justify-end" aria-label="Direct Contact">
-        <a
-          href={phoneTel}
-          class="footer-action-btn btn-utility inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3.5 text-[13px] font-medium no-underline whitespace-nowrap shrink-0"
-          aria-label="Call me"
-        >
-          <Icon name="phone" size={13} class="text-[var(--ink-muted)]" />
-          <span>Call me</span>
-        </a>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-action-btn btn-utility inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3.5 text-[13px] font-medium no-underline whitespace-nowrap shrink-0"
-          aria-label="WhatsApp"
-        >
-          <Icon name="whatsapp" size={13} class="text-[var(--ink-muted)]" />
-          <span>WhatsApp</span>
-        </a>
-        <a
-          href="/admin"
-          data-astro-prefetch="false"
-          class="admin-sign-in-link inline-flex items-center min-h-[40px] sm:min-h-[34px] px-2.5 text-[12.5px] font-normal text-[var(--ink-muted)] hover:text-[var(--accent-text)] transition-colors no-underline whitespace-nowrap shrink-0"
-          aria-label="Admin Sign In"
-        >
-          Sign in
-        </a>
-      </div>
+      <!-- Direct Contact Actions (LiquidGlass + Hugeicons) -->
+      <FooterActionsGlass
+        client:load
+        phoneTel={phoneTel}
+        whatsappHref={whatsappHref}
+      />
     </div>
   </div>
 </footer>

@@ -862,11 +862,7 @@
 }
 
 .hero-btn {
-  min-height: 44px;
-  padding: 11px 22px;
-  font-size: 15px;
   font-weight: 500;
-  border-radius: var(--rounded-full);
 }
 
 .finder-search-btn {

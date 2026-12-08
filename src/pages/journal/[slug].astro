@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import GlassLinkButton from '../../components/glass/GlassLinkButton.tsx';
+import JournalShareGlass from '../../components/glass/JournalShareGlass.tsx';
 import {
   getPublicSiteConfig,
   getPublicJournalArticleBySlug,
@@ -32,15 +34,19 @@ const pageDesc = article.excerpt;
 
 <BaseLayout title={pageTitle} description={pageDesc} currentPath="/journal">
   <article class="page-container journal-article-page max-w-[780px] mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 flex flex-col gap-10" data-journal-slug={slug}>
-    <!-- Back Navigation -->
-    <nav class="article-nav-crumb" aria-label="Journal Navigation">
-      <a
+    <!-- Back Navigation + Share Action -->
+    <nav class="article-nav-crumb flex items-center justify-between gap-3 flex-wrap" aria-label="Journal Navigation">
+      <GlassLinkButton
+        client:load
         href="/journal"
-        class="journal-back-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors no-underline group py-1"
-      >
-        <Icon name="arrow-right" size={14} class="rotate-180 transition-transform group-hover:-translate-x-0.5" />
-        <span>Back to Journal</span>
-      </a>
+        label="Back to Journal"
+        size="md"
+        variant="secondary"
+        icon="arrow-left"
+        iconPosition="start"
+        linkClassName="journal-back-link"
+      />
+      <JournalShareGlass client:load title={article.title} />
     </nav>
 
     <!-- Open Editorial Reading Column -->

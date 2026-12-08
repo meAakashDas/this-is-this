@@ -1,6 +1,8 @@
 import React from 'react';
-import { Mail } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Mail01Icon } from '@hugeicons/core-free-icons';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { TINTED_PRIMARY_CLASS, TINTED_SECONDARY_CLASS } from './glassOptics';
 
 interface ContactCtaGlassProps {
   email: string;
@@ -15,13 +17,14 @@ export const ContactCtaGlass: React.FC<ContactCtaGlassProps> = ({
     <GlassButton
       asChild
       material="tinted"
+      tempo="quick"
       size="lg"
       className={
         primaryStyle
-          ? 'email-cta-btn bg-[#0066CC] text-white hover:bg-[#005bb5] active:bg-[#004c99] text-[14.5px] font-medium no-underline shrink-0 self-start sm:self-center'
-          : 'email-cta-btn border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] hover:bg-[#f7f7f5] dark:hover:bg-[#2c2c2e] text-[14.5px] font-medium no-underline shrink-0 self-start sm:self-center'
+          ? `email-cta-btn ${TINTED_PRIMARY_CLASS} text-[14.5px] font-medium no-underline shrink-0 self-start sm:self-center`
+          : `email-cta-btn ${TINTED_SECONDARY_CLASS} text-[14.5px] font-medium no-underline shrink-0 self-start sm:self-center`
       }
-      icon={<Mail aria-hidden="true" className={primaryStyle ? 'text-white' : 'text-[var(--ink-muted)]'} />}
+      icon={<HugeiconsIcon icon={Mail01Icon} />}
       iconPosition="start"
     >
       <a href={`mailto:${email}`}>

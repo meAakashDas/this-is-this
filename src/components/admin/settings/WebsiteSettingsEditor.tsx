@@ -4,6 +4,8 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { Delete02Icon, PlusSignIcon } from '@hugeicons/core-free-icons';
 import { GlassButton } from '../../liquid-glass/glass-button';
 import { GlassActionButton } from '../../liquid-glass/glass-action-button';
+import { GlassInput } from '../../liquid-glass/glass-input';
+import { FLAT_INPUT_OPTICS } from '../../glass/glassOptics';
 import type {
   SiteSettingsDocument,
   CmsSocialLink,
@@ -454,12 +456,16 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
             <label htmlFor="settings-website-title" className="text-xs font-medium text-foreground block">
               Website Title
             </label>
-            <input
+            <GlassInput
               id="settings-website-title"
-              type="text"
+              size="md"
+              material="tinted"
+              clearable={false}
+              optics={FLAT_INPUT_OPTICS}
               value={formData.websiteTitle}
-              onChange={(e) => updateField('websiteTitle', e.target.value)}
-              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
+              onValueChange={(val) => updateField('websiteTitle', val)}
+              className="w-full rounded-[10px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+              inputClassName="text-[13px] text-[var(--ink-primary)]"
             />
           </div>
 
@@ -467,12 +473,16 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
             <label htmlFor="settings-full-name" className="text-xs font-medium text-foreground block">
               Author / Full Name
             </label>
-            <input
+            <GlassInput
               id="settings-full-name"
-              type="text"
+              size="md"
+              material="tinted"
+              clearable={false}
+              optics={FLAT_INPUT_OPTICS}
               value={formData.fullName}
-              onChange={(e) => updateField('fullName', e.target.value)}
-              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
+              onValueChange={(val) => updateField('fullName', val)}
+              className="w-full rounded-[10px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+              inputClassName="text-[13px] text-[var(--ink-primary)]"
             />
           </div>
 
@@ -480,12 +490,16 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
             <label htmlFor="settings-display-name" className="text-xs font-medium text-foreground block">
               Short Display Name
             </label>
-            <input
+            <GlassInput
               id="settings-display-name"
-              type="text"
+              size="md"
+              material="tinted"
+              clearable={false}
+              optics={FLAT_INPUT_OPTICS}
               value={formData.displayName}
-              onChange={(e) => updateField('displayName', e.target.value)}
-              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
+              onValueChange={(val) => updateField('displayName', val)}
+              className="w-full rounded-[10px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+              inputClassName="text-[13px] text-[var(--ink-primary)]"
             />
           </div>
 
@@ -493,12 +507,16 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
             <label htmlFor="settings-tagline" className="text-xs font-medium text-foreground block">
               Tagline / Professional Headline
             </label>
-            <input
+            <GlassInput
               id="settings-tagline"
-              type="text"
+              size="md"
+              material="tinted"
+              clearable={false}
+              optics={FLAT_INPUT_OPTICS}
               value={formData.tagline}
-              onChange={(e) => updateField('tagline', e.target.value)}
-              className="w-full text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
+              onValueChange={(val) => updateField('tagline', val)}
+              className="w-full rounded-[10px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+              inputClassName="text-[13px] text-[var(--ink-primary)]"
             />
           </div>
 
@@ -553,13 +571,18 @@ export const WebsiteSettingsEditor: React.FC<WebsiteSettingsEditorProps> = ({
           <label htmlFor="settings-email" className="text-xs font-medium text-foreground block">
             Email Address
           </label>
-          <input
+          <GlassInput
             id="settings-email"
             type="email"
+            size="md"
+            material="tinted"
+            clearable={false}
+            optics={FLAT_INPUT_OPTICS}
             value={formData.email}
-            onChange={(e) => updateField('email', e.target.value)}
+            onValueChange={(val) => updateField('email', val)}
             placeholder="contact@aakashdas.live"
-            className="w-full sm:max-w-sm text-[13px] rounded-[8px] border border-[var(--border-input)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--ink-primary)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-tint)] focus:border-[var(--accent-solid)]"
+            className="w-full sm:max-w-sm rounded-[10px] ring-1 ring-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+            inputClassName="text-[13px] text-[var(--ink-primary)]"
           />
         </div>
 

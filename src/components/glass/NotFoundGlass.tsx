@@ -1,8 +1,10 @@
 import React from 'react';
-import { ArrowLeft, Search } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowLeft01Icon, Search01Icon } from '@hugeicons/core-free-icons';
 import { GlassCard } from '@/components/liquid-glass/glass-card';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassBadge } from '@/components/liquid-glass/glass-badge';
+import { TINTED_PRIMARY_CLASS, TINTED_SECONDARY_CLASS } from './glassOptics';
 
 const COLS = 13;
 const ROWS = 7;
@@ -53,9 +55,10 @@ export const NotFoundGlass: React.FC = () => {
           <GlassButton
             asChild
             material="tinted"
+            tempo="quick"
             size="lg"
-            className="bg-[#0066CC] text-white hover:bg-[#005bb5] w-full sm:w-auto no-underline font-medium"
-            icon={<ArrowLeft aria-hidden="true" />}
+            className={`${TINTED_PRIMARY_CLASS} w-full sm:w-auto no-underline font-medium`}
+            icon={<HugeiconsIcon icon={ArrowLeft01Icon} />}
             iconPosition="start"
           >
             <a href="/">
@@ -66,9 +69,10 @@ export const NotFoundGlass: React.FC = () => {
           <GlassButton
             asChild
             material="tinted"
+            tempo="quick"
             size="lg"
-            className="border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] hover:bg-[#f7f7f5] dark:hover:bg-[#2c2c2e] w-full sm:w-auto no-underline font-medium"
-            icon={<Search aria-hidden="true" className="text-[var(--ink-muted)]" />}
+            className={`${TINTED_SECONDARY_CLASS} w-full sm:w-auto no-underline font-medium`}
+            icon={<HugeiconsIcon icon={Search01Icon} />}
             iconPosition="start"
           >
             <a href="/resources">

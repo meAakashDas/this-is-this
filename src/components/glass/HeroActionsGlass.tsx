@@ -1,6 +1,8 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowRight01Icon } from '@hugeicons/core-free-icons';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { TINTED_PRIMARY_CLASS, TINTED_SECONDARY_CLASS } from './glassOptics';
 
 interface HeroActionsGlassProps {
   primaryCtaText: string;
@@ -27,9 +29,10 @@ export const HeroActionsGlass: React.FC<HeroActionsGlassProps> = ({
         <GlassButton
           asChild
           material="tinted"
+          tempo="quick"
           size="lg"
-          className="btn btn-primary hero-btn hero-btn-primary bg-[#0066CC] text-white hover:bg-[#005bb5] active:bg-[#004c99] no-underline group w-full sm:w-auto font-medium"
-          icon={<ArrowRight aria-hidden="true" className="hero-btn-arrow transition-transform group-hover:translate-x-0.5" />}
+          className={`btn btn-primary hero-btn hero-btn-primary ${TINTED_PRIMARY_CLASS} no-underline group w-full sm:w-auto font-medium`}
+          icon={<HugeiconsIcon icon={ArrowRight01Icon} />}
           iconPosition="end"
         >
           <a href={primaryCtaUrl}>
@@ -41,8 +44,9 @@ export const HeroActionsGlass: React.FC<HeroActionsGlassProps> = ({
         <GlassButton
           asChild
           material="tinted"
+          tempo="quick"
           size="lg"
-          className="hero-btn hero-btn-secondary border border-[#e8e8e6] dark:border-[#38383a] bg-white dark:bg-[#1c1c1e] text-[#171717] dark:text-[#f5f5f7] hover:bg-[#f7f7f5] dark:hover:bg-[#2c2c2e] no-underline w-full sm:w-auto font-medium"
+          className={`hero-btn hero-btn-secondary ${TINTED_SECONDARY_CLASS} no-underline w-full sm:w-auto font-medium`}
         >
           <a href={secondaryCtaUrl}>
             <span>{secondaryCtaText}</span>

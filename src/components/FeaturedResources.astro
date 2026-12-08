@@ -1,7 +1,7 @@
 ---
 import { getPublicResources, getPublicHomePage } from '../lib/cms/contentLoader';
 import { getResponsiveGridClass } from '../utils/gridLayout';
-import Icon from './Icon.astro';
+import GlassLinkButton from './glass/GlassLinkButton.tsx';
 
 const home = getPublicHomePage();
 const featuredHeading = home.sections?.featuredResources?.heading || 'Free Resources';
@@ -26,13 +26,16 @@ const displayedResources = allPublished.slice(0, customCount);
       <h2 id="featured-resources-heading" class="section-title type-h1 text-[var(--ink-primary)] m-0">
         {featuredHeading}
       </h2>
-      <a
+      <GlassLinkButton
+        client:load
         href="/resources"
-        class="view-all-link inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent-text)] hover:underline underline-offset-4 py-1 no-underline group"
-      >
-        <span>View all</span>
-        <Icon name="arrow-right" size={14} class="view-all-arrow transition-transform group-hover:translate-x-0.5" />
-      </a>
+        label="View all"
+        size="sm"
+        variant="secondary"
+        icon="arrow-right"
+        iconPosition="end"
+        linkClassName="view-all-link"
+      />
     </div>
   </div>
 
@@ -44,19 +47,21 @@ const displayedResources = allPublished.slice(0, customCount);
         data-featured-resource-number={res.resourceNumber}
         data-featured-resource-id={res.id || res.resourceNumber}
       >
-        <a
-          href={`/resources/${res.id || res.resourceNumber}`}
-          class="featured-card-link flex flex-col flex-1 no-underline text-inherit"
-          aria-label={`Resource ${res.resourceNumber}: ${res.title}`}
-        >
+        <div class="flex flex-col flex-1">
           <div class="card-meta-row flex items-center justify-between gap-2 mb-3.5">
             <span class="res-num-badge badge-pill">
               NO. {res.resourceNumber}
             </span>
           </div>
 
-          <h3 class="card-title type-h3 text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors m-0 mb-2">
-            {res.title}
+          <h3 class="card-title type-h3 m-0 mb-2">
+            <a
+              href={`/resources/${res.id || res.resourceNumber}`}
+              class="featured-card-link no-underline text-[var(--ink-primary)] visited:text-[var(--ink-primary)] group-hover:text-[var(--accent-text)] transition-colors"
+              aria-label={`Resource ${res.resourceNumber}: ${res.title}`}
+            >
+              {res.title}
+            </a>
           </h3>
 
           <p class="card-desc type-body-sm text-[var(--ink-muted)] line-clamp-3 break-words mb-5 flex-1 m-0 leading-relaxed">
@@ -64,12 +69,19 @@ const displayedResources = allPublished.slice(0, customCount);
           </p>
 
           <div class="card-footer flex items-center justify-end pt-2 mt-auto">
-            <span class="card-action inline-flex items-center gap-1.5 font-medium text-[var(--accent-text)] text-[14px] group-hover:translate-x-0.5 transition-transform">
-              <span>Open</span>
-              <Icon name="arrow-right" size={14} class="action-arrow" />
-            </span>
+            <GlassLinkButton
+              client:load
+              href={`/resources/${res.id || res.resourceNumber}`}
+              label="Open"
+              size="sm"
+              variant="secondary"
+              icon="arrow-right"
+              iconPosition="end"
+              linkClassName="card-action"
+              ariaLabel={`Open Resource ${res.resourceNumber}: ${res.title}`}
+            />
           </div>
-        </a>
+        </div>
       </article>
     ))}
   </div>

@@ -1,6 +1,5 @@
 import React from 'react';
-import { Eye, EyeOff } from 'lucide-react';
-import { GlassButton } from '../../liquid-glass/glass-button';
+import { Switch } from '../../liquid-glass/controls/Switch';
 
 export interface SectionMeta {
   id: string;
@@ -85,23 +84,13 @@ export const HomepageSectionsEditor: React.FC<HomepageSectionsEditorProps> = ({
               </span>
             </div>
 
-            <GlassButton
-              type="button"
+            <Switch
               size="sm"
-              material="tinted"
-              onClick={() => handleToggle(sec.id)}
-              className="bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:bg-[var(--border-hairline)] font-medium shrink-0"
-              aria-label={`Toggle visibility of ${sec.name}`}
-              icon={
-                sec.visible ? (
-                  <Eye className="text-[var(--status-success)]" />
-                ) : (
-                  <EyeOff className="text-[var(--ink-muted)]" />
-                )
-              }
-            >
-              <span>{sec.visible ? 'Visible' : 'Hidden'}</span>
-            </GlassButton>
+              checked={sec.visible}
+              onChange={() => handleToggle(sec.id)}
+              label={`Toggle visibility of ${sec.name}`}
+              color="#0066CC"
+            />
           </div>
         ))}
       </div>

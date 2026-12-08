@@ -6,6 +6,8 @@ import Icon from '../../components/Icon.astro';
 import ResourceContentRenderer from '../../components/ResourceContentRenderer.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import ResourceActionsGlass from '../../components/glass/ResourceActionsGlass.tsx';
+import PdfPreviewActionsGlass from '../../components/glass/PdfPreviewActionsGlass.tsx';
+import ResourceStudyNotesGlass from '../../components/glass/ResourceStudyNotesGlass.tsx';
 import {
   getPublicSiteConfig,
   getPublicResourceByNumber,
@@ -408,29 +410,14 @@ function getFileExtension(format?: string, url?: string): string {
                 View as PDF
               </h2>
 
-              <div class="preview-actions-bar flex items-center gap-2 flex-wrap">
-                <a
-                  href={effectivePdfUrl}
-                  download={pdfDownloadFilename}
-                  class="preview-action-btn btn-download-pdf btn btn-utility rounded-full inline-flex items-center gap-1.5 text-[13.5px] no-underline"
-                  aria-label={`Download ${resource!.title} PDF`}
-                >
-                  <Icon name="download" size={14} />
-                  <span>Download PDF</span>
-                </a>
-
-                {effectiveDocxUrl && (
-                  <a
-                    href={effectiveDocxUrl}
-                    download={docxDownloadFilename}
-                    class="preview-action-btn btn-save-docx btn btn-primary inline-flex items-center gap-1.5 text-[13.5px] no-underline"
-                    aria-label={`Save ${resource!.title} as DOCX`}
-                  >
-                    <Icon name="file-text" size={14} />
-                    <span>Save as DOCX</span>
-                  </a>
-                )}
-              </div>
+              <PdfPreviewActionsGlass
+                client:load
+                title={resource!.title}
+                effectivePdfUrl={effectivePdfUrl}
+                effectiveDocxUrl={effectiveDocxUrl}
+                pdfDownloadFilename={pdfDownloadFilename}
+                docxDownloadFilename={docxDownloadFilename}
+              />
             </div>
 
             <div class="preview-viewer-container relative w-full h-[580px] sm:h-[640px] bg-[var(--bg-elevated)]" id="pdf-viewer-frame">
@@ -464,6 +451,9 @@ function getFileExtension(format?: string, url?: string): string {
             </div>
           </section>
         )}
+
+        <!-- Collapsible Study & Format Notes (LiquidGlass Accordion) -->
+        <ResourceStudyNotesGlass client:visible title={resource!.title} />
 
         <!-- Adjacent Resource Navigation -->
         {(adjacent.prev || adjacent.next) && (

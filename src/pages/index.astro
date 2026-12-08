@@ -45,11 +45,11 @@ const journalSection = homePage.sections?.journal || {
       </div>
     )}
 
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-12 sm:pb-14 space-y-10 sm:space-y-11">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-12 sm:pb-14 space-y-8 sm:space-y-11">
       {sectionOrder.map((sectionId) => {
         if (sectionId === 'finder' && finderSection.visible !== false) {
           return (
-            <section class="homepage-section lookup-zone" aria-labelledby="lookup-heading">
+            <section class="homepage-section lookup-zone pb-4 sm:pb-6" aria-labelledby="lookup-heading">
               <div class="max-w-[560px] mx-auto flex flex-col gap-3.5 text-center">
                 <h2 id="lookup-heading" class="lookup-heading type-h2 text-[var(--ink-primary)] m-0">
                   {finderSection.heading || 'Find Resources'}
@@ -70,7 +70,7 @@ const journalSection = homePage.sections?.journal || {
 
         if (sectionId === 'featuredResources' && homePage.sections?.featuredResources?.visible !== false) {
           return (
-            <div class="homepage-section library-zone">
+            <div class="homepage-section library-zone pt-12 sm:pt-16 border-t border-[var(--border-hairline)]">
               <FeaturedResources />
             </div>
           );
